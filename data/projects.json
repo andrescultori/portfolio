@@ -290,8 +290,10 @@
       "pt": "O site antigo da Ágape Multimídia, em WordPress, estava desatualizado e difícil de editar. Os serviços agora têm landing pages novas e identidade visual redesenhada, com custos reduzidos ao sair do WordPress.",
       "en": "Ágape Multimídia's old WordPress site was outdated and slow to edit. Its services now have new landing pages and a redesigned visual identity, with lower running costs after moving off WordPress."
     },
-    "stack": [],
-    "links": {},
+    "stack": ["HTML", "CSS", "JavaScript", "Node.js", "Vercel", "Supabase", "Cloudflare Workers", "Resend"],
+    "links": {
+      "github": "https://github.com/andrescultori/agapemultimidia"
+    },
     "commercial": true,
     "featured": true,
     "sortOrder": 13
