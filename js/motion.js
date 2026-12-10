@@ -13,7 +13,9 @@
      in site.css does, so no-JS visitors see everything immediately).
    - Honors prefers-reduced-motion by skipping every animation below and
      jumping straight to the end state.
-   - No animation longer than 600ms; nothing loops on its own.
+   - No animation longer than 600ms; nothing loops on its own. (The one
+     deliberate exception is the home hero's scroll-driven data story in
+     js/story.js, documented in README.md.)
 
    Top-level `var`/`function` (not wrapped in an IIFE) on purpose: this is
    a browser classic script, and tests/motion.test.mjs loads it with
