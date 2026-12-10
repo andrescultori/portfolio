@@ -2,8 +2,32 @@ import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc } from "./public-urls.mjs";
 import { renderHead, renderHeader, renderFooter, pageShell, homeLangRedirectScript } from "./public-chrome.mjs";
-import { biMockVisualHtml, getProjectVisualHtml } from "./project-visuals.mjs";
+import { getProjectVisualHtml } from "./project-visuals.mjs";
+import { heroStoryStageHtml } from "./hero-story.mjs";
 import { HOME_SECTIONS } from "./home-sections.mjs";
+
+/* Wraps the words listed in a "a|b" string in <span class="hl">, escaping
+   everything else. A line break is offered after the first highlighted word
+   (wide screens only, via CSS) so both highlighted words land at the end of
+   their own line. */
+export function highlightHtml(text, wordList) {
+  const words = String(wordList || "").split("|").filter(Boolean);
+  if (!words.length) return escapeHtml(text);
+  const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
+  let first = true;
+  return String(text)
+    .split(re)
+    .map((part, i) => {
+      if (i % 2 === 0) return escapeHtml(part);
+      const out = `<span class="hl">${escapeHtml(part)}</span>`;
+      if (first) {
+        first = false;
+        return `${out}<br class="hl-break">`;
+      }
+      return out;
+    })
+    .join("");
+}
 
 function clientsStripHtml(lang, clients) {
   const approved = (clients || []).filter((c) => c && c.approved === true && c.logo);
@@ -184,8 +208,8 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
     : "";
 
   const body = `<main id="main">
-    <section>
-      <div class="wrap hero-inner">
+    <section class="story" data-story>
+      <div class="wrap story-copy-wrap">
         <div class="hero-copy" data-reveal>
           <p class="eyebrow">${escapeHtml(heroEyebrow)}</p>
           <h1>${escapeHtml(s("hero_h1_plain"))}<br><span class="accent-text">${escapeHtml(s("hero_h1_accent"))}</span></h1>
@@ -196,8 +220,8 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
           </div>
           <p class="hero-note">${escapeHtml(s("hero_note"))}</p>
         </div>
-        <div class="hero-visual">${biMockVisualHtml(lang)}</div>
       </div>
+      <div class="story-stage">${heroStoryStageHtml(lang)}</div>
     </section>
 
     ${clientsStripHtml(lang, clients)}
@@ -236,7 +260,7 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
         ${aboutPhoto}
         <div class="about-copy" data-reveal>
           <p class="eyebrow">${escapeHtml(s("about_eyebrow"))}</p>
-          <h2>${escapeHtml(s("about_h2"))}</h2>
+          <h2>${highlightHtml(s("about_h2"), s("about_h2_highlight"))}</h2>
           <p>${escapeHtml(s("about_p"))}</p>
           ${aboutDetailsHtml}
           ${aboutLinks ? `<div style="display:flex;gap:20px">${aboutLinks}</div>` : ""}
@@ -260,5 +284,5 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
     </section>
   </main>`;
 
-  return pageShell({ lang, head, bodyHtml: `${header}\n${body}` });
+  return pageShell({ lang, head, bodyHtml: `${header}\n${body}`, scripts: ["/js/story.js"] });
 }

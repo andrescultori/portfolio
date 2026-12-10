@@ -77,20 +77,22 @@ test("project pages load js/motion.js with defer, for both layouts (case-study a
   });
 });
 
-test("the hero's BI mock visual is decorative (aria-hidden) and its bars carry data-grow", () => {
+test("the hero data story's stage is decorative (aria-hidden) and bars are drawn with a CSS variable, not data-grow", () => {
   const html = homeHtml();
-  assert.match(html, /<div class="project-visual bi-mock" aria-hidden="true">/);
-  assert.ok((html.match(/data-grow(?=[="\s>])/g) || []).length >= 8, "expected at least 8 bars with data-grow");
+  assert.match(html, /<div class="story-data" aria-hidden="true">/);
+  assert.equal((html.match(/class="story-bar-fill"/g) || []).length, 8, "expected 8 bars");
+  // The story is scroll-driven by js/story.js, so its bars must not also be
+  // armed by motion.js's one-shot data-grow observer.
+  const stage = html.match(/<div class="story-data"[\s\S]*?<p class="story-cap"/)[0];
+  assert.doesNotMatch(stage, /data-grow/);
 });
 
-test("the hero's BI mock visual has no invented numbers in its visible text (only the 'R$ •••' placeholder and CSS sizing)", () => {
-  const html = homeHtml();
-  const visualMatch = html.match(/<div class="project-visual bi-mock" aria-hidden="true">[\s\S]*?<p class="dash-caption">[\s\S]*?<\/p>/);
-  assert.ok(visualMatch, "hero visual block not found");
-  // Strip every attribute (style="height:40px" etc. is layout, not content)
-  // and every tag, leaving only text nodes — those must contain no digits.
-  const textOnly = visualMatch[0].replace(/<[a-zA-Z][^>]*>/g, "<>").replace(/<>/g, "");
-  assert.doesNotMatch(textOnly, /\d/, "the decorative BI mock's visible text must not contain any digits");
+test("the hero data story only shows fictional demo data and says so", () => {
+  const en = homeHtml("en");
+  const pt = homeHtml("pt");
+  assert.match(en, /Demo data/);
+  assert.match(pt, /Dados fictícios/);
+  assert.match(en, /<script src="\/js\/story\.js" defer><\/script>/);
 });
 
 // --- reveal-fallback safety timeout must be conditional on motion-ready ---

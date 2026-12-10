@@ -55,6 +55,7 @@ export const STRINGS = {
 
     about_eyebrow: "About",
     about_h2: "I start from the decision the data has to support, not from the tool.",
+    about_h2_highlight: "data|tool",
     about_p:
       "I spent fifteen years managing programs, people and student data in education before moving into BI. That is why I care about definitions, data quality and handover as much as the dashboard itself.",
     about_analytics_label: "Analytics",
@@ -72,8 +73,7 @@ export const STRINGS = {
     apps_h2: "Personal projects built to practice with real-world scenarios.",
 
     contact_h2: "Let's talk about your data.",
-    contact_p:
-      "Hiring for a BI or analytics role, or have a dashboard or automation in mind? Tell me what you are trying to decide or stop doing by hand.",
+    contact_p: "Tell me what you are trying to decide or stop doing by hand.",
     contact_book: "Book a 30-minute call",
     contact_email: "Email me",
     contact_cv: "Download CV",
@@ -144,6 +144,7 @@ export const STRINGS = {
 
     about_eyebrow: "Sobre",
     about_h2: "Eu parto da decisão que os dados precisam sustentar, não da ferramenta.",
+    about_h2_highlight: "dados|ferramenta",
     about_p:
       "Passei quinze anos gerindo programas, pessoas e dados de alunos na área de educação antes de migrar para BI. Por isso me importo tanto com definições, qualidade de dados e entrega quanto com o dashboard em si.",
     about_analytics_label: "Analytics",
@@ -161,8 +162,7 @@ export const STRINGS = {
     apps_h2: "Projetos pessoais construídos para praticar com cenários reais.",
 
     contact_h2: "Vamos falar sobre os seus dados.",
-    contact_p:
-      "Contratando para uma vaga de BI ou análise de dados, ou tem um dashboard ou automação em mente? Me conte o que você está tentando decidir ou parar de fazer manualmente.",
+    contact_p: "Me conte o que você está tentando decidir ou parar de fazer manualmente.",
     contact_book: "Agendar uma conversa de 30 minutos",
     contact_email: "Enviar e-mail",
     contact_cv: "Baixar currículo",

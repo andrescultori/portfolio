@@ -37,7 +37,13 @@ export function renderHead({ lang, title, description, canonicalUrl, altUrls, og
 export const BOOTSTRAP_SCRIPT = `<script>
     (function () {
       document.documentElement.classList.add("js");
+      if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        document.documentElement.classList.add("story-pre");
+      }
       setTimeout(function () {
+        if (!document.documentElement.classList.contains("story-ready")) {
+          document.documentElement.classList.remove("story-pre");
+        }
         if (!document.documentElement.classList.contains("motion-ready")) {
           document.documentElement.classList.add("reveal-fallback");
         }
@@ -138,7 +144,8 @@ export function skipLink(lang) {
   return `<a class="skip-link" href="#main">${escapeHtml(t(lang, "skip_link"))}</a>`;
 }
 
-export function pageShell({ lang, head, bodyHtml }) {
+export function pageShell({ lang, head, bodyHtml, scripts = [] }) {
+  const extra = scripts.map((src) => `\n  <script src="${src}" defer></script>`).join("");
   return `<!doctype html>
 <html lang="${t(lang, "html_lang")}">
 <head>
@@ -148,7 +155,7 @@ export function pageShell({ lang, head, bodyHtml }) {
 <body>
   ${skipLink(lang)}
 ${bodyHtml}
-  <script src="/js/motion.js" defer></script>
+  <script src="/js/motion.js" defer></script>${extra}
 </body>
 </html>
 `;

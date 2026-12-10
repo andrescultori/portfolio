@@ -19,6 +19,7 @@ css/
   pm.css                      Estilos específicos do pm.html
 js/
   motion.js                  Camada de animação do site público (ver seção "Motion" abaixo) + o menu mobile
+  story.js                   História de dados do hero da home (dados soltos → painel, guiada pelo scroll)
   supabase-config.js          URL e chave pública (publishable) do projeto Supabase — usado por admin/pm
   admin.js                   Lógica do painel: login, CRUD, upload, drag-and-drop
   pm.js                       Lógica do gerenciador de projetos pessoal
@@ -96,7 +97,7 @@ Comandos locais: `npm run build` (gera `dist/`) e `npm test` (testes do build, s
 - Anima só `transform` e `opacity` — nunca propriedades que causam reflow (nenhum layout shift).
 - Progressive enhancement: o conteúdo é visível e correto sem JavaScript. Um script inline no `<head>` de cada página (gerado por `scripts/lib/public-chrome.mjs`) adiciona a classe `js` ao `<html>` *antes* de qualquer observer rodar — `css/site.css` só esconde `[data-reveal]`/`[data-grow]` dentro de `.js ...`, nunca por padrão. Esse mesmo script arma um timer de 1.5s que força tudo visível (`reveal-fallback`) caso `js/motion.js` nunca termine de carregar — então ele roda mesmo se o arquivo falhar (404, bloqueio, erro de rede).
 - Respeita `prefers-reduced-motion: reduce`: com a preferência ativa, tudo aparece no estado final imediatamente, sem nenhuma animação.
-- Nenhuma animação passa de 600ms; nada roda em loop sozinho.
+- Nenhuma animação da API de atributos (`data-*`) passa de 600ms, e nada nela roda em loop sozinho. A única exceção é a história de dados do hero da home, descrita abaixo.
 
 **API (atributos `data-*`):**
 
@@ -114,6 +115,12 @@ Comandos locais: `npm run build` (gera `dist/`) e `npm test` (testes do build, s
 Importante: o texto inicial do elemento já precisa ser o **valor final correto** (ex.: um `data-count="15"` já deve conter `"15"` no HTML) — isso garante que robôs de busca, modo sem JS e `prefers-reduced-motion` sempre vejam o número certo, já que a única coisa que o JS faz é *animar a transição até* esse valor.
 
 **Fora da API de atributos** (específico deste site, não pensado pra reaproveitar): o toggle do menu mobile (`.nav-toggle`/`.nav-panel`) e o filtro de categoria da página `/work/` (`[data-filter]`/`[data-category]`) — ambos puramente visuais, com tudo visível por padrão sem JS.
+
+**Exceção: a história de dados do hero (`js/story.js`)** — só na home. Dados soltos e bagunçados (fictícios, rotulados como tal) se organizam num painel conforme a página rola: Coletar → Limpar → Organizar → Decidir. Regras que ela segue, mesmo sendo uma exceção às de cima:
+- O HTML já traz o painel final pronto (`scripts/lib/hero-story.mjs`); sem JS, com falha de script ou com `prefers-reduced-motion: reduce`, o `js/story.js` não faz nada e o visitante vê o painel estático, correto.
+- Continua animando só `transform`/`opacity` (as entradas se movem, a "caixa" de cada uma estica com `scaleX`, as barras crescem com `scaleY`); sem layout shift.
+- A animação é ligada ao scroll (não é uma animação de duração fixa), e as entradas soltas flutuam de leve enquanto estão soltas — isso é intencional. O loop de `requestAnimationFrame` só roda enquanto a seção está na tela.
+- O texto do cabeçalho e os botões ficam fixos junto do palco no desktop; no celular o texto rola primeiro e só então o palco fixa.
 
 Veja `js/motion.js` para a implementação (bem curta, ~230 linhas) e `tests/motion.test.mjs`/`tests/motion-dist.test.mjs` para exemplos de uso de cada atributo.
 
