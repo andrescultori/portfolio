@@ -3,7 +3,7 @@ window.I18N_PAGE = {
   skip: ".admin-project-title, .admin-project-slug",
   exact: {
     "Admin | André Scultori": "Admin | André Scultori",
-    "Projetos": "Projects", "Sair": "Sign out",
+    "Projetos": "Projects", "Ver site": "View site", "Sair": "Sign out",
     "Área restrita": "Restricted area", "Entrar com GitHub": "Sign in with GitHub",
     "Sem permissão": "Access denied",
     "Você logou com uma conta GitHub que não tem permissão de edição neste portfólio.": "You signed in with a GitHub account that is not allowed to edit this portfolio.",

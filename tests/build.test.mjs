@@ -624,6 +624,22 @@ test("pm uses the admin login (no OAuth of its own) and both pages link to each 
   assert.doesNotMatch(pmJs, /signInWithOAuth/);
   assert.match(pmHtml, /href="admin\.html\?next=pm"/);
   assert.match(pmHtml, /href="admin\.html#site"/);
-  assert.match(adminHtml, /id="btn-tab-pm" href="pm\.html"/);
+  assert.match(adminHtml, /id="btn-tab-pm" href="\/hub"/);
   assert.match(adminJs, /next === "pm" \? "pm" : null/); // whitelist, not an open redirect
+});
+
+test("admin.html's project-manager button points to the hub, not pm.html directly", () => {
+  const adminHtml = readFileSync(path.join(REPO_ROOT, "admin.html"), "utf8");
+  assert.doesNotMatch(adminHtml, /id="btn-tab-pm" href="pm\.html"/);
+  assert.match(adminHtml, /id="btn-tab-pm" href="\/hub"/);
+});
+
+test("pm.html still loads supabase-config before pm.js and carries a banner pointing to the hub", () => {
+  const html = readFileSync(path.join(REPO_ROOT, "pm.html"), "utf8");
+  const names = scriptSrcs(html);
+  const config = names.indexOf("js/supabase-config.js");
+  const pm = names.indexOf("js/pm.js");
+  assert.notEqual(config, -1);
+  assert.ok(pm > config, "js/supabase-config.js must load before js/pm.js");
+  assert.match(html, /href="\/hub"/);
 });
