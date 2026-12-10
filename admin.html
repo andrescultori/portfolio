@@ -54,6 +54,18 @@
         <a class="btn btn-ghost-light btn-sm" id="btn-tab-pm" href="/hub">Gerenciador de projetos</a>
       </div>
 
+      <section id="admin-publish" class="admin-form-section" style="display:none; margin-bottom:20px;">
+        <div class="admin-panel-head">
+          <h2 style="margin:0;">Publicar site</h2>
+          <div class="admin-panel-actions">
+            <button type="button" class="btn btn-ghost-light btn-sm" id="btn-publish-preview">Preview</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-publish-production">Produção</button>
+          </div>
+        </div>
+        <p class="form-hint">A produção continua mostrando a página "em construção" até a flag ser removida do código.</p>
+        <p class="form-status" id="publish-status" role="status" aria-live="polite"></p>
+      </section>
+
       <section id="admin-panel" class="admin-panel" style="display:none;">
         <div class="admin-panel-head">
           <h1>Projetos</h1>

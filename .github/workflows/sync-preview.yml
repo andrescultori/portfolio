@@ -1,0 +1,30 @@
+name: Sync preview branch
+
+# Keeps `preview` (which Cloudflare Pages builds with PREVIEW_HOME=1, see
+# README's "Build e deploy") a fast-forward mirror of `main`. Never pushes
+# with --force: if `preview` has diverged (e.g. a commit landed on it
+# directly), the push is rejected and this job fails loudly instead of
+# silently discarding that work.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-preview
+  cancel-in-progress: false
+
+jobs:
+  sync-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Fast-forward preview to main (no force)
+        run: git push origin "${{ github.sha }}:refs/heads/preview"
