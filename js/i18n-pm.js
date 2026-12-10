@@ -6,6 +6,8 @@ window.I18N_PAGE = {
   skip: ".pm-task-title, .pm-note-body, .pm-card h3, .pm-milestone-desc",
   exact: {
     "Project Manager | André Scultori": "Gerenciador de projetos | André Scultori",
+    "This manager moved to the": "Este gerenciador se mudou para o",
+    "Hub": "Hub",
     "Projects": "Projetos",
     "Sign out": "Sair",
     "Restricted area": "Área restrita",
