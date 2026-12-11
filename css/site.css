@@ -1,8 +1,6 @@
 /* ==========================================================================
    Public site stylesheet — index/work/project pages only.
-   Never loaded by admin.html or pm.html (they use css/styles.css), and
-   this file never touches styles.css's selectors, so the two stay fully
-   independent. Design tokens below are the single source of truth for the
+   Design tokens below are the single source of truth for the
    public site's look; see README.md's "Motion" section for the companion
    JS behavior (data-reveal / data-count / data-grow).
    ========================================================================== */

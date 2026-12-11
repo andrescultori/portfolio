@@ -6,7 +6,7 @@
    visible_to_client; this file never reads any pm_* table directly.
 
    Browser classic script (no import/export), same convention as
-   js/admin.js, js/pm.js and (pre-redesign) js/motion.js — top-level
+   the (pre-redesign) js/motion.js — top-level
    `var`/`function` declarations so tests/follow.test.mjs can load this
    file with node:vm and exercise the pure helpers directly as sandbox
    globals, with no real DOM involved. Rendering uses DOM nodes +

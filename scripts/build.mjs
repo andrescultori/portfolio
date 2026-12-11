@@ -28,7 +28,7 @@ const LANGS = ["en", "pt"];
 /* André isn't settled on the new home page design yet — until this flips
    back to false, / and /pt/ show a minimal "Under construction" page
    instead of the real renderHomePage() output. Nothing else is affected:
-   /work/, project pages, admin.html and pm.html render exactly as
+   /work/ and the project pages render exactly as
    before. Flip this back to false (or delete it and the branch below)
    once the design is approved.
 
@@ -38,10 +38,11 @@ const LANGS = ["en", "pt"];
    back to false for good. See README.md/README.en.md. */
 const HOME_UNDER_CONSTRUCTION = process.env.PREVIEW_HOME === "1" ? false : true;
 
-/* Only admin.html/pm.html are copied as static templates now — every
-   public page (home, /work/, project pages, both languages) is fully
-   rendered from scripts/lib/render-*.mjs below, no HTML template file. */
-const INCLUDE = ["admin.html", "pm.html", "follow", "css", "js", "img", "data"];
+/* Static folders copied as-is — every public page (home, /work/, project
+   pages, both languages) is fully rendered from scripts/lib/render-*.mjs
+   below, no HTML template file. The admin lives in the private hub
+   (/hub redirects there), not in this repo. */
+const INCLUDE = ["follow", "css", "js", "img", "data"];
 
 function log(msg) {
   console.log(`[build] ${msg}`);
@@ -294,7 +295,7 @@ async function main() {
   writeFileSync(path.join(DIST, "sitemap.xml"), buildSitemapWithAlternates(sitemapEntries), "utf8");
   writeFileSync(
     path.join(DIST, "robots.txt"),
-    buildRobotsTxt(SITE_URL, { disallow: ["/admin.html", "/pm.html", "/follow/"] }),
+    buildRobotsTxt(SITE_URL, { disallow: ["/follow/"] }),
     "utf8"
   );
   writeFileSync(path.join(DIST, "_redirects"), buildRedirects(projects.map((p) => p.slug)), "utf8");

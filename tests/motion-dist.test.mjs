@@ -52,21 +52,9 @@ function projectHtml(overrides = {}, lang = "en") {
   return renderProjectPage({ lang, project, siteUrl: "https://example.com", social: SOCIAL }).html;
 }
 
-test("the home page loads js/motion.js with defer, admin.html/pm.html never load it", () => {
+test("the home page loads js/motion.js with defer", () => {
   const html = homeHtml();
   assert.match(html, /<script src="\/js\/motion\.js" defer><\/script>/);
-
-  ["admin.html", "pm.html"].forEach((file) => {
-    const adminHtml = readFileSync(path.join(REPO_ROOT, file), "utf8");
-    assert.ok(!adminHtml.includes("motion.js"), `${file} should never load the public motion layer`);
-  });
-});
-
-test("admin.html/pm.html never load css/site.css (public-only stylesheet)", () => {
-  ["admin.html", "pm.html"].forEach((file) => {
-    const html = readFileSync(path.join(REPO_ROOT, file), "utf8");
-    assert.ok(!html.includes("site.css"), `${file} should never load css/site.css`);
-  });
 });
 
 test("project pages load js/motion.js with defer, for both layouts (case-study and fallback)", () => {

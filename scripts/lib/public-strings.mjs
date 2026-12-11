@@ -82,7 +82,7 @@ export const STRINGS = {
     footer_copyright: "© 2026 André Scultori · Maringá, Brazil",
     footer_github: "GitHub",
     footer_linkedin: "LinkedIn",
-    footer_restricted: "Restricted area",
+    footer_hub: "Hub",
 
     work_index_h1: "Case studies",
     work_index_sub: "Every project, filterable by category.",
@@ -171,7 +171,7 @@ export const STRINGS = {
     footer_copyright: "© 2026 André Scultori · Maringá, Brasil",
     footer_github: "GitHub",
     footer_linkedin: "LinkedIn",
-    footer_restricted: "Área restrita",
+    footer_hub: "Hub",
 
     work_index_h1: "Estudos de caso",
     work_index_sub: "Todos os projetos, com filtro por categoria.",

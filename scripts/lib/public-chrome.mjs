@@ -135,7 +135,7 @@ export function renderFooter({ lang, social }) {
       <span class="footer-links">
         ${githubLink}
         ${linkedinLink}
-        <a class="u" href="/admin.html" style="opacity:.55;">${escapeHtml(s("footer_restricted"))}</a>
+        <a class="u" href="/hub" style="opacity:.55;">${escapeHtml(s("footer_hub"))}</a>
       </span>
     </div>`;
 }

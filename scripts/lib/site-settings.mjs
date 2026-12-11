@@ -20,7 +20,8 @@ export const SITE_SETTINGS_LINK_KEYS = ["github", "linkedin", "instagram"];
 /* Added for the public-site redesign's Contact section. booking must be
    https:// (an external scheduler link); cv_en/cv_pt accept either an
    https:// URL or a path under /cv/ (a file committed to this repo).
-   Mirrored by hand in js/admin.js (browser classic script). */
+   Mirrored by hand in the hub's site settings editor
+   (andrescultori/hub, src/lib/site-settings-form.ts). */
 export const SITE_SETTINGS_HTTPS_ONLY_LINK_KEYS = ["booking"];
 export const SITE_SETTINGS_CV_KEYS = ["cv_en", "cv_pt"];
 
@@ -33,7 +34,7 @@ export const METRIC_AFFIX_PATTERN = /^[~+%xkMh]{0,3}$/;
 
 /* Keeps only whitelisted keys with a non-empty string value. An empty
    string (or a missing key) means "no override" — that's how "Restaurar
-   padrão" in the admin panel works: it just clears the field. */
+   padrão" in the hub works: it just clears the field. */
 export function filterI18nOverrides(rawOverrides) {
   const result = { pt: {}, en: {} };
   if (!rawOverrides || typeof rawOverrides !== "object") return result;
