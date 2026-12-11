@@ -901,8 +901,18 @@ img { max-width: 100%; display: block; }
 .fallback-body { padding: 0 0 72px; display: flex; gap: 56px; flex-wrap: wrap; }
 .fallback-main { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .fallback-main p { font-size: 17px; color: var(--ink-2); }
-.fallback-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.fallback-shots img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+/* Every screenshot sits in the same 16:10 tile and is shown whole (contain), so a tall
+   phone capture can't stretch its grid row or distort its neighbours; desktop captures
+   (16:10) fill the tile exactly. */
+.fallback-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: start; }
+.fallback-shots img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--placeholder);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
 .fallback-side {
   flex: 0 1 280px;
   min-width: 220px;
