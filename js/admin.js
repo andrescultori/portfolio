@@ -29,6 +29,7 @@ function showAuthState(state) {
   document.getElementById("admin-login").style.display = state === "login" ? "block" : "none";
   document.getElementById("admin-forbidden").style.display = state === "forbidden" ? "block" : "none";
   document.getElementById("admin-tabs").style.display = state === "authorized" ? "flex" : "none";
+  document.getElementById("admin-publish").style.display = state === "authorized" ? "block" : "none";
   document.getElementById("admin-panel").style.display = state === "authorized" ? "block" : "none";
   document.getElementById("admin-form-section").style.display = "none";
   document.getElementById("admin-site-section").style.display = "none";
@@ -1045,6 +1046,93 @@ function bindSiteSettingsEvents() {
   });
 }
 
+/* "Publicar site" control: calls the publish-site Supabase Edge Function,
+   which checks is_portfolio_admin() server-side (this client-side gating is
+   just UX) and triggers the matching Cloudflare Pages deploy hook. The
+   function reads the caller's session from the Authorization header that
+   supabaseClient.functions.invoke() already attaches automatically — no
+   extra wiring needed beyond the existing login. */
+const PUBLISH_COOLDOWN_MS = 60000;
+let publishCooldownTimer = null;
+
+const PUBLISH_ERROR_MESSAGES = {
+  unauthorized: "Sessão expirada — faça login novamente.",
+  forbidden: "Você não tem permissão para publicar o site.",
+  invalid_target: "Alvo de publicação inválido.",
+  deploy_hook_not_configured: "O deploy hook não está configurado no servidor.",
+  deploy_hook_unreachable: "Não foi possível conectar ao serviço de deploy.",
+  deploy_hook_failed: "O serviço de deploy recusou a requisição.",
+};
+
+function formatSaoPauloTime(iso) {
+  const date = iso ? new Date(iso) : new Date();
+  try {
+    return new Intl.DateTimeFormat("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(date);
+  } catch (_) {
+    return date.toISOString().slice(11, 16);
+  }
+}
+
+async function extractPublishErrorMessage(error) {
+  try {
+    if (error && error.context && typeof error.context.json === "function") {
+      const body = await error.context.json();
+      if (body && body.error) return PUBLISH_ERROR_MESSAGES[body.error] || body.error;
+    }
+  } catch (_) {
+    // response wasn't JSON, or was already consumed — fall through
+  }
+  return (error && error.message) || "erro desconhecido";
+}
+
+function setPublishButtonsDisabled(disabled) {
+  document.getElementById("btn-publish-preview").disabled = disabled;
+  document.getElementById("btn-publish-production").disabled = disabled;
+}
+
+function schedulePublishCooldown() {
+  setPublishButtonsDisabled(true);
+  if (publishCooldownTimer) clearTimeout(publishCooldownTimer);
+  publishCooldownTimer = setTimeout(() => {
+    publishCooldownTimer = null;
+    setPublishButtonsDisabled(false);
+  }, PUBLISH_COOLDOWN_MS);
+}
+
+async function publishSite(target) {
+  const statusEl = document.getElementById("publish-status");
+  if (target === "production") {
+    const confirmed = window.confirm(
+      'Tem certeza que quer publicar em PRODUÇÃO? O site de produção continua mostrando a página "em construção" até a flag ser removida do código.'
+    );
+    if (!confirmed) return;
+  }
+
+  setPublishButtonsDisabled(true);
+  setStatus(statusEl, "Publicando…", "");
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke("publish-site", { body: { target } });
+    if (error) {
+      const detail = await extractPublishErrorMessage(error);
+      setStatus(statusEl, `Erro ao publicar: ${detail}`, "err");
+      setPublishButtonsDisabled(false);
+      return;
+    }
+    const hhmm = formatSaoPauloTime(data && data.startedAt);
+    setStatus(statusEl, `Build iniciado às ${hhmm} (America/Sao_Paulo)`, "ok");
+    schedulePublishCooldown();
+  } catch (err) {
+    setStatus(statusEl, `Erro ao publicar: ${err.message}`, "err");
+    setPublishButtonsDisabled(false);
+  }
+}
+
 async function handleLoginClick() {
   const statusEl = document.getElementById("login-status");
   try {
@@ -1068,6 +1156,8 @@ function bindEvents() {
   document.getElementById("btn-login-github").addEventListener("click", handleLoginClick);
   document.getElementById("btn-logout").addEventListener("click", logout);
   document.getElementById("btn-logout-forbidden").addEventListener("click", logout);
+  document.getElementById("btn-publish-preview").addEventListener("click", () => publishSite("preview"));
+  document.getElementById("btn-publish-production").addEventListener("click", () => publishSite("production"));
   document.getElementById("btn-new").addEventListener("click", () => openForm(null));
   document.getElementById("btn-cancel").addEventListener("click", () => {
     clearFormDirty();
