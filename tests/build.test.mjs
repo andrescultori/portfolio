@@ -14,7 +14,6 @@ import { renderProjectPage } from "../scripts/lib/render-project-page.mjs";
 import { renderCardHtml, renderNoscriptList } from "../scripts/lib/render-card.mjs";
 import { buildSitemap, buildRobotsTxt, buildPersonJsonLd } from "../scripts/lib/seo.mjs";
 import { resolveSiteUrl } from "../scripts/lib/site-url.mjs";
-import { shouldRerouteOnAuthEvent } from "../scripts/lib/admin-auth.mjs";
 import {
   SITE_SETTINGS_TEXT_KEYS,
   filterI18nOverrides,
@@ -577,69 +576,4 @@ test("buildPersonJsonLd includes image only when provided", () => {
     social: { github: "https://github.com/andrescultori", linkedin: "" },
   });
   assert.equal("image" in withoutImage, false);
-});
-
-// --- admin-auth: shouldRerouteOnAuthEvent ---------------------------------------
-
-test("shouldRerouteOnAuthEvent never reroutes on TOKEN_REFRESHED, even for a different user id", () => {
-  assert.equal(shouldRerouteOnAuthEvent("TOKEN_REFRESHED", "user-1", "user-1"), false);
-  assert.equal(shouldRerouteOnAuthEvent("TOKEN_REFRESHED", "user-2", "user-1"), false);
-  assert.equal(shouldRerouteOnAuthEvent("TOKEN_REFRESHED", null, "user-1"), false);
-});
-
-test("shouldRerouteOnAuthEvent always reroutes on SIGNED_OUT", () => {
-  assert.equal(shouldRerouteOnAuthEvent("SIGNED_OUT", null, "user-1"), true);
-  assert.equal(shouldRerouteOnAuthEvent("SIGNED_OUT", "user-1", "user-1"), true);
-});
-
-test("shouldRerouteOnAuthEvent skips a duplicate SIGNED_IN for the same already-authorized user", () => {
-  assert.equal(shouldRerouteOnAuthEvent("SIGNED_IN", "user-1", "user-1"), false);
-});
-
-test("shouldRerouteOnAuthEvent reroutes for a new login (different user, or none authorized yet)", () => {
-  assert.equal(shouldRerouteOnAuthEvent("SIGNED_IN", "user-2", "user-1"), true);
-  assert.equal(shouldRerouteOnAuthEvent("SIGNED_IN", "user-1", null), true);
-  assert.equal(shouldRerouteOnAuthEvent("SIGNED_IN", null, null), true);
-});
-
-// --- pm.html (project manager) ---------------------------------------
-
-test("pm.html is copied by the build and loads supabase-config before pm.js", () => {
-  const build = readFileSync(path.join(REPO_ROOT, "scripts", "build.mjs"), "utf8");
-  assert.match(build, /const INCLUDE = \[[^\]]*"pm\.html"/);
-  const html = readFileSync(path.join(REPO_ROOT, "pm.html"), "utf8");
-  const names = scriptSrcs(html);
-  const config = names.indexOf("js/supabase-config.js");
-  const pm = names.indexOf("js/pm.js");
-  assert.notEqual(config, -1);
-  assert.ok(pm > config, "js/supabase-config.js must load before js/pm.js");
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-});
-
-test("pm uses the admin login (no OAuth of its own) and both pages link to each other", () => {
-  const pmHtml = readFileSync(path.join(REPO_ROOT, "pm.html"), "utf8");
-  const pmJs = readFileSync(path.join(REPO_ROOT, "js", "pm.js"), "utf8");
-  const adminHtml = readFileSync(path.join(REPO_ROOT, "admin.html"), "utf8");
-  const adminJs = readFileSync(path.join(REPO_ROOT, "js", "admin.js"), "utf8");
-  assert.doesNotMatch(pmJs, /signInWithOAuth/);
-  assert.match(pmHtml, /href="admin\.html\?next=pm"/);
-  assert.match(pmHtml, /href="admin\.html#site"/);
-  assert.match(adminHtml, /id="btn-tab-pm" href="\/hub"/);
-  assert.match(adminJs, /next === "pm" \? "pm" : null/); // whitelist, not an open redirect
-});
-
-test("admin.html's project-manager button points to the hub, not pm.html directly", () => {
-  const adminHtml = readFileSync(path.join(REPO_ROOT, "admin.html"), "utf8");
-  assert.doesNotMatch(adminHtml, /id="btn-tab-pm" href="pm\.html"/);
-  assert.match(adminHtml, /id="btn-tab-pm" href="\/hub"/);
-});
-
-test("pm.html still loads supabase-config before pm.js and carries a banner pointing to the hub", () => {
-  const html = readFileSync(path.join(REPO_ROOT, "pm.html"), "utf8");
-  const names = scriptSrcs(html);
-  const config = names.indexOf("js/supabase-config.js");
-  const pm = names.indexOf("js/pm.js");
-  assert.notEqual(config, -1);
-  assert.ok(pm > config, "js/supabase-config.js must load before js/pm.js");
-  assert.match(html, /href="\/hub"/);
 });

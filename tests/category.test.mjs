@@ -1,9 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import vm from "node:vm";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
-import { readFileSync } from "node:fs";
 
 import {
   isValidCategory,
@@ -16,7 +12,6 @@ import { mapSupabaseRow } from "../scripts/lib/supabase-source.mjs";
 import { renderCardHtml, categoryLabelPt } from "../scripts/lib/render-card.mjs";
 import { renderProjectPage } from "../scripts/lib/render-project-page.mjs";
 
-const TESTS_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 function baseProject(overrides = {}) {
   return {
@@ -228,126 +223,3 @@ test("renderProjectPage shows the category eyebrow near the title on both layout
   assert.match(fallbackHtml, /<p class="eyebrow">Automation<\/p>/);
 });
 
-// --- js/admin.js whitelist/validation logic (vm sandbox, same pattern as
-// tests/admin-metrics.test.mjs) ------------------------------------------------
-
-function loadAdminSandbox() {
-  const adminSrc = readFileSync(path.join(TESTS_DIR, "..", "js", "admin.js"), "utf8");
-  const elementsById = new Map();
-  function makeFakeElement() {
-    return {
-      style: {},
-      className: "",
-      textContent: "",
-      value: "",
-      classList: { add: () => {}, toggle: () => {}, contains: () => false },
-      setAttribute: () => {},
-      getAttribute: () => null,
-      appendChild: () => {},
-      querySelector: () => null,
-      querySelectorAll: () => [],
-      addEventListener: () => {},
-    };
-  }
-  const fakeDocument = {
-    documentElement: makeFakeElement(),
-    createElement: () => makeFakeElement(),
-    querySelector: () => null,
-    querySelectorAll: () => [],
-    getElementById: (id) => {
-      if (!elementsById.has(id)) elementsById.set(id, makeFakeElement());
-      return elementsById.get(id);
-    },
-    addEventListener: () => {},
-  };
-  const sandbox = {
-    document: fakeDocument,
-    window: { addEventListener: () => {}, supabase: undefined },
-    SUPABASE_URL: "https://fake.supabase.co",
-    SUPABASE_PUBLISHABLE_KEY: "fake-key",
-    URL,
-    console,
-  };
-  vm.createContext(sandbox);
-  vm.runInContext(adminSrc, sandbox, { filename: "js/admin.js" });
-  return sandbox;
-}
-
-const adminSandbox = loadAdminSandbox();
-const ADMIN_SRC = readFileSync(path.join(TESTS_DIR, "..", "js", "admin.js"), "utf8");
-
-test("admin.js CATEGORY_VALUES mirrors validate.mjs's CATEGORY_VALUES exactly", () => {
-  // CATEGORY_VALUES is declared with `const`, which node:vm never exposes as
-  // a property on the sandbox's global object (unlike `var`/function
-  // declarations) — extract it from source instead of from the sandbox.
-  const match = ADMIN_SRC.match(/const CATEGORY_VALUES = (\[[^\]]*\]);/);
-  assert.ok(match, "CATEGORY_VALUES declaration not found in js/admin.js");
-  assert.deepEqual(JSON.parse(match[1]), ["data-bi", "automation", "apps"]);
-});
-
-test("admin.js isValidPowerBiUrl mirrors validate.mjs's rule", () => {
-  assert.equal(adminSandbox.isValidPowerBiUrl("https://app.powerbi.com/view?r=abc"), true);
-  assert.equal(adminSandbox.isValidPowerBiUrl("https://evil.com/app.powerbi.com"), false);
-  assert.equal(adminSandbox.isValidPowerBiUrl("http://app.powerbi.com/view"), false);
-});
-
-test("admin.js mapRowToProject reads category/case_study/powerbi_url, defaulting category to 'apps'", () => {
-  const mapped = adminSandbox.mapRowToProject({ slug: "x", title: "X" });
-  assert.equal(mapped.category, "apps");
-  assert.equal(mapped.caseStudy, null);
-  assert.equal(mapped.powerbiUrl, "");
-
-  const withFields = adminSandbox.mapRowToProject({
-    slug: "x",
-    title: "X",
-    category: "data-bi",
-    case_study: { problem: { pt: "P", en: "" } },
-    powerbi_url: "https://app.powerbi.com/view?r=1",
-  });
-  assert.equal(withFields.category, "data-bi");
-  assert.deepEqual(withFields.caseStudy, { problem: { pt: "P", en: "" } });
-  assert.equal(withFields.powerbiUrl, "https://app.powerbi.com/view?r=1");
-});
-
-test("admin.js projectToRow writes category/case_study/powerbi_url back to their snake_case columns", () => {
-  const row = adminSandbox.projectToRow({
-    slug: "x",
-    title: "X",
-    cardImage: "",
-    screenshots: [],
-    description: {},
-    stack: [],
-    links: {},
-    note: null,
-    commercial: false,
-    featured: false,
-    sortOrder: 0,
-    draft: false,
-    category: "automation",
-    caseStudy: { problem: { pt: "P", en: "" } },
-    powerbiUrl: "https://app.powerbi.com/view?r=1",
-  });
-  assert.equal(row.category, "automation");
-  assert.deepEqual(row.case_study, { problem: { pt: "P", en: "" } });
-  assert.equal(row.powerbi_url, "https://app.powerbi.com/view?r=1");
-});
-
-test("admin.js projectToRow writes powerbi_url as null (not an empty string) when unset", () => {
-  const row = adminSandbox.projectToRow({
-    slug: "x",
-    title: "X",
-    screenshots: [],
-    description: {},
-    stack: [],
-    links: {},
-    note: null,
-    commercial: false,
-    featured: false,
-    sortOrder: 0,
-    draft: false,
-    category: "apps",
-    caseStudy: null,
-    powerbiUrl: "",
-  });
-  assert.equal(row.powerbi_url, null);
-});

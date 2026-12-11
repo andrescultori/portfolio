@@ -11,8 +11,8 @@ export function isHttpsUrl(value) {
 }
 
 /* A CV/resume link: either an https:// URL, or a path the admin uploaded
-   under /cv/ in this repo. Mirrored in js/admin.js (browser classic
-   script, can't import this Node module). */
+   under /cv/ in this repo. Mirrored in the hub's editors
+   (andrescultori/hub, src/lib/site-settings-form.ts). */
 export function isValidCvValue(value) {
   if (typeof value !== "string") return false;
   const v = value.trim();
@@ -22,9 +22,10 @@ export function isValidCvValue(value) {
 }
 
 /* Project category: used for the home page filter and the card/page badge.
-   Mirrored by hand in js/main.js, js/project.js, js/admin.js (browser
-   classic scripts) and in the portfolio_projects.category CHECK
-   constraint — keep all four in sync if a category is ever added. */
+   Mirrored by hand in js/main.js, js/project.js and the hub's project
+   editor (andrescultori/hub, src/lib/portfolio-form.ts), and in the
+   portfolio_projects.category CHECK constraint — keep all in sync if a
+   category is ever added. */
 export const CATEGORY_VALUES = ["data-bi", "automation", "apps"];
 
 export function isValidCategory(value) {
@@ -32,8 +33,8 @@ export function isValidCategory(value) {
 }
 
 /* Power BI embeds must be https:// on app.powerbi.com exactly — same rule
-   as portfolio_projects.powerbi_url's CHECK constraint and the admin
-   form's client-side validation (mirrored there, Node can't be imported
+   as portfolio_projects.powerbi_url's CHECK constraint and the hub
+   editor's client-side validation (mirrored there, Node can't be imported
    from that browser classic script). */
 export function isValidPowerBiUrl(value) {
   if (typeof value !== "string" || !value.trim()) return false;
@@ -48,7 +49,7 @@ export function isValidPowerBiUrl(value) {
 /* case_study.metrics: up to 3 headline numbers for the case-study page's
    dark result strip. Each needs a non-empty value, a label in at least one
    language, and a kind flagging whether it's measured or estimated — never
-   rendered unlabeled. Mirrored in js/admin.js (browser classic script). */
+   rendered unlabeled. Mirrored in the hub's project editor. */
 export const CASE_STUDY_METRIC_KIND_VALUES = ["measured", "estimated"];
 export const CASE_STUDY_METRICS_MAX = 3;
 

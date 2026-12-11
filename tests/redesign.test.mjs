@@ -9,6 +9,7 @@ import { filterLinks } from "../scripts/lib/site-settings.mjs";
 import { buildSitemapWithAlternates, buildRobotsTxt } from "../scripts/lib/seo.mjs";
 import { buildRedirects } from "../scripts/lib/redirects.mjs";
 import { homePath, workIndexPath, projectPath } from "../scripts/lib/public-urls.mjs";
+import { renderFooter } from "../scripts/lib/public-chrome.mjs";
 import { renderHomePage } from "../scripts/lib/render-home.mjs";
 import { renderWorkIndexPage } from "../scripts/lib/render-work-index.mjs";
 import { renderProjectPage } from "../scripts/lib/render-project-page.mjs";
@@ -111,12 +112,11 @@ test("buildSitemapWithAlternates emits one <url> per entry with en/pt-BR/x-defau
   assert.match(xml, /hreflang="x-default" href="https:\/\/example\.com\/"/);
 });
 
-// --- robots.txt: admin/pm disallowed -----------------------------------------
+// --- robots.txt: disallowed paths -----------------------------------------
 
-test("buildRobotsTxt disallows admin.html/pm.html when passed, but stays backward-compatible without them", () => {
-  const withDisallow = buildRobotsTxt("https://example.com", { disallow: ["/admin.html", "/pm.html"] });
-  assert.match(withDisallow, /Disallow: \/admin\.html/);
-  assert.match(withDisallow, /Disallow: \/pm\.html/);
+test("buildRobotsTxt disallows the given paths, but stays backward-compatible without them", () => {
+  const withDisallow = buildRobotsTxt("https://example.com", { disallow: ["/follow/"] });
+  assert.match(withDisallow, /Disallow: \/follow\//);
 
   const plain = buildRobotsTxt("https://example.com");
   assert.equal(plain, "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n");
@@ -351,8 +351,8 @@ test("dist/_redirects and dist/robots.txt exist with the expected rules", { skip
   const redirects = readFileSync(path.join(DIST, "_redirects"), "utf8");
   assert.match(redirects, /\/contato\.html \/#contact 301/);
   const robots = readFileSync(path.join(DIST, "robots.txt"), "utf8");
-  assert.match(robots, /Disallow: \/admin\.html/);
-  assert.match(robots, /Disallow: \/pm\.html/);
+  assert.match(robots, /Disallow: \/follow\//);
+  assert.doesNotMatch(robots, /admin\.html|pm\.html/);
 });
 
 test("classes combined with .wrap never zero the horizontal gutter", async () => {
@@ -396,4 +396,26 @@ test("nav menu closes on scroll, Escape, link tap and resize", async () => {
   for (const needle of ['addEventListener(\n    "scroll"', '"Escape"', 'closest("a")', '"resize"']) {
     assert.ok(js.includes(needle), "missing: " + needle);
   }
+});
+
+// --- the old admin/pm pages are gone; the footer points to the hub ------------
+
+test("the public footer links to /hub (in both languages), never to the retired admin.html", () => {
+  for (const lang of ["en", "pt"]) {
+    const html = renderFooter({ lang, social: { github: "", linkedin: "" } });
+    assert.match(html, /<a class="u" href="\/hub"[^>]*>Hub<\/a>/);
+    assert.doesNotMatch(html, /admin\.html|pm\.html/);
+  }
+});
+
+test("the build no longer copies admin.html/pm.html and the repo no longer has them", () => {
+  const build = readFileSync(path.join(REPO_ROOT, "scripts", "build.mjs"), "utf8");
+  assert.match(build, /const INCLUDE = \["follow", "css", "js", "img", "data"\];/);
+  for (const f of ["admin.html", "pm.html", "js/admin.js", "js/pm.js", "css/styles.css"])
+    assert.equal(existsSync(path.join(REPO_ROOT, f)), false, `${f} should be gone`);
+});
+
+test("/follow/ and its three dependencies are still in the repo", () => {
+  for (const f of ["follow/index.html", "js/follow.js", "css/follow.css", "js/supabase-config.js"])
+    assert.equal(existsSync(path.join(REPO_ROOT, f)), true, `${f} must stay`);
 });

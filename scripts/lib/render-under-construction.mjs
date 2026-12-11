@@ -4,8 +4,8 @@ import { renderHead, renderFooter, skipLink, pageShell, homeLangRedirectScript }
 
 /* Temporary stand-in for the real home page while André finalizes the
    redesign (see build.mjs's HOME_UNDER_CONSTRUCTION flag) — only the
-   home page (/ and /pt/) is affected; /work/, project pages, admin.html
-   and pm.html are untouched. Deliberately minimal and self-contained
+   home page (/ and /pt/) is affected; /work/ and the project pages are
+   untouched. Deliberately minimal and self-contained
    (no nav, since there's nothing to navigate to yet) so it's safe to
    flip back to the real renderHomePage() at any time. */
 
