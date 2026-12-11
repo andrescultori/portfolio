@@ -419,3 +419,14 @@ test("/follow/ and its three dependencies are still in the repo", () => {
   for (const f of ["follow/index.html", "js/follow.js", "css/follow.css", "js/supabase-config.js"])
     assert.equal(existsSync(path.join(REPO_ROOT, f)), true, `${f} must stay`);
 });
+
+// --- project-page screenshots keep one tile size ---------------------------------
+
+test("fallback screenshots are fixed 16:10 tiles shown whole, so a tall capture can't stretch the grid", () => {
+  const css = readFileSync(path.join(REPO_ROOT, "css", "site.css"), "utf8");
+  const grid = css.match(/\.fallback-shots \{([^}]*)\}/)[1];
+  const img = css.match(/\.fallback-shots img \{([^}]*)\}/)[1];
+  assert.match(grid, /align-items:\s*start/);
+  assert.match(img, /aspect-ratio:\s*16\s*\/\s*10/);
+  assert.match(img, /object-fit:\s*contain/);
+});
