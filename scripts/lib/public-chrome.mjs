@@ -1,6 +1,15 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { escapeHtml, safeJsonLd } from "./html.mjs";
 import { t } from "./public-strings.mjs";
 import { HOME_SECTIONS } from "./home-sections.mjs";
+
+/* Fingerprint of css/site.css: a changed stylesheet gets a new URL, so a browser or edge
+   cache can never keep serving old CSS against new HTML (stale layout after a publish). */
+const CSS_VERSION = createHash("sha256")
+  .update(readFileSync(new URL("../../css/site.css", import.meta.url)))
+  .digest("hex")
+  .slice(0, 10);
 
 const FONTS_LINK =
   '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">';
@@ -28,7 +37,7 @@ export function renderHead({ lang, title, description, canonicalUrl, altUrls, og
   <meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   ${FONTS_LINK}
-  <link rel="stylesheet" href="/css/site.css">${jsonLdTag}`;
+  <link rel="stylesheet" href="/css/site.css?v=${CSS_VERSION}">${jsonLdTag}`;
 }
 
 /* Inline bootstrap: adds "js" before motion.js runs any observer, and a

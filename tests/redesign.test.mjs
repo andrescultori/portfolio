@@ -430,3 +430,15 @@ test("fallback screenshots are fixed 16:10 tiles shown whole, so a tall capture 
   assert.match(img, /aspect-ratio:\s*16\s*\/\s*10/);
   assert.match(img, /object-fit:\s*contain/);
 });
+
+test("the stylesheet link carries a content fingerprint so stale CSS is never reused", async () => {
+  const { renderHead } = await import("../scripts/lib/public-chrome.mjs");
+  const head = renderHead({
+    lang: "en",
+    title: "t",
+    description: "d",
+    canonicalUrl: "https://x/",
+    altUrls: { en: "https://x/", pt: "https://x/pt/" },
+  });
+  assert.match(head, /href="\/css\/site\.css\?v=[0-9a-f]{10}"/);
+});
