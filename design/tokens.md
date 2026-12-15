@@ -42,7 +42,7 @@ Not in the portfolio, so not in `tokens.json`: `--sidebar`, `--chip` (same value
 ## Not aligned yet (on purpose, for now)
 
 - **Radii.** Portfolio: buttons 6 px, cards 12 px. Hub: controls 8 px, cards 10 px. André wants them aligned but is still finalizing the design; both sides are recorded under `differs.radii` and tested, so the later change is a deliberate one.
-- **Status colors.** The hub uses `success #4ccb8b`, `warning #f2b54a`, `danger #e5707a`. The client page `/follow/` uses its own `--fw-ok #7fd1a0` and `--fw-warn #f2958d`, and is not edited, so the Client view preview in the hub is close to, not identical with, what a client sees.
+- **Status colors.** The hub uses `success #4ccb8b`, `warning #f2b54a`, `danger #e5707a`. The portfolio has no equivalent UI, so these aren't in `tokens.json`'s shared section.
 
 ## Contrast rules (both products)
 

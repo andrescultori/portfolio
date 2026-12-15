@@ -8,17 +8,15 @@ Site estático (HTML/CSS/JS puro, sem build) publicado via Cloudflare Pages em *
 
 ## Estrutura
 
-O site público (home, /work/, páginas de projeto) é **100% pré-renderizado**: não existe mais HTML-template + JS client-side juntando os dados em runtime. `scripts/build.mjs` gera cada página inteira a partir de `scripts/lib/render-*.mjs`, em inglês (raiz `/`) e português (`/pt/`), e o navegador só carrega `css/site.css` + `js/motion.js` (puramente de apresentação — animações e o menu mobile, nada de dados). O painel de administração (projetos, configurações do site, botões de publicar e o gerenciador de projetos pessoal) **não vive mais neste repositório**: foi para o hub privado (`andrescultori/hub`), acessível por `/hub` (redireciona) e pelo link "Hub" no rodapé.
+O site público (home, /work/, páginas de projeto) é **100% pré-renderizado**: não existe mais HTML-template + JS client-side juntando os dados em runtime. `scripts/build.mjs` gera cada página inteira a partir de `scripts/lib/render-*.mjs`, em inglês (raiz `/`) e português (`/pt/`), e o navegador só carrega `css/site.css` + `js/motion.js` (puramente de apresentação — animações e o menu mobile, nada de dados). O painel de administração (projetos, configurações do site, botões de publicar e o gerenciador de projetos pessoal) e a visão do cliente (antes `/follow/`) **não vivem mais neste repositório**: foram para o hub privado (`andrescultori/hub`, visão do cliente em `/follow/#t=<token>` lá), acessível por `/hub` (redireciona) e pelo link "Hub" no rodapé. A URL antiga `/follow/` deste repositório foi removida de propósito (404), sem redirect — os quatro tokens em uso foram rotacionados e os clientes já têm os links novos.
 
 ```
 css/
   site.css                   Estilos do site público
-  follow.css                  Estilos da página /follow/ (visão do cliente)
 js/
   motion.js                  Camada de animação do site público (ver seção "Motion" abaixo) + o menu mobile
   story.js                   História de dados do hero da home (dados soltos → painel, guiada pelo scroll)
-  supabase-config.js          URL e chave pública (publishable) do projeto Supabase — usado por /follow/
-  follow.js                   Lógica da página /follow/ (visão do cliente)
+  supabase-config.js          URL e chave pública (publishable) do projeto Supabase — lido pelo build (scripts/lib/config.mjs) pra buscar os dados dos projetos; sem consumidor no navegador desde que /follow/ saiu deste repo
   social.js                   Defaults de links/currículo (lidos pelo build, não pelo navegador)
 data/
   projects.json               Snapshot estático dos projetos — fallback se o Supabase cair
@@ -59,7 +57,7 @@ Esse arquivo só é lido quando o site não consegue falar com o Supabase. Edit�
 O Cloudflare Pages builda o site a cada push com `npm run build` (`scripts/build.mjs`, build command/output directory configurados no painel do Cloudflare Pages: `npm run build` / `dist`), que gera o site **inteiro, em inglês e português, totalmente pré-renderizado** em `dist/` — sem nenhuma troca de idioma em runtime: cada idioma é uma árvore de páginas separada.
 
 - **URLs**: inglês (padrão) na raiz — `/`, `/work/`, `/projects/<slug>/`; português em `/pt/` — `/pt/`, `/pt/trabalhos/`, `/pt/projetos/<slug>/`. Cada página carrega `<link rel="alternate" hreflang="...">` apontando pra sua irmã no outro idioma, mais `x-default` → inglês.
-- **`dist/sitemap.xml`** lista as duas versões de cada página com seus `hreflang`; **`dist/robots.txt`** permite tudo exceto `/follow/`; **`dist/_redirects`** (lido pelo Cloudflare Pages) redireciona 301 as URLs antigas de antes desse redesign (`/projeto/<slug>/` → `/pt/projetos/<slug>/`, `/contato.html` → `/#contact`, `/projeto.html` → `/work/`).
+- **`dist/sitemap.xml`** lista as duas versões de cada página com seus `hreflang`; **`dist/robots.txt`** permite tudo (não há mais páginas privadas neste repositório — admin, pm e follow foram todos retirados); **`dist/_redirects`** (lido pelo Cloudflare Pages) redireciona 301 as URLs antigas de antes desse redesign (`/projeto/<slug>/` → `/pt/projetos/<slug>/`, `/contato.html` → `/#contact`, `/projeto.html` → `/work/`).
 - **Fonte dos dados no build**: primeiro tenta o Supabase; se falhar (rede, erro HTTP, JSON inválido, timeout de 10s) ou vier vazio, cai para `data/projects.json`. Rascunhos (`draft: true`) são sempre descartados, mesmo que o Supabase devolva algum.
 - O mesmo vale para as configurações da aba "Site" (`portfolio_site_settings`): se o Supabase não responder, o build usa os valores padrão já embutidos no código.
 - **`PRERENDER_SOURCE=json`**: força o build a ignorar o Supabase e usar só `data/projects.json` — útil para testes e builds 100% offline/determinísticos.

@@ -42,15 +42,8 @@ test("portfolio-side radii recorded under differs still match", () => {
   }
 });
 
-test("/follow/ keeps its own status colors, as recorded under differs", () => {
-  const follow = read("css/follow.css");
-  for (const [name, value] of Object.entries(tokens.differs.status.follow)) {
-    assert.match(follow, new RegExp(`${name}:\\s*${value}`, "i"));
-  }
-});
-
 test("the old violet accent is gone from the repo's CSS", () => {
-  for (const f of ["css/site.css", "css/follow.css"]) assert.doesNotMatch(read(f), /#5b4cf0/i);
+  assert.doesNotMatch(read("css/site.css"), /#5b4cf0/i);
 });
 
 test("design/tokens.md exists next to the JSON", () => {

@@ -115,8 +115,8 @@ test("buildSitemapWithAlternates emits one <url> per entry with en/pt-BR/x-defau
 // --- robots.txt: disallowed paths -----------------------------------------
 
 test("buildRobotsTxt disallows the given paths, but stays backward-compatible without them", () => {
-  const withDisallow = buildRobotsTxt("https://example.com", { disallow: ["/follow/"] });
-  assert.match(withDisallow, /Disallow: \/follow\//);
+  const withDisallow = buildRobotsTxt("https://example.com", { disallow: ["/private/"] });
+  assert.match(withDisallow, /Disallow: \/private\//);
 
   const plain = buildRobotsTxt("https://example.com");
   assert.equal(plain, "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n");
@@ -351,8 +351,8 @@ test("dist/_redirects and dist/robots.txt exist with the expected rules", { skip
   const redirects = readFileSync(path.join(DIST, "_redirects"), "utf8");
   assert.match(redirects, /\/contato\.html \/#contact 301/);
   const robots = readFileSync(path.join(DIST, "robots.txt"), "utf8");
-  assert.match(robots, /Disallow: \/follow\//);
-  assert.doesNotMatch(robots, /admin\.html|pm\.html/);
+  assert.doesNotMatch(robots, /Disallow:/, "nothing in this repo is private anymore — admin, pm and follow all moved out");
+  assert.doesNotMatch(robots, /admin\.html|pm\.html|follow/);
 });
 
 test("classes combined with .wrap never zero the horizontal gutter", async () => {
@@ -408,16 +408,20 @@ test("the public footer links to /hub (in both languages), never to the retired 
   }
 });
 
-test("the build no longer copies admin.html/pm.html and the repo no longer has them", () => {
+test("the build no longer copies admin.html/pm.html/follow and the repo no longer has them", () => {
   const build = readFileSync(path.join(REPO_ROOT, "scripts", "build.mjs"), "utf8");
-  assert.match(build, /const INCLUDE = \["follow", "css", "js", "img", "data"\];/);
-  for (const f of ["admin.html", "pm.html", "js/admin.js", "js/pm.js", "css/styles.css"])
+  assert.match(build, /const INCLUDE = \["css", "js", "img", "data"\];/);
+  for (const f of [
+    "admin.html", "pm.html", "js/admin.js", "js/pm.js", "css/styles.css",
+    "follow", "follow/index.html", "js/follow.js", "css/follow.css",
+  ])
     assert.equal(existsSync(path.join(REPO_ROOT, f)), false, `${f} should be gone`);
 });
 
-test("/follow/ and its three dependencies are still in the repo", () => {
-  for (const f of ["follow/index.html", "js/follow.js", "css/follow.css", "js/supabase-config.js"])
-    assert.equal(existsSync(path.join(REPO_ROOT, f)), true, `${f} must stay`);
+test("js/supabase-config.js stays — the build still reads it at build time, even with admin/pm/follow gone", () => {
+  assert.equal(existsSync(path.join(REPO_ROOT, "js", "supabase-config.js")), true);
+  const build = readFileSync(path.join(REPO_ROOT, "scripts", "build.mjs"), "utf8");
+  assert.match(build, /supabase-config\.js/);
 });
 
 // --- project-page screenshots keep one tile size ---------------------------------
