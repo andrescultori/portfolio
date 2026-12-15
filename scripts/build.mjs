@@ -40,9 +40,9 @@ const HOME_UNDER_CONSTRUCTION = process.env.PREVIEW_HOME === "1" ? false : true;
 
 /* Static folders copied as-is — every public page (home, /work/, project
    pages, both languages) is fully rendered from scripts/lib/render-*.mjs
-   below, no HTML template file. The admin lives in the private hub
-   (/hub redirects there), not in this repo. */
-const INCLUDE = ["follow", "css", "js", "img", "data"];
+   below, no HTML template file. The admin and the client view ("follow")
+   both live in the private hub (/hub redirects there), not in this repo. */
+const INCLUDE = ["css", "js", "img", "data"];
 
 function log(msg) {
   console.log(`[build] ${msg}`);
@@ -293,11 +293,7 @@ async function main() {
 
   // sitemap.xml + robots.txt + _redirects
   writeFileSync(path.join(DIST, "sitemap.xml"), buildSitemapWithAlternates(sitemapEntries), "utf8");
-  writeFileSync(
-    path.join(DIST, "robots.txt"),
-    buildRobotsTxt(SITE_URL, { disallow: ["/follow/"] }),
-    "utf8"
-  );
+  writeFileSync(path.join(DIST, "robots.txt"), buildRobotsTxt(SITE_URL), "utf8");
   writeFileSync(path.join(DIST, "_redirects"), buildRedirects(projects.map((p) => p.slug)), "utf8");
 
   // --- Summary ---
