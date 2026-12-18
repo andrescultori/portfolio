@@ -1,0 +1,37 @@
+# Portfolio — André Scultori
+
+Personal bilingual (EN default, PT under `/pt/`) portfolio, rendered by `scripts/build.mjs` into `dist/` and hosted on Cloudflare Pages. Personal project, no client.
+
+## Commands
+```bash
+npm run build   # writes dist/; add PRERENDER_SOURCE=json to skip Supabase
+PREVIEW_HOME=1 npm run build && npx serve dist   # preview the real home locally
+npm test
+bash scripts/check.sh   # all checks; must pass before a PR
+```
+No install step: the repo has no dependencies.
+
+## Things the code doesn't show
+- Supabase project ref: rbtcgurgjoounqwokygj (André's org), shared with his other apps. This site owns the `portfolio_*` objects; the `pm_*` tables belong to the hub (`andrescultori/hub`).
+- The build reads projects and site settings from Supabase and falls back to `data/projects.json`. Content is edited in the hub, whose Publish buttons trigger deploys.
+- Cloudflare Pages builds `main` for production and the `preview` branch with `PREVIEW_HOME=1`; `.github/workflows/sync-preview.yml` fast-forwards `preview` from `main`.
+- Production still shows the "Em construção" placeholder: `HOME_UNDER_CONSTRUCTION` in `scripts/build.mjs`, asserted by `tests/under-construction.test.mjs`. Going live is André's call.
+- Only `css`, `js`, `img` and `data` are copied into `dist/` (`INCLUDE` in `build.mjs`); a new top-level file is not public unless added there.
+
+## Working with André
+- Judgment calls (client names in `data/` and screenshots, licenses, what to sanitize) are his: ask before deciding.
+- Open a PR and give him the link; he merges. (Merging is also blocked by a deny rule.)
+- Prefer the lowest running cost: free tiers, no new paid services.
+- UI copy in English and pt-BR; code, comments and commits in English.
+
+## Data rules
+- Schema changes go in `supabase/migrations/` so they're reviewed and reversible; never change production from chat.
+- New tables get RLS and explicit policies in the same migration — the site's data is read with a publishable key, so RLS is the only access control.
+- Client demos use fictional data only.
+
+## Model and context
+- Routine coding runs on Sonnet; search subagents on Haiku; audits, security and architecture on Opus. When a `[model-router]` note disagrees clearly with the current model, ask once per task type.
+- Set depth with the effort setting, not with phrases in prompts.
+- One session per task. When a task is committed, start fresh; keep handoff state in `docs/handoff.md` (done / next / decisions / open questions) rather than in the chat.
+- After two failed fixes on the same problem, stop and write the handoff instead of trying a third time.
+- Ask André before anything that fans out to 5+ subagents.
