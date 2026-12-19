@@ -93,7 +93,7 @@ function placeholderVisualHtml() {
 const SLUG_VISUALS = {
   "processo-seletivo": flowVisualHtml,
   "dashboard-financeiro": (lang) => biMockVisualHtml(lang),
-  "orcamentos-felipe-blaya": quoteCardVisualHtml,
+  "sistema-de-orcamentos": quoteCardVisualHtml,
   "agape-multimidia": wireframeVisualHtml,
 };
 

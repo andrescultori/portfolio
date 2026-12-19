@@ -180,7 +180,7 @@ test("every project visual is wrapped aria-hidden", () => {
   const cases = [
     { slug: "processo-seletivo" },
     { slug: "dashboard-financeiro" },
-    { slug: "orcamentos-felipe-blaya" },
+    { slug: "sistema-de-orcamentos" },
     { slug: "agape-multimidia" },
     { slug: "something-else" },
     { slug: "has-image", cardImage: "img/x.jpg" },
