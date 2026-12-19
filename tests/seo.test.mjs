@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
+import { resolveSiteUrl } from "../scripts/lib/site-url.mjs";
 import { fileURLToPath } from "node:url";
 
 const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");
@@ -49,4 +50,11 @@ test("robots.txt and sitemap.xml are built and agree on the host", { skip: !exis
   const host = robots.match(/Sitemap: (https?:\/\/[^/]+)\/sitemap\.xml/);
   assert.ok(host, "robots.txt names the sitemap");
   assert.ok(readFileSync(path.join(DIST, "sitemap.xml"), "utf8").includes(`<loc>${host[1]}/</loc>`));
+});
+
+test("SITE_URL typed without a scheme still yields an absolute https URL", () => {
+  assert.equal(resolveSiteUrl({ SITE_URL: "andrescultori.pages.dev" }).url, "https://andrescultori.pages.dev");
+  assert.equal(resolveSiteUrl({ SITE_URL: " example.com/ " }).url, "https://example.com/");
+  assert.equal(resolveSiteUrl({ SITE_URL: "http://localhost:8788" }).url, "http://localhost:8788");
+  assert.equal(resolveSiteUrl({ CF_PAGES_URL: "abc.pages.dev" }).url, "https://abc.pages.dev");
 });
