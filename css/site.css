@@ -893,7 +893,13 @@ img { max-width: 100%; display: block; }
 .cs-step-content { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
 .cs-step-content .cs-section-body { flex: none; max-width: 700px; }
 .cs-step-content h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-.cs-step-figure { margin: 8px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.cs-step-figures { display: grid; gap: 12px; margin-top: 8px; grid-template-columns: 1fr; }
+.cs-step-figures--2, .cs-step-figures--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-step-figures--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 600px) {
+  .cs-step-figures--3, .cs-step-figures--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.cs-step-figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
 .cs-step-figure img { display: block; width: 100%; height: auto; }
 @media (max-width: 600px) {
   .cs-timeline { gap: 40px; }
