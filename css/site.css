@@ -746,6 +746,8 @@ img { max-width: 100%; display: block; }
 .work-title { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; transition: color 0.15s ease; }
 .work-result { font-family: "Space Grotesk", monospace; font-size: 14px; }
 .work-stack { font-size: 14px; color: var(--muted); }
+.stack-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.stack-text-more { color: var(--muted); opacity: 0.8; }
 
 .section-head-row {
   display: flex;
@@ -954,8 +956,9 @@ img { max-width: 100%; display: block; }
 .cs-cta-inner h2 { max-width: 760px; font-size: 38px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
 
 /* Fallback project page (no case study) */
-.fallback-header { padding: 56px 0 48px; display: flex; flex-direction: column; gap: 20px; max-width: 860px; }
-.fallback-header h1 { font-size: 42px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.fallback-header { padding: 56px 0 48px; }
+.fallback-header .wrap { display: flex; flex-direction: column; gap: 20px; }
+.fallback-header h1 { max-width: 860px; font-size: 42px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
 .fallback-body { padding: 0 0 72px; display: flex; gap: 56px; flex-wrap: wrap; }
 .fallback-main { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .fallback-main p { font-size: 17px; color: var(--ink-2); }
@@ -982,6 +985,18 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   gap: 16px;
   align-self: flex-start;
+}
+@media (max-width: 640px) {
+  .fallback-side { flex: 1 1 100%; }
+}
+.badge-soft {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 12px;
+  font-weight: 500;
 }
 .fallback-side h4 { font-size: 13px; font-family: "Space Grotesk", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .fallback-side .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1036,6 +1051,7 @@ img { max-width: 100%; display: block; }
 }
 .work-index-cover img { width: 100%; height: 100%; object-fit: cover; }
 .work-index-meta { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.work-index-desc { margin: 0; max-width: 70ch; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 
 @media (max-width: 640px) {
   .work-index-cover { display: none; }

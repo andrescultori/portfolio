@@ -168,13 +168,13 @@ test("renderHomePage shows at most 4 featured projects, from any category, as wo
   assert.ok(!html.includes("/projects/e/"));
 });
 
-test("a featured project's work-row shows icons for its first 4 stack items and folds the rest into +N", () => {
+test("a featured project's work-row names its first 4 stack items as text and folds the rest into +N", () => {
   const projects = [project({ slug: "a", stack: ["one", "two", "three", "four", "five"] })];
   const html = renderHomePage({ lang: "en", ...homeArgs({ projects }) });
-  const row = html.match(/<div class="work-stack">[\s\S]*?<\/ul>/)[0];
-  for (const name of ["one", "two", "three", "four"]) assert.ok(row.includes(`<li title="${name}">`), name);
-  assert.ok(!row.includes(`<li title="five">`));
-  assert.match(row, /<li class="stack-more" title="five">\+1/);
+  const row = html.match(/<p class="stack-text">[\s\S]*?<\/p>/)[0];
+  assert.ok(row.includes("one · two · three · four"));
+  assert.ok(!row.includes("five"));
+  assert.match(row, /<span class="stack-text-more">\+1<\/span>/);
 });
 
 test("stack icons: known tools get an svg, unknown ones a badge, names stay readable", () => {

@@ -32,7 +32,7 @@ img/
 
 ### Through the hub (normal way)
 
-Projects and site settings (photo, links, texts, metrics) are edited in the private hub (`andrescultori/hub`): open `/hub` (or the "Hub" link in the footer), sign in with the authorized account and use the **Portfolio** area: create, edit and delete projects, upload images, order the 4 home slots, and **Site settings**. Edits are saved to Supabase at once, but the prerendered HTML only reflects them after the next deploy: use **Publish preview** / **Publish to production** in that same area.
+Projects and site settings (photo, links, texts, metrics) are edited in the private hub (`andrescultori/hub`): open `/hub`, sign in with the authorized account and use the **Portfolio** area: create, edit and delete projects, upload images, order the 4 home slots, and **Site settings**. Edits are saved to Supabase at once, but the prerendered HTML only reflects them after the next deploy: use **Publish preview** / **Publish to production** in that same area.
 
 ### Editing `data/projects.json` by hand (fallback / emergency mode)
 

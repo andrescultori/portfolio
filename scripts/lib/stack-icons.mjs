@@ -68,6 +68,17 @@ export function stackTagHtml(label) {
 
 /* Icons only, for tight rows. Each item keeps its name as text for screen
    readers and as a tooltip; items past `max` collapse into "+N". */
+/* Plain-text tool names ("Power BI · n8n · SharePoint") for cards, where
+   recruiters keyword-scan and icons alone are unreadable. Project pages keep
+   the icon tags, which already sit beside their names. */
+export function stackTextHtml(stack, max = 4) {
+  const items = Array.isArray(stack) ? stack.filter(Boolean) : [];
+  if (!items.length) return "";
+  const shown = items.slice(0, max).map((s) => escapeHtml(s)).join(" · ");
+  const rest = items.length - max;
+  return `<p class="stack-text">${shown}${rest > 0 ? ` <span class="stack-text-more">+${rest}</span>` : ""}</p>`;
+}
+
 export function stackIconRowHtml(stack, max = 6) {
   const items = Array.isArray(stack) ? stack : [];
   if (!items.length) return "";

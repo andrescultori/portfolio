@@ -8,7 +8,7 @@ Site estático (HTML/CSS/JS puro, sem build) publicado via Cloudflare Pages em *
 
 ## Estrutura
 
-O site público (home, /work/, páginas de projeto) é **100% pré-renderizado**: não existe mais HTML-template + JS client-side juntando os dados em runtime. `scripts/build.mjs` gera cada página inteira a partir de `scripts/lib/render-*.mjs`, em inglês (raiz `/`) e português (`/pt/`), e o navegador só carrega `css/site.css` + `js/motion.js` (puramente de apresentação — animações e o menu mobile, nada de dados). O painel de administração (projetos, configurações do site, botões de publicar e o gerenciador de projetos pessoal) e a visão do cliente (antes `/follow/`) **não vivem mais neste repositório**: foram para o hub privado (`andrescultori/hub`, visão do cliente em `/follow/#t=<token>` lá), acessível por `/hub` (redireciona) e pelo link "Hub" no rodapé. A URL antiga `/follow/` deste repositório foi removida de propósito (404), sem redirect — os quatro tokens em uso foram rotacionados e os clientes já têm os links novos.
+O site público (home, /work/, páginas de projeto) é **100% pré-renderizado**: não existe mais HTML-template + JS client-side juntando os dados em runtime. `scripts/build.mjs` gera cada página inteira a partir de `scripts/lib/render-*.mjs`, em inglês (raiz `/`) e português (`/pt/`), e o navegador só carrega `css/site.css` + `js/motion.js` (puramente de apresentação — animações e o menu mobile, nada de dados). O painel de administração (projetos, configurações do site, botões de publicar e o gerenciador de projetos pessoal) e a visão do cliente (antes `/follow/`) **não vivem mais neste repositório**: foram para o hub privado (`andrescultori/hub`, visão do cliente em `/follow/#t=<token>` lá), acessível por `/hub` (redireciona). A URL antiga `/follow/` deste repositório foi removida de propósito (404), sem redirect — os quatro tokens em uso foram rotacionados e os clientes já têm os links novos.
 
 ```
 css/
@@ -46,7 +46,7 @@ Array de `{ "name": "...", "logo": "img/clients/....png", "url": "https://...", 
 
 ### Pelo hub (jeito normal)
 
-Os projetos e as configurações do site (foto, links, textos, indicadores) são editados no hub privado: abra `/hub` (ou o link "Hub" no rodapé), entre com a conta autorizada e use a área **Portfolio**. De lá dá pra criar, editar e excluir projetos, enviar imagens, reordenar os 4 slots da home e usar **Site settings**. As mudanças ficam salvas no Supabase na hora, mas o HTML pré-renderizado só reflete no próximo deploy: use os botões **Publish preview** / **Publish to production** da própria área Portfolio (ver "Build e deploy" abaixo).
+Os projetos e as configurações do site (foto, links, textos, indicadores) são editados no hub privado: abra `/hub`, entre com a conta autorizada e use a área **Portfolio**. De lá dá pra criar, editar e excluir projetos, enviar imagens, reordenar os 4 slots da home e usar **Site settings**. As mudanças ficam salvas no Supabase na hora, mas o HTML pré-renderizado só reflete no próximo deploy: use os botões **Publish preview** / **Publish to production** da própria área Portfolio (ver "Build e deploy" abaixo).
 
 ### Editando `data/projects.json` na mão (fallback / modo de emergência)
 

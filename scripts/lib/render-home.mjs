@@ -1,4 +1,4 @@
-import { stackIconRowHtml } from "./stack-icons.mjs";
+import { stackIconRowHtml, stackTextHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc } from "./public-urls.mjs";
@@ -83,7 +83,7 @@ function workRowHtml(lang, project, index) {
         <span class="eyebrow" style="margin:0">${escapeHtml(categoryLabel(lang, project.category))}</span>
         <h3 class="work-title">${escapeHtml(title)}</h3>
         <p class="work-row-desc">${escapeHtml(desc)}</p>
-        <div class="work-stack">${stackIconRowHtml(project.stack, 4)}</div>
+        ${stackTextHtml(project.stack, 4)}
         <a class="u link-arrow" href="${href}">${escapeHtml(t(lang, "view_project_link"))} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>`;
@@ -222,18 +222,6 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
 
     ${clientsStripHtml(lang, clients)}
 
-    <section id="services" class="section">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">${escapeHtml(s("services_eyebrow"))}</p>
-          <h2>${escapeHtml(s("services_h2"))}</h2>
-        </div>
-        <div class="cards-row">
-          ${(services || []).map((svc, i) => serviceCardHtml(lang, svc, i)).join("\n          ")}
-        </div>
-      </div>
-    </section>
-
     <section id="work" class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
       <div class="wrap">
         <div class="section-head-row">
@@ -251,7 +239,7 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
 
     ${processSection}
 
-    <section id="about" class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <section id="about" class="section">
       <div class="wrap about-row">
         ${aboutPhoto}
         <div class="about-copy" data-reveal>
@@ -260,6 +248,18 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
           <p>${escapeHtml(s("about_p"))}</p>
           ${aboutDetailsHtml}
           ${aboutLinks ? `<div style="display:flex;gap:20px">${aboutLinks}</div>` : ""}
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">${escapeHtml(s("services_eyebrow"))}</p>
+          <h2>${escapeHtml(s("services_h2"))}</h2>
+        </div>
+        <div class="cards-row">
+          ${(services || []).map((svc, i) => serviceCardHtml(lang, svc, i)).join("\n          ")}
         </div>
       </div>
     </section>
