@@ -59,7 +59,7 @@ export const STRINGS = {
     about_p:
       "I spent fifteen years managing programs, people and student data in education before moving into BI. That is why I care about definitions, data quality and handover as much as the dashboard itself.",
     about_experience_label: "Experience",
-    about_experience_value: "Pedagogical Director, UniMissional · 15 years in education operations",
+    about_experience_value: "Pedagogical Director, UniMissional · 15+ years leading teams, programs and operations",
     about_tools_label: "Tools",
     about_tools_value: "Power BI, Power Query, SQL, Excel, Google Sheets, Make.com, n8n, Apps Script, Supabase",
     about_location_label: "Based in",
@@ -67,7 +67,7 @@ export const STRINGS = {
     about_education_label: "Education",
     about_education_value: "Postgraduate degree in Data Science",
     about_languages_label: "Languages",
-    about_languages_value: "Portuguese (native), English (fluent)",
+    about_languages_value: "Portuguese (native), English (fluent), Spanish (fluent), German (B2)",
 
     apps_eyebrow: "Side projects",
     apps_h2: "Personal projects built to practice with real-world scenarios.",
@@ -75,7 +75,7 @@ export const STRINGS = {
     contact_h2: "Two ways to work together.",
     contact_hire_who: "For hiring teams",
     contact_hire_h3: "Hiring for a data or BI role?",
-    contact_hire_p: "Remote, full-time. Power BI, SQL, automation, and 15 years running operations.",
+    contact_hire_p: "Remote, full-time. Power BI, SQL, automation, and 15+ years running operations.",
     contact_org_who: "For organizations",
     contact_org_h3: "Have a decision to make, or data to sort out?",
     contact_whatsapp: "Message me",
@@ -170,7 +170,7 @@ export const STRINGS = {
     about_p:
       "Passei quinze anos gerindo programas, pessoas e dados de alunos na área de educação antes de migrar para BI. Por isso me importo tanto com definições, qualidade de dados e entrega quanto com o dashboard em si.",
     about_experience_label: "Experiência",
-    about_experience_value: "Diretor Pedagógico, UniMissional · 15 anos em operações na educação",
+    about_experience_value: "Diretor Pedagógico, UniMissional · mais de 15 anos liderando equipes, programas e operações",
     about_tools_label: "Ferramentas",
     about_tools_value: "Power BI, Power Query, SQL, Excel, Google Sheets, Make.com, n8n, Apps Script, Supabase",
     about_location_label: "Localização",
@@ -178,7 +178,7 @@ export const STRINGS = {
     about_education_label: "Formação",
     about_education_value: "Pós-graduação em Data Science",
     about_languages_label: "Idiomas",
-    about_languages_value: "Português (nativo), Inglês (fluente)",
+    about_languages_value: "Português (nativo), Inglês (fluente), Espanhol (fluente), Alemão (B2)",
 
     apps_eyebrow: "Projetos pessoais",
     apps_h2: "Projetos pessoais construídos para praticar com cenários reais.",
@@ -186,7 +186,7 @@ export const STRINGS = {
     contact_h2: "Duas formas de trabalharmos juntos.",
     contact_hire_who: "Para quem está contratando",
     contact_hire_h3: "Contratando para uma vaga de dados ou BI?",
-    contact_hire_p: "Remoto, CLT ou PJ. Power BI, SQL, automação e 15 anos à frente de operações.",
+    contact_hire_p: "Remoto, CLT ou PJ. Power BI, SQL, automação e mais de 15 anos à frente de operações.",
     contact_org_who: "Para organizações",
     contact_org_h3: "Tem uma decisão a tomar ou dados para organizar?",
     contact_whatsapp: "Mandar mensagem",

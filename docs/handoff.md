@@ -38,6 +38,7 @@
 ## Decisions
 
 - About details are on (André, 2026-12-19): experience, education, tools with SQL, languages, location with UTC−3.
+- CV and site aligned (André, 2026-12-19): title "BI & AI Project Manager" / "Gerente de Projetos de BI & IA"; languages PT, EN, ES (fluent), DE (B2); "15+ years leading teams, programs and operations"; the body shop is named "Blaya Funilaria" on both; Portal do Aluno uses the CV numbers; featured projects stay as they are.
 
 - Positioning: mainly a portfolio, also built for the job search (see `PRODUCT.md`).
 - Target roles: BI/Data Analyst, analytics/automation engineer, junior Data Scientist, data lead in education or operations.
@@ -47,7 +48,8 @@
 
 ## Open questions
 
-- **Job title:** `JOB_TITLE` (page title and JSON-LD) is "Data & BI Analyst" / "Analista de Dados & BI". With decision consulting in scope, "Data & BI Consultant" may fit better. André decides.
+- **SQL in Tools:** André uses SQL through Claude only. Keep it listed (About tools, hiring card) or drop it until he writes it unaided? André decides.
+- **Live content:** the project texts edited in `data/projects.json` (Blaya Funilaria, Portal do Aluno numbers) are only the fallback; the same text must go into the hub for production.
 
 - **Design hook:** turned on in the 2026-12-19 session (local `.claude/settings.local.json`, not committed). A fresh cloud container needs `impeccable hooks on` again, or sessions run `impeccable detect` by hand.
 - **CLAUDE.md is out of date:** it still says production shows "Em construção". `scripts/build.mjs` and the README say the real home is live and the placeholder is opt-in (`HOME_UNDER_CONSTRUCTION=1`).
