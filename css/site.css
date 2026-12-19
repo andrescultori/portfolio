@@ -835,6 +835,25 @@ img { max-width: 100%; display: block; }
 .contact-copy p { font-size: 18px; color: var(--muted); }
 .contact-actions { display: flex; gap: 16px; flex-wrap: wrap; }
 
+.contact-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.contact-path {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.contact-path-who { margin: 0; font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--muted); }
+.contact-path h3 { font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.contact-path > p:not(.contact-path-who) { font-size: 16px; line-height: 1.55; color: var(--muted); }
+.contact-path .contact-actions { margin-top: auto; padding-top: 12px; }
+@media (max-width: 760px) {
+  .contact-paths { grid-template-columns: 1fr; }
+  .contact-path { padding: 24px; }
+}
+
 @media (max-width: 640px) {
   .contact-copy h2 { font-size: 32px; }
   .contact-actions { flex-direction: column; }
