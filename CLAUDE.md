@@ -15,12 +15,15 @@ No install step: the repo has no dependencies.
 - Supabase project ref: rbtcgurgjoounqwokygj (André's org), shared with his other apps. This site owns the `portfolio_*` objects; the `pm_*` tables belong to the hub (`andrescultori/hub`).
 - The build reads projects and site settings from Supabase and falls back to `data/projects.json`. Content is edited in the hub, whose Publish buttons trigger deploys.
 - Cloudflare Pages builds `main` for production. The `preview` branch is no longer synced (the sync workflow was removed because it failed on every push); don't rely on it.
-- Production still shows the "Em construção" placeholder: `HOME_UNDER_CONSTRUCTION` in `scripts/build.mjs`, asserted by `tests/under-construction.test.mjs`. Going live is André's call.
+- The real home is live. The "Em construção" placeholder only returns with `HOME_UNDER_CONSTRUCTION=1` at build time (`scripts/build.mjs`, asserted by `tests/under-construction.test.mjs`).
+- `data/projects.json` is only the offline fallback; production content lives in the hub. When project copy changes, also give André a prompt to apply the same text in the hub.
+- Project titles: `title` is PT and required; `title_en` (`titleEn` in JSON) is optional, and EN pages fall back to `title` (`scripts/lib/project-title.mjs`). A renamed slug goes in `RENAMED_SLUGS` (`scripts/lib/redirects.mjs`) so old URLs 301.
+- Contact links the hub doesn't hold (LinkedIn default, WhatsApp number) live in `js/social.js`.
 - Only `css`, `js`, `img` and `data` are copied into `dist/` (`INCLUDE` in `build.mjs`); a new top-level file is not public unless added there.
 
 ## Working with André
 - Judgment calls (client names in `data/` and screenshots, licenses, what to sanitize) are his: ask before deciding.
-- Open a PR and give him the link; he merges. (Merging is also blocked by a deny rule.)
+- Open a PR and give him the link; he merges. (Merging is also blocked by a deny rule.) Give each PR link once; don't repeat it in later replies.
 - **PR hand-off line:** whenever you open or update a PR, end your final message with the PR link, then, as the very last line and with nothing after it, exactly `Review PR #<PR number> against issue #<issue number> in portfolio` (no issue: `Review PR #<PR number> in portfolio`). André pastes that line into Claude to start the review, so keep the wording identical. One PR per issue.
 - Prefer the lowest running cost: free tiers, no new paid services.
 - UI copy in English and pt-BR; code, comments and commits in English.
@@ -28,8 +31,12 @@ No install step: the repo has no dependencies.
 ## Skills
 UI/UX work goes through `/impeccable` (the only design skill; run `/impeccable init` first if PRODUCT.md is missing). The shared palette in `design/tokens.json` outranks any skill suggestion. Migrations and queries follow `supabase` and `supabase-postgres-best-practices`; the repo rules on migrations still apply (never change production from chat). Skills live in `.claude/skills/`; this file keeps no list.
 
+The Impeccable design hook is per container: in a new session run `.claude/skills/impeccable/scripts/impeccable hooks on`. It writes `.claude/settings.local.json` and `.impeccable/config.json`; never commit either. Known detector noise: `overused-font`, and `cramped-padding` on `contact-band`/`cs-cta` (the padding is on the inner wrapper).
+
+A privacy plugin blocks Bash commands that read files containing the account email (`js/social.js`, `tests/redesign.test.mjs`, the READMEs). Use Read, Edit and Grep for those.
+
 ## Data rules
-- Schema changes go in `supabase/migrations/` so they're reviewed and reversible; never change production from chat.
+- Schema changes go in `supabase/migrations/` so they're reviewed and reversible; never change production from chat. André runs migrations himself in the SQL editor: make them idempotent, with rollback lines and a read-only check query.
 - New tables get RLS and explicit policies in the same migration — the site's data is read with a publishable key, so RLS is the only access control.
 - Client demos use fictional data only.
 
