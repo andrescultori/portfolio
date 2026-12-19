@@ -84,6 +84,9 @@ export function validateProject(project, context) {
   if (!project.title || typeof project.title !== "string" || !project.title.trim()) {
     errors.push("title ausente ou vazio");
   }
+  if (project.titleEn != null && typeof project.titleEn !== "string") {
+    errors.push("titleEn não é texto");
+  }
   if (!project.description || typeof project.description.pt !== "string" || !project.description.pt.trim()) {
     errors.push("description.pt ausente ou vazio");
   }

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { localizeProject, localizeProjects } from "./lib/project-title.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
@@ -241,7 +242,7 @@ async function main() {
       ? renderUnderConstructionPage({ lang, siteUrl: SITE_URL, social: effectiveLinks })
       : renderHomePage({
           lang,
-          projects,
+          projects: localizeProjects(projects, lang),
           services,
           process: processSteps,
           clients,
@@ -263,7 +264,7 @@ async function main() {
 
   // /work/ index (both languages).
   for (const lang of LANGS) {
-    const html = renderWorkIndexPage({ lang, projects, siteUrl: SITE_URL, social: effectiveLinks });
+    const html = renderWorkIndexPage({ lang, projects: localizeProjects(projects, lang), siteUrl: SITE_URL, social: effectiveLinks });
     writePage(workIndexPath(lang), html);
   }
   addSitemapPair(workIndexPath);
@@ -275,10 +276,10 @@ async function main() {
     LANGS.forEach((lang) => {
       const { html, hasImage } = renderProjectPage({
         lang,
-        project,
+        project: localizeProject(project, lang),
         siteUrl: SITE_URL,
         social: effectiveLinks,
-        nextProject: next,
+        nextProject: next && localizeProject(next, lang),
       });
       if (!hasImage && lang === "en") imagesMissing.push(project.slug);
       writePage(projectPath(lang, project.slug), html);

@@ -8,6 +8,7 @@ export function mapJsonProject(entry) {
   return {
     slug: entry.slug,
     title: entry.title,
+    titleEn: entry.titleEn || "",
     cardImage: entry.cardImage || "",
     screenshots: entry.screenshots || [],
     description: entry.description || {},

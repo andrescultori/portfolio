@@ -6,9 +6,32 @@
    browsers don't cache it before the hub moves to a custom subdomain). */
 export const HUB_URL = "https://amshub.pages.dev";
 
+/* Projects whose slug changed: old slug -> new slug. Each old URL (EN, PT
+   and the pre-redesign /projeto/) gets a 301 to the new page, emitted only
+   while the new slug is actually built, so a rule never points at a 404.
+   orcamentos-felipe-blaya: renamed when the client was named "Blaya
+   Funilaria" instead of a person (André, 2026-12-19). */
+export const RENAMED_SLUGS = {
+  "orcamentos-felipe-blaya": "sistema-de-orcamentos",
+};
+
+function renamedSlugRules(slugs) {
+  const built = new Set(slugs);
+  return Object.entries(RENAMED_SLUGS)
+    .filter(([oldSlug, newSlug]) => built.has(newSlug) && !built.has(oldSlug))
+    .flatMap(([oldSlug, newSlug]) => [
+      `/projects/${oldSlug}/ /projects/${newSlug}/ 301`,
+      `/projects/${oldSlug} /projects/${newSlug}/ 301`,
+      `/pt/projetos/${oldSlug}/ /pt/projetos/${newSlug}/ 301`,
+      `/pt/projetos/${oldSlug} /pt/projetos/${newSlug}/ 301`,
+      `/projeto/${oldSlug}/ /pt/projetos/${newSlug}/ 301`,
+    ]);
+}
+
 export function buildRedirects(slugs) {
   const projectRules = slugs
     .map((slug) => `/projeto/${slug}/ /pt/projetos/${slug}/ 301`)
+    .concat(renamedSlugRules(slugs))
     .join("\n");
   return `/contato.html /#contact 301
 /projeto.html /work/ 301
