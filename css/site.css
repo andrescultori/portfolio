@@ -884,6 +884,22 @@ img { max-width: 100%; display: block; }
 .cs-section-body { flex: 1 1 520px; min-width: 0; max-width: 700px; display: flex; flex-direction: column; gap: 16px; font-size: 17px; color: var(--ink-2); }
 .cs-section-body p { margin: 0; }
 
+/* Case-study timeline: Before → What I did → Today */
+.cs-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 56px; position: relative; }
+.cs-timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+.cs-step { position: relative; padding-left: 44px; }
+.cs-step-marker { position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg, var(--surface)); border: 2px solid var(--muted); }
+.cs-step--today .cs-step-marker { border-color: var(--accent); background: var(--accent); }
+.cs-step-content { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+.cs-step-content .cs-section-body { flex: none; max-width: 700px; }
+.cs-step-content h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+.cs-step-figure { margin: 8px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.cs-step-figure img { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .cs-timeline { gap: 40px; }
+  .cs-step { padding-left: 32px; }
+}
+
 .cs-pipeline { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
 .cs-pipeline-step { flex: 1 1 120px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 14px; }
 .cs-pipeline-step .k { display: block; font-family: "Space Grotesk", monospace; font-size: 11px; color: var(--accent); margin-bottom: 6px; }

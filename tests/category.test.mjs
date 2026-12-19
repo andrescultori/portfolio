@@ -180,18 +180,17 @@ test("renderProjectPage renders only the non-empty case-study sections", () => {
     },
   });
   assert.match(html, /class="cs-header"/);
-  assert.match(html, /Context and problem<\/h2>[\s\S]*?<p>Real problem<\/p>/);
-  assert.match(html, /Results<\/h2>[\s\S]*?<p lang="pt-BR">Impacto real<\/p>/);
-  // Approach/insights sections must not render — both languages are empty.
-  assert.doesNotMatch(html, /Approach<\/h2>/);
-  assert.doesNotMatch(html, /What the data showed<\/h2>/);
+  assert.match(html, /Before<\/h2>[\s\S]*?<p>Real problem<\/p>/);
+  assert.match(html, /Today<\/h2>[\s\S]*?<p lang="pt-BR">Impacto real<\/p>/);
+  // The "What I did" step must not render — approach and insights are empty.
+  assert.doesNotMatch(html, /What I did<\/h2>/);
 });
 
 test("renderProjectPage falls back to PT text (with lang attr) for a case-study section missing EN", () => {
   const html = renderPage({
     caseStudy: { approach: { pt: "Abordagem em PT", en: "" } },
   });
-  assert.match(html, /Approach<\/h2>[\s\S]*?<p lang="pt-BR">Abordagem em PT<\/p>/);
+  assert.match(html, /What I did<\/h2>[\s\S]*?<p lang="pt-BR">Abordagem em PT<\/p>/);
 });
 
 test("renderProjectPage omits the Power BI embed when powerbiUrl is empty, showing the cover image instead", () => {
@@ -223,3 +222,23 @@ test("renderProjectPage shows the category eyebrow near the title on both layout
   assert.match(fallbackHtml, /<p class="eyebrow">Automation<\/p>/);
 });
 
+
+test("renderProjectPage renders the case study as a Before / What I did / Today timeline, with optional images", () => {
+  const html = renderPage({
+    caseStudy: {
+      problem: { pt: "Antes era manual.", en: "It used to be manual." },
+      approach: { pt: "Construí um sistema.", en: "I built a system." },
+      impact: { pt: "Hoje é automático.", en: "Now it runs itself." },
+      before_image: "img/before.png",
+      after_image: "img/after.png",
+    },
+  });
+  assert.match(html, /<ol class="cs-timeline">/);
+  const order = ["Before", "What I did", "Today"].map((label) => html.indexOf(`<h2>${label}</h2>`));
+  assert.ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2]);
+  assert.match(html, /before\.png" alt="Before: /);
+  assert.match(html, /after\.png" alt="Today: /);
+  const pt = renderPage({ caseStudy: { impact: { pt: "Hoje é automático.", en: "Now it runs itself." } } }, "pt");
+  assert.match(pt, /<h2>Hoje<\/h2>/);
+  assert.doesNotMatch(pt, /<h2>Antes<\/h2>/);
+});
