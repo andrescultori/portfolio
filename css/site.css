@@ -409,6 +409,7 @@ img { max-width: 100%; display: block; }
 .story-rail { display: none; }
 .story-cap { font-size: 14px; color: var(--muted); max-width: 64ch; }
 .story-cap strong { color: var(--ink); font-weight: 600; }
+.story-skip { display: none; }
 
 /* animated layer (built by js/story.js) */
 .story-cell, .story-th, .story-junk { position: absolute; left: 0; top: 0; will-change: transform; }
@@ -476,15 +477,25 @@ img { max-width: 100%; display: block; }
 /* live (scroll-driven) mode. html.story-pre is set by the inline bootstrap
    before first paint (when motion is allowed) so the tall layout is in place
    from the start and nothing jumps when js/story.js adds .story-live. */
-:is(.story-pre .story, .story-live) { height: 440vh; height: 440svh; position: relative; }
+:is(.story-pre .story, .story-live) { height: 300vh; height: 300svh; position: relative; }
 :is(.story-pre .story, .story-live) .story-stage-inner { height: 100%; padding-block: 14px 16px; }
 :is(.story-pre .story, .story-live) .story-viz { height: 100%; }
 :is(.story-pre .story, .story-live) .story-data { flex: 1 1 auto; min-height: 230px; max-height: 420px; }
 :is(.story-pre .story, .story-live) .story-dash { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 :is(.story-pre .story, .story-live) .story-bars { min-height: 0; }
 :is(.story-pre .story, .story-live) .story-bar-fill { transform: scaleY(0); }
-:is(.story-pre .story, .story-live) .story-rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+:is(.story-pre .story, .story-live) .story-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 :is(.story-pre .story, .story-live) .story-cap { min-height: 3.3em; }
+:is(.story-pre .story, .story-live) .story-skip {
+  display: inline-block;
+  align-self: start;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(.story-pre .story, .story-live) .story-skip:hover { color: var(--ink); }
 .story-rail button {
   min-height: 44px;
   padding: 8px 0 0;

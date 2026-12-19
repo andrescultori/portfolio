@@ -18,7 +18,7 @@
    motion.js): tests/story.test.mjs loads it with node:vm and calls the pure
    helpers directly. */
 
-var STORY_STAGE_AT = [0, 0.13, 0.47, 0.67];
+var STORY_STAGE_AT = [0, 0.13, 0.67];
 var STORY_DESKTOP_QUERY = "(min-width: 900px)";
 
 function storyClamp(v, a, b) {
@@ -51,7 +51,7 @@ function storyProgress(sectionTop, headerH, viewportH, sectionH, startOffset) {
   return storyClamp((headerH - sectionTop - startOffset) / range);
 }
 
-/* Which of the four stages (0..3) a progress value falls in. */
+/* Which of the three stages (0..2) a progress value falls in. */
 function storyStageIndex(p) {
   var s = 0;
   for (var i = 0; i < STORY_STAGE_AT.length; i++) {
