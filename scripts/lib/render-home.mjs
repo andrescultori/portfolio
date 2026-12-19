@@ -71,6 +71,14 @@ function serviceCardHtml(lang, service, index) {
    portfolio_projects table — any category), rendered as a horizontal row:
    a decorative visual (scripts/lib/project-visuals.mjs) on one side, copy
    and a "View project" link on the other. */
+/* The home card keeps the first sentence; the project page has the full text,
+   so the click adds information instead of repeating the card. */
+export function firstSentence(text) {
+  const s = String(text || "").trim();
+  const m = s.match(/^.+?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ"“(]|$)/s);
+  return m ? m[0] : s;
+}
+
 function workRowHtml(lang, project, index) {
   const title = project.title || "";
   const desc = (project.description && (project.description[lang] || project.description.en)) || "";
@@ -81,7 +89,7 @@ function workRowHtml(lang, project, index) {
       <div class="work-row-body">
         <h3 class="work-title">${escapeHtml(title)}</h3>
         <p class="title-meta">${escapeHtml(categoryLabel(lang, project.category))}</p>
-        <p class="work-row-desc">${escapeHtml(desc)}</p>
+        <p class="work-row-desc">${escapeHtml(firstSentence(desc))}</p>
         ${stackTextHtml(project.stack, 4)}
         <a class="u link-arrow" href="${href}">${escapeHtml(t(lang, "view_project_link"))} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
