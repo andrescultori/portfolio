@@ -242,13 +242,13 @@ function fallbackLayoutHtml(lang, project) {
       <aside class="fallback-side">
         ${commercialBadge}
         <div>
-          <h4>${escapeHtml(t(lang, "fallback_stack"))}</h4>
+          <h2>${escapeHtml(t(lang, "fallback_stack"))}</h2>
           <div class="tag-row">${tags}</div>
-        </div>
+        </div>${liveLink || githubLink ? `
         <div>
-          <h4>${escapeHtml(t(lang, "fallback_links"))}</h4>
+          <h2>${escapeHtml(t(lang, "fallback_links"))}</h2>
           <div style="display:flex;flex-direction:column;gap:10px">${liveLink}${githubLink}</div>
-        </div>
+        </div>` : ""}
       </aside>
     </div></div>`;
 }

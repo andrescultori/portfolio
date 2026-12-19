@@ -195,8 +195,8 @@ img { max-width: 100%; display: block; }
   background: var(--ink);
   transition: right 0.2s ease;
 }
-.nav-link:hover::after, .nav-link[aria-current="page"]::after { right: 0; }
-.nav-link[aria-current="page"] { color: var(--ink); font-weight: 500; }
+.nav-link:hover::after, .nav-link[aria-current="page"]::after, .nav-link[aria-current="location"]::after { right: 0; }
+.nav-link[aria-current="page"], .nav-link[aria-current="location"] { color: var(--ink); font-weight: 500; }
 
 .lang-switch {
   display: flex;
@@ -1017,7 +1017,7 @@ img { max-width: 100%; display: block; }
   font-size: 12px;
   font-weight: 500;
 }
-.fallback-side h4 { font-size: 13px; font-family: "Space Grotesk", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fallback-side h2 { font-size: 13px; font-weight: 500; font-family: "Space Grotesk", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .fallback-side .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .tag {
@@ -1244,4 +1244,24 @@ img { max-width: 100%; display: block; }
 .stack-icons .stack-icon--badge { width: 22px; height: 22px; font-size: 9px; }
 .stack-icons .stack-more { font-size: 13px; }
 .cs-meta-item .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Shown once, on the PT home, after the EN home redirected a Portuguese
+   browser there (homeLangRedirectScript). Hidden until js/motion.js sees
+   the one-shot sessionStorage flag. */
+.lang-notice {
+  position: fixed; z-index: 60; inset-inline: 16px; bottom: 16px; margin-inline: auto; max-width: 560px;
+  display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
+  padding: 14px 12px 14px 20px; border: 1px solid var(--line); border-radius: var(--radius-card);
+  background: var(--surface); color: var(--ink); font-size: 14px; line-height: 1.45;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.lang-notice[hidden] { display: none; }
+.lang-notice p { flex: 1 1 260px; color: var(--muted); }
+.lang-notice a { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.lang-notice-close {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.lang-notice-close:hover { color: var(--ink); background: var(--line); }
+.lang-notice-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
