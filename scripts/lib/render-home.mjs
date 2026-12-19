@@ -167,11 +167,11 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
 
   const aboutDetailsHtml = HOME_SECTIONS.aboutDetails
     ? `<dl class="about-dl">
-            <div class="about-dl-row"><dt>${escapeHtml(s("about_analytics_label"))}</dt><dd>${escapeHtml(s("about_analytics_value"))}</dd></div>
-            <div class="about-dl-row"><dt>${escapeHtml(s("about_automation_label"))}</dt><dd>${escapeHtml(s("about_automation_value"))}</dd></div>
-            <div class="about-dl-row"><dt>${escapeHtml(s("about_data_apps_label"))}</dt><dd>${escapeHtml(s("about_data_apps_value"))}</dd></div>
+            <div class="about-dl-row"><dt>${escapeHtml(s("about_experience_label"))}</dt><dd>${escapeHtml(s("about_experience_value"))}</dd></div>
             <div class="about-dl-row"><dt>${escapeHtml(s("about_education_label"))}</dt><dd>${escapeHtml(s("about_education_value"))}</dd></div>
+            <div class="about-dl-row"><dt>${escapeHtml(s("about_tools_label"))}</dt><dd>${escapeHtml(s("about_tools_value"))}</dd></div>
             <div class="about-dl-row"><dt>${escapeHtml(s("about_languages_label"))}</dt><dd>${escapeHtml(s("about_languages_value"))}</dd></div>
+            <div class="about-dl-row"><dt>${escapeHtml(s("about_location_label"))}</dt><dd>${escapeHtml(s("about_location_value"))}</dd></div>
           </dl>`
     : "";
 

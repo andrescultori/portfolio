@@ -26,11 +26,18 @@
    - Nav shows the current section (F14).
    - Keep the story first and keep its concept and look.
 4. **`/impeccable harden`**: 404 page in EN/PT (F19), "demo offline" note (F20), screen-reader summary of the story result (F24), filter label (F25), heading levels (F29), language-redirect notice (F10).
-5. **Content (André)**: case studies and screenshots for processo-seletivo and portal-aluno (F4–F6); in the hub, feature data projects first (F17); LinkedIn and CV links (F21).
-6. **Migration PR**: bilingual project titles (`title.en` / `title.pt`) in the `portfolio_*` table, the hub and the build (F7).
-7. **`/impeccable polish`**: lone last words, lopsided headings, small labels above headings, 01/02/03 numbering (F30, F31).
+5. **UniMissional pair (André, then code if needed)**:
+   - Feature Portal do Aluno and Processo Seletivo together as the education case studies, in place of Sistema de Orçamentos and Ágape in the 4 home slots (hub toggle).
+   - Screenshots for Portal do Aluno: 2–4 desktop captures at 16:10, fictional or blurred student data only (LGPD). Consider moving it from "Apps" to "Data & BI" if the screens show student data or dashboards.
+   - New project when it's live: the redesigned UniMissional website with its scroll-driven student-journey animation (Pixar-style frames made with Nano Banana). Project pages show screenshots only today; showing the animation needs a short muted video (or a link to the live site), which is a small code PR: support a video in the project hero, honouring reduced motion.
+   - Once both case studies are live, "Projects" can go back to "Case studies".
+6. **Content (André)**: case studies and screenshots for processo-seletivo and portal-aluno (F4–F6); in the hub, feature data projects first (F17); LinkedIn and CV links (F21).
+7. **Migration PR**: bilingual project titles (`title.en` / `title.pt`) in the `portfolio_*` table, the hub and the build (F7).
+8. **`/impeccable polish`**: lone last words, lopsided headings, small labels above headings, 01/02/03 numbering (F30, F31).
 
 ## Decisions
+
+- About details are on (André, 2026-12-19): experience, education, tools with SQL, languages, location with UTC−3.
 
 - Positioning: mainly a portfolio, also built for the job search (see `PRODUCT.md`).
 - Target roles: BI/Data Analyst, analytics/automation engineer, junior Data Scientist, data lead in education or operations.

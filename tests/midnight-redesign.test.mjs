@@ -112,8 +112,8 @@ test("the mobile nav panel also carries a 'Get in touch' link", () => {
 
 // --- home-sections.mjs flags -------------------------------------------------
 
-test("HOME_SECTIONS: process, sideProjects and aboutDetails all default to off", () => {
-  assert.deepEqual(HOME_SECTIONS, { process: false, sideProjects: false, aboutDetails: false });
+test("HOME_SECTIONS: process and sideProjects default to off, aboutDetails is on", () => {
+  assert.deepEqual(HOME_SECTIONS, { process: false, sideProjects: false, aboutDetails: true });
 });
 
 test("renderHomePage omits the Process section and its nav link while HOME_SECTIONS.process is false", () => {
@@ -132,9 +132,20 @@ test("renderHomePage omits the side-projects (apps) list while HOME_SECTIONS.sid
   assert.ok(!html.includes("apps-list"));
 });
 
-test("renderHomePage omits the About details <dl> while HOME_SECTIONS.aboutDetails is false, but keeps LinkedIn/GitHub links", () => {
+test("renderHomePage shows the About details: experience, education, tools (with SQL), languages and location, and keeps LinkedIn/GitHub links", () => {
+  for (const [lang, labels] of [
+    ["en", ["Experience", "Education", "Tools", "Languages", "Based in"]],
+    ["pt", ["Experiência", "Formação", "Ferramentas", "Idiomas", "Localização"]],
+  ]) {
+    const html = renderHomePage({ lang, ...homeArgs() });
+    const dl = html.match(/<dl class="about-dl">[\s\S]*?<\/dl>/);
+    assert.ok(dl, `${lang}: about-dl missing`);
+    const dts = [...dl[0].matchAll(/<dt>([^<]*)<\/dt>/g)].map((m) => m[1]);
+    assert.deepEqual(dts, labels);
+    assert.match(dl[0], /SQL/);
+    assert.match(dl[0], /UTC−3/);
+  }
   const html = renderHomePage({ lang: "en", ...homeArgs() });
-  assert.ok(!html.includes("about-dl"));
   assert.match(html, /about-copy[\s\S]*?LinkedIn/);
   assert.match(html, /about-copy[\s\S]*?GitHub/);
 });
