@@ -40,7 +40,7 @@ test("scripts/build.mjs's HOME_UNDER_CONSTRUCTION flag only swaps the home page,
   // The flag's branch must be scoped to the home-page render only — the
   // work index and project pages keep calling their own real renderers
   // unconditionally.
-  assert.match(build, /renderWorkIndexPage\(\{ lang, projects, siteUrl: SITE_URL, social: effectiveLinks \}\)/);
+  assert.match(build, /renderWorkIndexPage\(\{ lang, projects: localizeProjects\(projects, lang\), siteUrl: SITE_URL, social: effectiveLinks \}\)/);
 });
 
 test("dist/: by default the real home is live (no placeholder) on /, /pt/ and /work/", { skip: !existsSync(DIST) }, () => {

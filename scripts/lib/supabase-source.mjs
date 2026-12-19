@@ -7,6 +7,7 @@ export function mapSupabaseRow(row) {
   return {
     slug: row.slug,
     title: row.title,
+    titleEn: row.title_en || "",
     cardImage: row.card_image || "",
     screenshots: row.screenshots || [],
     description: row.description || {},
