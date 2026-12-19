@@ -121,7 +121,7 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
   const head =
     renderHead({
       lang,
-      title: lang === "pt" ? "André Scultori | Analista de Dados & BI" : "André Scultori | Data & BI Analyst",
+      title: lang === "pt" ? "André Scultori | Gerente de Projetos de BI & IA" : "André Scultori | BI & AI Project Manager",
       description: heroSub,
       canonicalUrl,
       altUrls: altHrefs,
