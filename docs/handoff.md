@@ -32,7 +32,7 @@
    - New project when it's live: the redesigned UniMissional website with its scroll-driven student-journey animation (Pixar-style frames made with Nano Banana). Project pages show screenshots only today; showing the animation needs a short muted video (or a link to the live site), which is a small code PR: support a video in the project hero, honouring reduced motion.
    - Once both case studies are live, "Projects" can go back to "Case studies".
 6. **Content (André)**: case studies and screenshots for processo-seletivo and portal-aluno (F4–F6); in the hub, feature data projects first (F17); LinkedIn and CV links (F21).
-7. **Bilingual titles (F7)**: portfolio side done (PR from 2026-12-19): nullable `portfolio_projects.title_en`, EN pages fall back to `title`; English titles approved by André; body shop slug `orcamentos-felipe-blaya` → `sistema-de-orcamentos` with 301s (`RENAMED_SLUGS`). Still to do: André runs `supabase/migrations/20261219200000_portfolio_title_en.sql`; the hub gets an "English title" field (prompt given in chat).
+7. **Bilingual titles (F7)**: portfolio side done (PR from 2026-12-19): nullable `portfolio_projects.title_en`, EN pages fall back to `title`; English titles approved by André; body shop slug `orcamentos-felipe-blaya` → `sistema-de-orcamentos` with 301s (`RENAMED_SLUGS`). Migration applied and the hub's "English title" field shipped (André, 2026-12-19).
 8. **`/impeccable polish`**: done (PR from 2026-12-19). `text-wrap: balance` on headings and `pretty` on text (F30); section labels above Projects/About/Services removed, project categories moved under the title, service-card numbers removed (F31). Kept on purpose: the hero eyebrow (positioning André approved) and the numbered pipeline steps in the Processo Seletivo visual (they show order). Left for content: em-dashes in titles/descriptions on `/work/` (hub text).
 
 ## Decisions
@@ -48,8 +48,4 @@
 
 ## Open questions
 
-- **Live content:** the project texts edited in `data/projects.json` (Blaya Funilaria, Portal do Aluno numbers) are only the fallback; the same text must go into the hub for production.
-
-- **Design hook:** turned on in the 2026-12-19 session (local `.claude/settings.local.json`, not committed). A fresh cloud container needs `impeccable hooks on` again, or sessions run `impeccable detect` by hand.
-- **CLAUDE.md is out of date:** it still says production shows "Em construção". `scripts/build.mjs` and the README say the real home is live and the placeholder is opt-in (`HOME_UNDER_CONSTRUCTION=1`).
 - **Client names:** which ones stay (F22).
