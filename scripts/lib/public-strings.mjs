@@ -28,9 +28,10 @@ export const STRINGS = {
     nav_about: "About",
     nav_book_call: "Book a call",
     nav_get_in_touch: "Get in touch",
+    nav_contact_short: "Contact",
     nav_menu: "Menu",
 
-    hero_eyebrow_default: "Data & BI · Automation · Remote from Brazil",
+    hero_eyebrow_default: "BI & AI · Automation · Remote from Brazil",
     hero_h1_plain: "Smart solutions to ",
     hero_h1_accent: "run your business.",
     hero_sub_default:
@@ -140,9 +141,10 @@ export const STRINGS = {
     nav_about: "Sobre",
     nav_book_call: "Agendar conversa",
     nav_get_in_touch: "Fale comigo",
+    nav_contact_short: "Contato",
     nav_menu: "Menu",
 
-    hero_eyebrow_default: "Dados & BI · Automação · Remoto no Brasil",
+    hero_eyebrow_default: "BI & IA · Automação · Remoto, Brasil e exterior",
     hero_h1_plain: "Soluções inteligentes para ",
     hero_h1_accent: "gerir seu negócio.",
     hero_sub_default:

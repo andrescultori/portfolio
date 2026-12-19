@@ -290,6 +290,12 @@ async function main() {
     warnings.push(`Sem imagem para og:image (cardImage/screenshots vazios): ${imagesMissing.join(", ")}`);
   }
 
+  // The hiring card and project CTAs lose their CV button while these are empty.
+  const cvMissing = ["cv_en", "cv_pt"].filter((k) => !effectiveLinks[k]);
+  if (cvMissing.length) {
+    warnings.push(`Sem link de currículo (${cvMissing.join(", ")}): o card de contratação mostra só LinkedIn e e-mail`);
+  }
+
   // 404 pages: Cloudflare Pages serves the nearest 404.html up the path, so
   // /pt/... gets the Portuguese one. Not in the sitemap (noindex).
   for (const lang of LANGS) {

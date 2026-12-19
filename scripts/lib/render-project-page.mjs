@@ -185,6 +185,7 @@ function ctaHtml(lang, social, nextProject) {
   const cvHref = lang === "pt" ? social.cv_pt : social.cv_en;
   const buttons = [
     social.email && { href: `mailto:${social.email}`, label: t(lang, "contact_email"), ext: false },
+    social.linkedin && { href: social.linkedin, label: t(lang, "contact_linkedin"), ext: true },
     whatsappUrl(social.whatsapp, t(lang, "contact_whatsapp_text")) && { href: whatsappUrl(social.whatsapp, t(lang, "contact_whatsapp_text")), label: t(lang, "contact_whatsapp"), ext: true },
     cvHref && { href: cvHref, label: t(lang, "contact_cv"), ext: true },
     nextProject && { href: projectPath(lang, nextProject.slug), label: t(lang, "cs_cta_next"), ext: false },

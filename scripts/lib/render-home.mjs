@@ -144,10 +144,10 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
     : "";
 
   const cvHref = lang === "pt" ? social.cv_pt : social.cv_en;
-  /* Two paths: hiring teams get the CV and LinkedIn, organizations get
-     WhatsApp and email. Each button renders only when its link is set; the
-     first one in each card is the primary. A card with no links at all falls
-     back to email so neither path dead-ends. */
+  /* Two paths: hiring teams get the CV, LinkedIn and email, organizations
+     get WhatsApp and email. Each button renders only when its link is set;
+     the first one in each card is the primary. Email closes the hiring card
+     so it never dead-ends while the CV links are empty. */
   const btnsHtml = (items) =>
     items
       .filter(Boolean)
@@ -161,12 +161,13 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
   const hireItems = [
     cvHref && { href: cvHref, label: s("contact_cv"), ext: true },
     social.linkedin && { href: social.linkedin, label: s("contact_linkedin"), ext: true },
+    emailBtn,
   ].filter(Boolean);
   const orgItems = [
     waHref && { href: waHref, label: s("contact_whatsapp"), ext: true },
     emailBtn,
   ].filter(Boolean);
-  const hireButtons = btnsHtml(hireItems.length ? hireItems : [emailBtn]);
+  const hireButtons = btnsHtml(hireItems);
   const orgButtons = btnsHtml(orgItems);
 
   const aboutLinks = [
@@ -220,12 +221,12 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
         <div class="hero-copy" data-reveal>
           <p class="eyebrow">${escapeHtml(heroEyebrow)}</p>
           <h1>${escapeHtml(s("hero_h1_plain"))}<br><span class="accent-text">${escapeHtml(s("hero_h1_accent"))}</span></h1>
+          <p class="hero-note">${escapeHtml(s("hero_note"))}</p>
           <p class="hero-sub">${escapeHtml(heroSub)}</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="${workHref}">${escapeHtml(s("hero_cta_primary"))}</a>
             <a class="btn btn-outline" href="#contact">${escapeHtml(s("hero_cta_secondary"))}</a>
           </div>
-          <p class="hero-note">${escapeHtml(s("hero_note"))}</p>
         </div>
       </div>
       <div class="story-stage">${heroStoryStageHtml(lang)}</div>
@@ -249,7 +250,7 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
 
     ${processSection}
 
-    <section id="about" class="section">
+    <section id="about" class="section${aboutPhoto ? "" : " about--solo"}">
       <div class="wrap about-row">
         ${aboutPhoto}
         <div class="about-copy" data-reveal>
