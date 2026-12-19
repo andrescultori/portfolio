@@ -25,18 +25,13 @@ const DIST = path.join(ROOT, "dist");
 const SITE_SETTINGS_STORAGE_BUCKET = "portfolio-images";
 const LANGS = ["en", "pt"];
 
-/* André isn't settled on the new home page design yet — until this flips
-   back to false, / and /pt/ show a minimal "Under construction" page
-   instead of the real renderHomePage() output. Nothing else is affected:
-   /work/ and the project pages render exactly as
-   before. Flip this back to false (or delete it and the branch below)
-   once the design is approved.
-
-   PREVIEW_HOME=1: lets you preview the real home page locally (screenshots,
-   manual QA) without flipping the flag above — never set in Cloudflare
-   Pages, so production always gets the placeholder until André flips this
-   back to false for good. See README.md/README.en.md. */
-const HOME_UNDER_CONSTRUCTION = process.env.PREVIEW_HOME === "1" ? false : true;
+/* The real home page is live. To bring the "Under construction" page back
+   (for example while redesigning), build with HOME_UNDER_CONSTRUCTION=1 — in
+   Cloudflare Pages that is a Production build variable. Only / and /pt/ are
+   affected: /work/ and the project pages always render normally.
+   PREVIEW_HOME is no longer used (kept in the preview branch's build settings
+   harmlessly). See README.md/README.en.md. */
+const HOME_UNDER_CONSTRUCTION = process.env.HOME_UNDER_CONSTRUCTION === "1";
 
 /* Static folders copied as-is — every public page (home, /work/, project
    pages, both languages) is fully rendered from scripts/lib/render-*.mjs

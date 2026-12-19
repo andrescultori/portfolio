@@ -33,10 +33,9 @@ test("renderUnderConstructionPage hides a contact button whose link isn't set", 
 
 test("scripts/build.mjs's HOME_UNDER_CONSTRUCTION flag only swaps the home page, nothing else", () => {
   const build = readFileSync(path.join(REPO_ROOT, "scripts", "build.mjs"), "utf8");
-  // Defaults to true (placeholder) unless PREVIEW_HOME=1 is set locally —
-  // never set in Cloudflare Pages, so production always gets the
-  // placeholder until André flips this back to false for good.
-  assert.match(build, /const HOME_UNDER_CONSTRUCTION = process\.env\.PREVIEW_HOME === "1" \? false : true;/);
+  // Defaults to false (real home) — the placeholder only comes back when the
+  // build runs with HOME_UNDER_CONSTRUCTION=1.
+  assert.match(build, /const HOME_UNDER_CONSTRUCTION = process\.env\.HOME_UNDER_CONSTRUCTION === "1";/);
   assert.match(build, /renderUnderConstructionPage/);
   // The flag's branch must be scoped to the home-page render only — the
   // work index and project pages keep calling their own real renderers
@@ -44,9 +43,11 @@ test("scripts/build.mjs's HOME_UNDER_CONSTRUCTION flag only swaps the home page,
   assert.match(build, /renderWorkIndexPage\(\{ lang, projects, siteUrl: SITE_URL, social: effectiveLinks \}\)/);
 });
 
-test("dist/: by default (no PREVIEW_HOME), / and /pt/ show the placeholder but /work/ and a project page don't", { skip: !existsSync(DIST) }, () => {
+test("dist/: by default the real home is live (no placeholder) on /, /pt/ and /work/", { skip: !existsSync(DIST) }, () => {
   const home = readFileSync(path.join(DIST, "index.html"), "utf8");
-  assert.match(home, /Under construction/);
+  assert.ok(!home.includes("Under construction"));
+  const homePt = readFileSync(path.join(DIST, "pt", "index.html"), "utf8");
+  assert.ok(!homePt.includes("Em construção"));
 
   const work = readFileSync(path.join(DIST, "work", "index.html"), "utf8");
   assert.ok(!work.includes("Under construction"));
