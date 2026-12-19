@@ -21,8 +21,12 @@ No install step: the repo has no dependencies.
 ## Working with André
 - Judgment calls (client names in `data/` and screenshots, licenses, what to sanitize) are his: ask before deciding.
 - Open a PR and give him the link; he merges. (Merging is also blocked by a deny rule.)
+- **PR hand-off line:** whenever you open or update a PR, end your final message with the PR link, then, as the very last line and with nothing after it, exactly `Review PR #<PR number> against issue #<issue number> in portfolio` (no issue: `Review PR #<PR number> in portfolio`). André pastes that line into Claude to start the review, so keep the wording identical. One PR per issue.
 - Prefer the lowest running cost: free tiers, no new paid services.
 - UI copy in English and pt-BR; code, comments and commits in English.
+
+## Skills
+UI/UX work goes through `/impeccable` (the only design skill; run `/impeccable init` first if PRODUCT.md is missing). The shared palette in `design/tokens.json` outranks any skill suggestion. Migrations and queries follow `supabase` and `supabase-postgres-best-practices`; the repo rules on migrations still apply (never change production from chat). Skills live in `.claude/skills/`; this file keeps no list.
 
 ## Data rules
 - Schema changes go in `supabase/migrations/` so they're reviewed and reversible; never change production from chat.
