@@ -233,7 +233,7 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
 
     ${clientsStripHtml(lang, clients)}
 
-    <section id="work" class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <section id="work" class="section section--surface">
       <div class="wrap">
         <div class="section-head-row">
           <div class="section-head" data-reveal>
@@ -256,12 +256,12 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
           <h2>${highlightHtml(s("about_h2"), s("about_h2_highlight"))}</h2>
           <p>${escapeHtml(s("about_p"))}</p>
           ${aboutDetailsHtml}
-          ${aboutLinks ? `<div style="display:flex;gap:20px">${aboutLinks}</div>` : ""}
+          ${aboutLinks ? `<div class="about-links">${aboutLinks}</div>` : ""}
         </div>
       </div>
     </section>
 
-    <section id="services" class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <section id="services" class="section section--surface">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <h2>${escapeHtml(s("services_h2"))}</h2>
