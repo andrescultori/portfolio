@@ -15,10 +15,11 @@ No install step: the repo has no dependencies.
 - Supabase project ref: rbtcgurgjoounqwokygj (André's org), shared with his other apps. This site owns the `portfolio_*` objects; the `pm_*` tables belong to the hub (`andrescultori/hub`).
 - The build reads projects and site settings from Supabase and falls back to `data/projects.json`. Content is edited in the hub, whose Publish buttons trigger deploys.
 - Cloudflare Pages builds `main` for production. The `preview` branch is no longer synced (the sync workflow was removed because it failed on every push); don't rely on it.
-- The real home is live. The "Em construção" placeholder only returns with `HOME_UNDER_CONSTRUCTION=1` at build time (`scripts/build.mjs`, asserted by `tests/under-construction.test.mjs`).
+- The site is live. The "Em construção" placeholder only renders when the build runs with `HOME_UNDER_CONSTRUCTION=1` (`scripts/build.mjs`, asserted by `tests/under-construction.test.mjs`).
 - `data/projects.json` is only the offline fallback; production content lives in the hub. When project copy changes, also give André a prompt to apply the same text in the hub.
 - Project titles: `title` is PT and required; `title_en` (`titleEn` in JSON) is optional, and EN pages fall back to `title` (`scripts/lib/project-title.mjs`). A renamed slug goes in `RENAMED_SLUGS` (`scripts/lib/redirects.mjs`) so old URLs 301.
 - Contact links the hub doesn't hold (LinkedIn default, WhatsApp number) live in `js/social.js`.
+- SEO and analytics: head tags, sitemap and JSON-LD come from `scripts/lib/{public-chrome,seo}.mjs`; `tests/seo.test.mjs` guards every built page. Search Console and Cloudflare Web Analytics are enabled in their dashboards, not in code. No ad pixels (they would need a consent banner); fonts are self-hosted, never Google Fonts.
 - Only `css`, `js`, `img` and `data` are copied into `dist/` (`INCLUDE` in `build.mjs`); a new top-level file is not public unless added there.
 
 ## Working with André

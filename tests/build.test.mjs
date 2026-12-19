@@ -304,7 +304,7 @@ test("renderProjectPage falls back to PT when the current language's description
   assert.match(html, /<p lang="pt-BR">Só em português\.<\/p>/);
 });
 
-test("renderProjectPage omits og:image when no image is available", () => {
+test("renderProjectPage falls back to the default share card when no image is available", () => {
   const project = {
     slug: "no-image",
     title: "No Image",
@@ -318,7 +318,7 @@ test("renderProjectPage omits og:image when no image is available", () => {
   };
   const { html, hasImage } = renderProjectPage({ lang: "en", project, siteUrl: "https://andrescultori.vercel.app", social: {} });
   assert.equal(hasImage, false);
-  assert.ok(!html.includes('property="og:image"'));
+  assert.ok(html.includes('<meta property="og:image" content="https://andrescultori.vercel.app/img/og-default.png">'));
 });
 
 // --- seo -------------------------------------------------------------------
