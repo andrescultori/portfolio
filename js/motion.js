@@ -282,6 +282,73 @@ function initCategoryFilter() {
   });
 }
 
+/* Home page: marks the nav link of the section currently in the middle of
+   the viewport with aria-current="location" (styled like the current page).
+   Only links whose target section exists on this page take part. */
+function initSectionSpy() {
+  if (typeof IntersectionObserver !== "function") return;
+  var byId = {};
+  document.querySelectorAll(".nav-link[href*='#']").forEach(function (link) {
+    var href = link.getAttribute("href");
+    var hash = href.slice(href.indexOf("#") + 1);
+    var path = href.slice(0, href.indexOf("#"));
+    if (path && path !== window.location.pathname) return;
+    if (!hash || !document.getElementById(hash)) return;
+    (byId[hash] = byId[hash] || []).push(link);
+  });
+  var ids = Object.keys(byId);
+  if (!ids.length) return;
+
+  var visible = {};
+  function update() {
+    var current = null;
+    ids.forEach(function (id) {
+      if (visible[id]) current = id;
+    });
+    ids.forEach(function (id) {
+      byId[id].forEach(function (link) {
+        if (id === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    });
+  }
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        visible[entry.target.id] = entry.isIntersecting;
+      });
+      update();
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  ids.forEach(function (id) {
+    observer.observe(document.getElementById(id));
+  });
+}
+
+/* PT home: after the EN home sent a Portuguese browser here, say so once
+   and offer English. Closing it records PT as the visitor's choice. */
+function initLangNotice() {
+  var notice = document.querySelector("[data-lang-notice]");
+  if (!notice) return;
+  try {
+    if (!window.sessionStorage.getItem("lang-auto")) return;
+    window.sessionStorage.removeItem("lang-auto");
+  } catch (e) {
+    return;
+  }
+  notice.hidden = false;
+  var close = notice.querySelector("[data-lang-notice-close]");
+  if (close) {
+    close.addEventListener("click", function () {
+      notice.hidden = true;
+      try {
+        window.localStorage.setItem("lang-pref", "pt");
+      } catch (e) {}
+    });
+  }
+}
+
 function initMotion() {
   initReveal();
   initGrow();
@@ -289,6 +356,8 @@ function initMotion() {
   initHeaderScroll();
   initNavToggle();
   initCategoryFilter();
+  initSectionSpy();
+  initLangNotice();
   document.documentElement.classList.add("motion-ready");
 }
 

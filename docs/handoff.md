@@ -23,9 +23,9 @@
 3. **`/impeccable animate`**:
    - Story: **merge stages 2 "Limpar/Clean" and 3 "Organizar/Organize" into one "Organizar/Organize" stage**, leaving 3 stages: Coletar, Organizar, Decidir (André, 2026-12-19: "Limpar" is too subtle).
    - Cut the pinned height from 440vh to about 250vh (3 stages need less); add "Skip to projects ↓"; hold the final dashboard in view (F3, F26).
-   - Nav shows the current section (F14).
+   - Nav shows the current section (F14): done in the harden PR (home scroll-spy, `aria-current="location"`).
    - Keep the story first and keep its concept and look.
-4. **`/impeccable harden`**: 404 page done (#REF! concept, PR from 2026-12-19); still to do: "demo offline" note (F20), screen-reader summary of the story result (F24), filter label (F25), heading levels (F29), language-redirect notice (F10).
+4. **`/impeccable harden`**: done. 404 page (#REF!); story result as screen-reader text (F24); filter label (F25); heading levels on `/work/` and project pages (F29); one-time notice on the PT home after the automatic redirect (F10). F20: no build-time liveness check (deploys would depend on other sites being up); instead the project sidebar drops the empty "Links" block, and projects without a demo say so in their note.
 5. **UniMissional pair (André, then code if needed)**:
    - Feature Portal do Aluno and Processo Seletivo together as the education case studies, in place of Sistema de Orçamentos and Ágape in the 4 home slots (hub toggle).
    - Screenshots for Portal do Aluno: 2–4 desktop captures at 16:10, fictional or blurred student data only (LGPD). Consider moving it from "Apps" to "Data & BI" if the screens show student data or dashboards.

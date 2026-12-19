@@ -12,7 +12,7 @@ function filterChipsHtml(lang) {
     (cat) =>
       `<button type="button" class="filter-chip" data-filter="${cat}" aria-pressed="false">${escapeHtml(categoryLabel(lang, cat))}</button>`
   ).join("\n      ");
-  return `<div class="filter-row" role="group" aria-label="${escapeHtml(t(lang, "filter_all"))}">
+  return `<div class="filter-row" role="group" aria-label="${escapeHtml(t(lang, "filter_label"))}">
       ${all}
       ${rest}
     </div>`;
@@ -29,7 +29,7 @@ function rowHtml(lang, project) {
       ${coverHtml}
       <div class="work-index-meta">
         <span class="eyebrow" style="margin:0">${escapeHtml(categoryLabel(lang, project.category))}</span>
-        <h3 class="work-title" style="font-size:20px">${escapeHtml(project.title || "")}</h3>
+        <h2 class="work-title" style="font-size:20px">${escapeHtml(project.title || "")}</h2>
         ${desc ? `<p class="work-index-desc">${escapeHtml(desc)}</p>` : ""}
         ${stackTextHtml(project.stack, 5)}
       </div>

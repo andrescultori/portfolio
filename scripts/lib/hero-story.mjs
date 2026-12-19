@@ -42,6 +42,7 @@ const COPY = {
     kpis: ["Received", "Outstanding", "Average ticket"],
     chart: "Amount per client (November)",
     legend: ["Paid", "Open"],
+    summary: (t) => `Demo dashboard result: ${t.paid} received, ${t.open} outstanding, average ticket ${t.average}, across ${t.count} fictional clients.`,
   },
   pt: {
     label: "O que acontece com dados soltos",
@@ -58,6 +59,7 @@ const COPY = {
     kpis: ["Recebido", "Em aberto", "Ticket médio"],
     chart: "Valor por cliente (novembro)",
     legend: ["Pago", "Pendente"],
+    summary: (t) => `Resultado do painel de demonstração: ${t.paid} recebidos, ${t.open} em aberto, ticket médio de ${t.average}, entre ${t.count} clientes fictícios.`,
   },
 };
 
@@ -109,6 +111,12 @@ export function heroStoryStageHtml(lang) {
   return `<div class="wrap story-stage-inner">
       <div class="story-viz">
         <div class="story-label"><span>${escapeHtml(c.label)}</span><span>${escapeHtml(c.demo)}</span></div>
+        <p class="sr-only">${escapeHtml(c.summary({
+          paid: formatBrl(totals.paid, lang),
+          open: formatBrl(totals.open, lang),
+          average: formatBrl(totals.average, lang),
+          count: STORY_ROWS.length,
+        }))}</p>
         <div class="story-data" aria-hidden="true">
           <div class="story-dash">
             <div class="story-kpis">

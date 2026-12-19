@@ -2,7 +2,7 @@ import { stackIconRowHtml, stackTextHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, whatsappUrl } from "./public-urls.mjs";
-import { renderHead, renderHeader, renderFooter, pageShell, homeLangRedirectScript } from "./public-chrome.mjs";
+import { renderHead, renderHeader, renderFooter, pageShell, homeLangRedirectScript, langNoticeHtml } from "./public-chrome.mjs";
 import { getProjectVisualHtml } from "./project-visuals.mjs";
 import { heroStoryStageHtml } from "./hero-story.mjs";
 import { HOME_SECTIONS } from "./home-sections.mjs";
@@ -306,5 +306,5 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
     </section>
   </main>`;
 
-  return pageShell({ lang, head, bodyHtml: `${header}\n${body}`, scripts: ["/js/story.js"] });
+  return pageShell({ lang, head, bodyHtml: `${header}\n${body}${langNoticeHtml(lang)}`, scripts: ["/js/story.js"] });
 }

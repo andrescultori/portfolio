@@ -95,6 +95,10 @@ export const STRINGS = {
     work_index_h1: "Projects",
     work_index_sub: "Every project, filterable by category.",
     filter_all: "All",
+    filter_label: "Filter by category",
+    lang_notice_text: "This page is in English because of your browser's language.",
+    lang_notice_switch: "Ler em português",
+    lang_notice_close: "Close",
 
     cs_eyebrow: "Project",
     cs_meta_tools: "Tools",
@@ -206,6 +210,10 @@ export const STRINGS = {
     work_index_h1: "Projetos",
     work_index_sub: "Todos os projetos, com filtro por categoria.",
     filter_all: "Todas",
+    filter_label: "Filtrar por categoria",
+    lang_notice_text: "Abrimos a versão em português por causa do idioma do seu navegador.",
+    lang_notice_switch: "Read in English",
+    lang_notice_close: "Fechar",
 
     cs_eyebrow: "Projeto",
     cs_meta_tools: "Ferramentas",

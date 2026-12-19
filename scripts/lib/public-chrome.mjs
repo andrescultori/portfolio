@@ -75,6 +75,7 @@ export function homeLangRedirectScript(lang) {
       try {
         if (localStorage.getItem("lang-pref")) return;
         if (navigator.language && navigator.language.toLowerCase().indexOf("pt") === 0) {
+          sessionStorage.setItem("lang-auto", "1");
           location.replace("/pt/");
         }
       } catch (e) {}
@@ -88,6 +89,20 @@ export function homeLangRedirectScript(lang) {
    reasoning as any plain <a>, no SPA router involved. */
 function langPrefOnclick(lang) {
   return `try{localStorage.setItem('lang-pref','${lang}')}catch(e){}`;
+}
+
+/* PT home only: explains the automatic redirect above and offers the way
+   back. Prerendered hidden; js/motion.js (initLangNotice) shows it once. */
+export function langNoticeHtml(lang) {
+  if (lang !== "pt") return "";
+  const s = (key) => t(lang, key);
+  return `<div class="lang-notice" data-lang-notice role="status" hidden>
+    <p>${escapeHtml(s("lang_notice_text"))}</p>
+    <a href="/" lang="en" onclick="${langPrefOnclick("en")}">${escapeHtml(s("lang_notice_switch"))}</a>
+    <button type="button" class="lang-notice-close" data-lang-notice-close aria-label="${escapeHtml(s("lang_notice_close"))}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>`;
 }
 
 export function renderHeader({ lang, homeHref, workHref, altHrefs, bookingUrl, activeNav }) {
