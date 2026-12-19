@@ -5,6 +5,7 @@
 - `/impeccable critique` of the home page, `/work/`, `/pt/` and a project page (2026-12-19). Score 17/32, 31 findings (3 P0, 7 P1, 11 P2, 10 P3). The full report is in `.impeccable/critique/`, which is git-ignored, so it is local to that session.
 - `/impeccable doctor`: one finding. The design hook is not wired (see Open questions).
 - `/impeccable init`: `PRODUCT.md` written.
+- Merged: #64 (hero copy, "Projects" naming, contact), #65 (story in three stages, 300vh, skip link), #66 (original hero headline restored).
 
 ## Next (one session and one PR per row, in order)
 
@@ -39,6 +40,8 @@
 
 ## Open questions
 
-- **Design hook:** `impeccable hooks on` writes `.claude/settings.local.json`, which the auto-mode deny rules block for Claude. André runs it himself, or sessions keep running `impeccable detect` by hand.
+- **Job title:** `JOB_TITLE` (page title and JSON-LD) is "Data & BI Analyst" / "Analista de Dados & BI". With decision consulting in scope, "Data & BI Consultant" may fit better. André decides.
+
+- **Design hook:** turned on in the 2026-12-19 session (local `.claude/settings.local.json`, not committed). A fresh cloud container needs `impeccable hooks on` again, or sessions run `impeccable detect` by hand.
 - **CLAUDE.md is out of date:** it still says production shows "Em construção". `scripts/build.mjs` and the README say the real home is live and the placeholder is opt-in (`HOME_UNDER_CONSTRUCTION=1`).
 - **Client names:** which ones stay (F22).

@@ -13,7 +13,7 @@ web
   - Analytics / automation engineer
   - Data Scientist (junior)
   - Data lead in education, operations or nonprofits
-- **Secondary: small teams and organizations** looking for freelance BI, automation or app work. Job: see relevant past work and get in touch.
+- **Secondary: small teams and organizations** looking for consulting: BI, automation and apps, and help thinking through business decisions. Job: see relevant past work and get in touch.
 - Visitors read in English (default) or Brazilian Portuguese (`/pt/`).
 
 ## Product Purpose
@@ -22,7 +22,7 @@ A bilingual personal portfolio for André Scultori. It is mainly a portfolio: th
 
 ## Positioning
 
-Fifteen years running operations, people and student data in education (Pedagogical Director at UniMissional), now applying that to BI, automation and data work. He starts from the decision the data must support, and cares about definitions, data quality and handover as much as the dashboard. The hero "data story" shows this by turning messy spreadsheet entries into a decision dashboard.
+Fifteen years running operations, people and student data in education (Pedagogical Director at UniMissional), now applying that to BI, automation and data work. He starts from the decision the data must support, and cares about definitions, data quality and handover as much as the dashboard. As a consultant he also helps clients think through business decisions, not only build the data behind them. That is why the hero headline stays "Smart solutions to run your business." / "Soluções inteligentes para gerir seu negócio." (André, 2026-12-19). The hero "data story" shows the approach by turning messy spreadsheet entries into a decision dashboard.
 
 ## Operating Context
 
