@@ -1,3 +1,4 @@
+import { getProjectVisualHtml, hasAuthoredVisual } from "./project-visuals.mjs";
 import { stackPlainTagHtml } from "./stack-icons.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, OTHER_LANG, whatsappUrl } from "./public-urls.mjs";
@@ -235,6 +236,7 @@ function fallbackLayoutHtml(lang, project) {
 
   return `<div class="fallback-body"><div class="wrap" style="display:flex;gap:56px;flex-wrap:wrap;width:100%">
       <div class="fallback-main">
+        ${!shots.length && hasAuthoredVisual(project) ? `<div class="fallback-visual">${getProjectVisualHtml(lang, project)}</div>` : ""}
         ${descHtml}
         ${noteHtmlStr}
         ${shotsHtml}
