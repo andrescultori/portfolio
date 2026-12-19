@@ -31,8 +31,8 @@ export const STRINGS = {
     nav_menu: "Menu",
 
     hero_eyebrow_default: "Data & BI · Automation · Remote from Brazil",
-    hero_h1_plain: "I turn messy operational data into ",
-    hero_h1_accent: "decisions.",
+    hero_h1_plain: "Smart solutions to ",
+    hero_h1_accent: "run your business.",
     hero_sub_default:
       "Fifteen years running operations in education. Today I use AI to build dashboards, automations and web apps for teams and organizations in Brazil and abroad.",
     hero_cta_primary: "See projects",
@@ -125,8 +125,8 @@ export const STRINGS = {
     nav_menu: "Menu",
 
     hero_eyebrow_default: "Dados & BI · Automação · Remoto no Brasil",
-    hero_h1_plain: "Transformo dados operacionais bagunçados em ",
-    hero_h1_accent: "decisões.",
+    hero_h1_plain: "Soluções inteligentes para ",
+    hero_h1_accent: "gerir seu negócio.",
     hero_sub_default:
       "Quinze anos gerindo operações na área de educação. Hoje uso IA para construir dashboards, automações e sistemas web para times e organizações no Brasil e no exterior.",
     hero_cta_primary: "Ver projetos",
