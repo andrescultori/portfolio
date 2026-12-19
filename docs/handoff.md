@@ -32,7 +32,7 @@
    - New project when it's live: the redesigned UniMissional website with its scroll-driven student-journey animation (Pixar-style frames made with Nano Banana). Project pages show screenshots only today; showing the animation needs a short muted video (or a link to the live site), which is a small code PR: support a video in the project hero, honouring reduced motion.
    - Once both case studies are live, "Projects" can go back to "Case studies".
 6. **Content (André)**: case studies and screenshots for processo-seletivo and portal-aluno (F4–F6); in the hub, feature data projects first (F17); LinkedIn and CV links (F21).
-7. **Migration PR**: bilingual project titles (`title.en` / `title.pt`) in the `portfolio_*` table, the hub and the build (F7).
+7. **Bilingual titles (F7)**: portfolio side done (PR from 2026-12-19): nullable `portfolio_projects.title_en`, EN pages fall back to `title`; English titles approved by André; body shop slug `orcamentos-felipe-blaya` → `sistema-de-orcamentos` with 301s (`RENAMED_SLUGS`). Still to do: André runs `supabase/migrations/20261219200000_portfolio_title_en.sql`; the hub gets an "English title" field (prompt given in chat).
 8. **`/impeccable polish`**: lone last words, lopsided headings, small labels above headings, 01/02/03 numbering (F30, F31).
 
 ## Decisions

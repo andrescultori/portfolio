@@ -3,6 +3,7 @@
     "slug": "lgnd-checklist",
     "category": "apps",
     "title": "Legendários — Checklist de Equipamentos",
+    "titleEn": "Legendários — Gear Checklist",
     "cardImage": "",
     "screenshots": [
       "img/projects/lgnd-checklist/01-login.jpg",
@@ -31,6 +32,7 @@
     "slug": "dashboard-financeiro",
     "category": "data-bi",
     "title": "Dashboard Financeiro",
+    "titleEn": "Financial Dashboard",
     "cardImage": "",
     "screenshots": [],
     "description": {
@@ -54,6 +56,7 @@
     "slug": "processo-seletivo",
     "category": "automation",
     "title": "Automação Completa do Processo Seletivo",
+    "titleEn": "End-to-End Admissions Automation",
     "cardImage": "",
     "screenshots": [],
     "description": {
@@ -72,6 +75,7 @@
     "slug": "strava-dashboard",
     "category": "data-bi",
     "title": "Dashboard Esportivo | Strava",
+    "titleEn": "Sports Dashboard | Strava",
     "cardImage": "",
     "screenshots": [],
     "description": {
@@ -91,6 +95,7 @@
     "slug": "brasileirao-tracker",
     "category": "apps",
     "title": "Tracker Estatístico — Brasileirão Série A",
+    "titleEn": "Brasileirão Série A Stats Tracker",
     "cardImage": "",
     "screenshots": [],
     "description": {
@@ -110,6 +115,7 @@
     "slug": "teste-vocacional",
     "category": "apps",
     "title": "Teste Vocacional Interativo",
+    "titleEn": "Interactive Career Test",
     "cardImage": "",
     "screenshots": [],
     "description": {
@@ -128,6 +134,7 @@
     "slug": "mapa-mundial-perseguicao",
     "category": "data-bi",
     "title": "Mapa Mundial da Perseguição — Portas Abertas",
+    "titleEn": "World Persecution Map — Open Doors",
     "cardImage": "",
     "screenshots": [],
     "description": {
@@ -147,6 +154,7 @@
     "slug": "timoteo-app",
     "category": "apps",
     "title": "Timóteo App — Estudo Bíblico Interativo",
+    "titleEn": "Timóteo App — Interactive Bible Study",
     "cardImage": "",
     "screenshots": [
       "img/projects/timoteo-app/01-grade-dos-livros.png",
@@ -172,6 +180,7 @@
     "slug": "apuracao-eleicoes",
     "category": "apps",
     "title": "Apuração 2026 — Resultados Eleitorais em Tempo Real",
+    "titleEn": "Election 2026 — Live Results",
     "cardImage": "",
     "screenshots": [
       "img/projects/apuracao-eleicoes/01-presidente.png"
@@ -197,6 +206,7 @@
     "slug": "portal-aluno",
     "category": "apps",
     "title": "Portal do Aluno — UniMissional",
+    "titleEn": "Student Portal — UniMissional",
     "cardImage": "",
     "screenshots": [],
     "description": {
@@ -242,6 +252,7 @@
     "slug": "onica-perfumaria",
     "category": "apps",
     "title": "Ônica Perfumaria — Formulário de Identidade Olfativa",
+    "titleEn": "Ônica Perfumaria — Scent Profile Form",
     "cardImage": "",
     "screenshots": [],
     "description": {
@@ -264,6 +275,7 @@
     "slug": "sistema-de-orcamentos",
     "category": "apps",
     "title": "Sistema de Orçamentos — Blaya Funilaria",
+    "titleEn": "Quote System — Blaya Funilaria",
     "cardImage": "",
     "screenshots": [],
     "description": {
