@@ -30,10 +30,10 @@ const COPY = {
   en: {
     label: "What happens to loose data",
     demo: "Demo data",
+    skip: "Skip to projects ↓",
     stages: [
       ["Collect", "Spreadsheets, notes and messages: everyone writes things down differently. Dates, amounts and names don't match."],
-      ["Clean", "Every field follows one standard. Errors and duplicate files go."],
-      ["Organize", "Each record in its place, with the right type, ready to sum and filter."],
+      ["Organize", "Every field follows one standard and each record lands in its place, with the right type, ready to sum and filter. Errors and duplicate files go."],
       ["Decide", "The same numbers become a dashboard that answers: what came in, what is left, who owes."],
     ],
     th: ["Client", "Date", "Amount", "Status"],
@@ -46,10 +46,10 @@ const COPY = {
   pt: {
     label: "O que acontece com dados soltos",
     demo: "Dados fictícios",
+    skip: "Ir para os projetos ↓",
     stages: [
       ["Coletar", "Planilhas, notas e mensagens: cada pessoa anota de um jeito. Datas, valores e nomes não combinam."],
-      ["Limpar", "Cada campo passa por um padrão único. Erros e arquivos duplicados saem."],
-      ["Organizar", "Cada registro no seu lugar, com tipo certo, pronto para somar e filtrar."],
+      ["Organizar", "Cada campo passa por um padrão único e cada registro vai para o seu lugar, com tipo certo, pronto para somar e filtrar. Erros e arquivos duplicados saem."],
       ["Decidir", "Os mesmos números viram um painel que responde: quanto entrou, quanto falta e quem deve."],
     ],
     th: ["Cliente", "Data", "Valor", "Status"],
@@ -129,6 +129,7 @@ export function heroStoryStageHtml(lang) {
         </div>
         <div class="story-rail" data-story-rail></div>
         <p class="story-cap" data-story-cap role="status"><strong>${escapeHtml(last[0])}.</strong> ${escapeHtml(last[1])}</p>
+        <a class="story-skip" href="#work">${escapeHtml(c.skip)}</a>
       </div>
       <script type="application/json" data-story-json>${safeJsonLd(storyPayload(lang))}</script>
     </div>`;

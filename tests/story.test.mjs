@@ -47,7 +47,7 @@ test("story data: every row has 4 messy and 4 clean cells, in both languages", (
       assert.equal(r.messy.length, 4);
       assert.equal(r.clean.length, 4);
     });
-    assert.equal(payload.stages.length, 4);
+    assert.equal(payload.stages.length, 3);
     assert.equal(payload.th.length, 4);
   }
 });
@@ -145,12 +145,12 @@ test("storyProgress: 0 before the stage pins, 1 once the section ends, linear in
   assert.ok(storyProgress(65 - 400 - 100, 65, 800, 3520, 400) > 0);
 });
 
-test("storyStageIndex maps progress to the four stages", () => {
+test("storyStageIndex maps progress to the three stages", () => {
   const { storyStageIndex } = loadStory();
   assert.equal(storyStageIndex(0), 0);
   assert.equal(storyStageIndex(0.2), 1);
-  assert.equal(storyStageIndex(0.5), 2);
-  assert.equal(storyStageIndex(0.9), 3);
+  assert.equal(storyStageIndex(0.5), 1);
+  assert.equal(storyStageIndex(0.9), 2);
 });
 
 test("storyRandom is deterministic; storyColumns narrows on phones and sums to 1", () => {
