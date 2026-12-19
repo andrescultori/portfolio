@@ -1,0 +1,44 @@
+# Handoff
+
+## Done
+
+- `/impeccable critique` of the home page, `/work/`, `/pt/` and a project page (2026-12-19). Score 17/32, 31 findings (3 P0, 7 P1, 11 P2, 10 P3). The full report is in `.impeccable/critique/`, which is git-ignored, so it is local to that session.
+- `/impeccable doctor`: one finding. The design hook is not wired (see Open questions).
+- `/impeccable init`: `PRODUCT.md` written.
+
+## Next (one session and one PR per row, in order)
+
+1. **`/impeccable clarify`**:
+   - Hero copy: small label "Data & BI · Automation · Remote from Brazil", an H1 about turning operational data into decisions, and an always-visible "Open to remote roles · selected freelance" badge in EN and PT (F1, F2).
+   - One name for the project section: "Projects" / "Projetos" (F12).
+   - "Case studies" becomes "Projects" until case studies exist (F4).
+   - Contact and project-page calls to action aimed at recruiters too (F21, F28).
+   - Money formatted in en-US on the EN page (F23).
+   - Footer copy (F13). Keep the "Desenvolvido por" credit; it is a project rule.
+2. **`/impeccable layout`**:
+   - Home order: data story, Work (data first), About (career arc, tools, languages, postgrad; turn `aboutDetails` on), Services (short, "also available for freelance"), Contact (CV, LinkedIn, email; first button primary).
+   - Text labels for the tools (F9), descriptions on `/work/` rows (F8), About (F11).
+   - Footer and grid alignment (F13, F16, F27); remove the public Hub link (F18); a smaller "Commercial" badge (F15).
+3. **`/impeccable animate`**:
+   - Story: **merge stages 2 "Limpar/Clean" and 3 "Organizar/Organize" into one "Organizar/Organize" stage**, leaving 3 stages: Coletar, Organizar, Decidir (André, 2026-12-19: "Limpar" is too subtle).
+   - Cut the pinned height from 440vh to about 250vh (3 stages need less); add "Skip to projects ↓"; hold the final dashboard in view (F3, F26).
+   - Nav shows the current section (F14).
+   - Keep the story first and keep its concept and look.
+4. **`/impeccable harden`**: 404 page in EN/PT (F19), "demo offline" note (F20), screen-reader summary of the story result (F24), filter label (F25), heading levels (F29), language-redirect notice (F10).
+5. **Content (André)**: case studies and screenshots for processo-seletivo and portal-aluno (F4–F6); in the hub, feature data projects first (F17); LinkedIn and CV links (F21).
+6. **Migration PR**: bilingual project titles (`title.en` / `title.pt`) in the `portfolio_*` table, the hub and the build (F7).
+7. **`/impeccable polish`**: lone last words, lopsided headings, small labels above headings, 01/02/03 numbering (F30, F31).
+
+## Decisions
+
+- Positioning: mainly a portfolio, also built for the job search (see `PRODUCT.md`).
+- Target roles: BI/Data Analyst, analytics/automation engineer, junior Data Scientist, data lead in education or operations.
+- Data Science postgrad: completed.
+- Client names: decided per project by André; until then keep the existing names and add no new ones.
+- Off limits: the story concept, its place at the top, the palette and tokens, the EN/PT structure, the hub/Supabase content model.
+
+## Open questions
+
+- **Design hook:** `impeccable hooks on` writes `.claude/settings.local.json`, which the auto-mode deny rules block for Claude. André runs it himself, or sessions keep running `impeccable detect` by hand.
+- **CLAUDE.md is out of date:** it still says production shows "Em construção". `scripts/build.mjs` and the README say the real home is live and the placeholder is opt-in (`HOME_UNDER_CONSTRUCTION=1`).
+- **Client names:** which ones stay (F22).
