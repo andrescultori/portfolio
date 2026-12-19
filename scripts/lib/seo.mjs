@@ -32,7 +32,7 @@ export function buildPersonJsonLd({ siteUrl, social, image, jobTitle, knowsAbout
     "@context": "https://schema.org",
     "@type": "Person",
     name: "André Scultori",
-    jobTitle: jobTitle || "BI & Automation Consultant",
+    jobTitle: jobTitle || "Data & BI Analyst",
     url: `${siteUrl}/`,
     sameAs,
   };

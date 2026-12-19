@@ -137,8 +137,8 @@ export function renderFooter({ lang, social }) {
         ${escapeHtml(s("footer_copyright"))}
         <span class="site-footer-credit">Desenvolvido por
           <a href="https://github.com/andrescultori" target="_blank" rel="noopener">André Scultori</a>
-          &nbsp;·&nbsp;© 2026&nbsp;·&nbsp;
-          <a href="https://github.com/andrescultori/portfolio" target="_blank" rel="noopener">GitHub</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/andrescultori/portfolio" target="_blank" rel="noopener">${escapeHtml(s("footer_source"))}</a>
         </span>
       </span>
       <span class="footer-links">

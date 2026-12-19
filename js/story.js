@@ -104,7 +104,7 @@ function initStory() {
     return storyBail();
   }
 
-  var fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  var fmt = new Intl.NumberFormat(document.documentElement.lang === "pt-BR" ? "pt-BR" : "en-US", { style: "currency", currency: "BRL" });
   var kpiEls = {
     paid: dash.querySelector('[data-kpi="paid"]'),
     open: dash.querySelector('[data-kpi="open"]'),

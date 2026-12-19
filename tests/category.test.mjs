@@ -217,7 +217,7 @@ test("renderProjectPage renders a lazy-loaded, referrer-stripped Power BI iframe
 
 test("renderProjectPage shows the category eyebrow near the title on both layouts", () => {
   const csHtml = renderPage({ category: "automation", caseStudy: { problem: { pt: "x", en: "x" } } });
-  assert.match(csHtml, /Case study · Automation/);
+  assert.match(csHtml, /Project · Automation/);
   const fallbackHtml = renderPage({ category: "automation", caseStudy: null });
   assert.match(fallbackHtml, /<p class="eyebrow">Automation<\/p>/);
 });

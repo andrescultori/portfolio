@@ -61,9 +61,10 @@ const COPY = {
   },
 };
 
-/* The amounts are BRL on both language versions. */
-export function formatBrl(n) {
-  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(n);
+/* The amounts are BRL on both language versions; the separators follow the
+   page language so "R$ 12.920,00" is not misread as 12.92 on the EN page. */
+export function formatBrl(n, lang = "pt") {
+  return new Intl.NumberFormat(lang === "en" ? "en-US" : "pt-BR", { style: "currency", currency: "BRL" }).format(n);
 }
 
 /* KPI figures are always derived from the same rows the chart draws, so the
@@ -86,7 +87,7 @@ export function storyPayload(lang) {
     totals: { paid: totals.paid, open: totals.open, average: totals.average },
     rows: STORY_ROWS.map((r) => ({
       messy: r.messy,
-      clean: [r.client, r.date, formatBrl(r.amount), r.open ? c.open : c.paid],
+      clean: [r.client, r.date, formatBrl(r.amount, lang), r.open ? c.open : c.paid],
       open: r.open,
     })),
   };
@@ -111,9 +112,9 @@ export function heroStoryStageHtml(lang) {
         <div class="story-data" aria-hidden="true">
           <div class="story-dash">
             <div class="story-kpis">
-              <div class="story-kpi"><span>${escapeHtml(c.kpis[0])}</span><b data-kpi="paid">${escapeHtml(formatBrl(totals.paid))}</b></div>
-              <div class="story-kpi is-open"><span>${escapeHtml(c.kpis[1])}</span><b data-kpi="open">${escapeHtml(formatBrl(totals.open))}</b></div>
-              <div class="story-kpi"><span>${escapeHtml(c.kpis[2])}</span><b data-kpi="average">${escapeHtml(formatBrl(totals.average))}</b></div>
+              <div class="story-kpi"><span>${escapeHtml(c.kpis[0])}</span><b data-kpi="paid">${escapeHtml(formatBrl(totals.paid, lang))}</b></div>
+              <div class="story-kpi is-open"><span>${escapeHtml(c.kpis[1])}</span><b data-kpi="open">${escapeHtml(formatBrl(totals.open, lang))}</b></div>
+              <div class="story-kpi"><span>${escapeHtml(c.kpis[2])}</span><b data-kpi="average">${escapeHtml(formatBrl(totals.average, lang))}</b></div>
             </div>
             <div class="story-chart">
               <div class="story-chart-top">
