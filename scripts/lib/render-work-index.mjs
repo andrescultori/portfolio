@@ -52,7 +52,6 @@ export function renderWorkIndexPage({ lang, projects, siteUrl, social }) {
   const body = `<main id="main">
     <div class="wrap">
       <div class="work-index-header" data-reveal>
-        <p class="eyebrow">${escapeHtml(t(lang, "work_eyebrow"))}</p>
         <h1>${escapeHtml(t(lang, "work_index_h1"))}</h1>
         <p style="color:var(--muted);font-size:17px">${escapeHtml(t(lang, "work_index_sub"))}</p>
       </div>

@@ -61,7 +61,7 @@ function readJson(relPath, fallback) {
   }
 }
 
-const JOB_TITLE = { en: "BI & Automation Consultant", pt: "Consultor de BI & Automação" };
+const JOB_TITLE = { en: "Data & BI Analyst", pt: "Analista de Dados & BI" };
 
 async function main() {
   const warnings = [];

@@ -121,7 +121,7 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
   const head =
     renderHead({
       lang,
-      title: lang === "pt" ? "André Scultori | Consultor de BI & Automação" : "André Scultori | BI & Automation Consultant",
+      title: lang === "pt" ? "André Scultori | Analista de Dados & BI" : "André Scultori | Data & BI Analyst",
       description: heroSub,
       canonicalUrl,
       altUrls: altHrefs,
@@ -146,20 +146,16 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
 
   const cvHref = lang === "pt" ? social.cv_pt : social.cv_en;
   const contactButtons = [
-    social.booking
-      ? `<a class="btn btn-on-dark" href="${escapeHtml(social.booking)}" target="_blank" rel="noopener">${escapeHtml(s("contact_book"))}</a>`
-      : "",
-    social.email
-      ? `<a class="btn btn-outline-on-dark" href="mailto:${escapeHtml(social.email)}">${escapeHtml(s("contact_email"))}</a>`
-      : "",
-    cvHref
-      ? `<a class="btn btn-outline-on-dark" href="${escapeHtml(cvHref)}" target="_blank" rel="noopener">${escapeHtml(s("contact_cv"))}</a>`
-      : "",
-    social.linkedin
-      ? `<a class="btn btn-outline-on-dark" href="${escapeHtml(social.linkedin)}" target="_blank" rel="noopener">${escapeHtml(s("contact_linkedin"))}</a>`
-      : "",
+    social.booking && { href: social.booking, label: s("contact_book"), ext: true },
+    social.email && { href: `mailto:${social.email}`, label: s("contact_email"), ext: false },
+    cvHref && { href: cvHref, label: s("contact_cv"), ext: true },
+    social.linkedin && { href: social.linkedin, label: s("contact_linkedin"), ext: true },
   ]
     .filter(Boolean)
+    .map(
+      (b, i) =>
+        `<a class="btn ${i === 0 ? "btn-on-dark" : "btn-outline-on-dark"}" href="${escapeHtml(b.href)}"${b.ext ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(b.label)}</a>`
+    )
     .join("\n        ");
 
   const aboutLinks = [
