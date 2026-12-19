@@ -159,6 +159,28 @@ function caseStudySectionsHtml(lang, caseStudy, title = "") {
       </ol>`;
 }
 
+/* A case-study page shows screenshots[0] as the hero. The other screenshots
+   (minus any already used in the timeline) go in a gallery after the story,
+   so images uploaded in the hub aren't silently dropped. */
+function galleryHtml(lang, project, caseStudy) {
+  const used = new Set([
+    ...timelineImageList(caseStudy.before_images, caseStudy.before_image),
+    ...timelineImageList(caseStudy.after_images, caseStudy.after_image),
+  ]);
+  const hero = project.screenshots && project.screenshots[0] ? project.screenshots[0] : project.cardImage;
+  const rest = [...new Set((project.screenshots || []).slice(1))].filter((src) => src && src !== hero && !used.has(src));
+  if (!rest.length) return "";
+  const figures = rest
+    .map((src, i) => `<figure class="cs-gallery-item"><img src="${escapeHtml(assetSrc(src))}" alt="${escapeHtml(`${project.title} (${i + 1}/${rest.length})`)}" loading="lazy"></figure>`)
+    .join("\n        ");
+  return `<section class="cs-gallery"><div class="wrap">
+      <h2>${escapeHtml(t(lang, "cs_gallery"))}</h2>
+      <div class="cs-gallery-grid">
+        ${figures}
+      </div>
+    </div></section>`;
+}
+
 function ctaHtml(lang, social, nextProject) {
   const buttons = [
     social.booking
@@ -298,6 +320,7 @@ export function renderProjectPage({ lang, project, siteUrl, social, nextProject 
       <section class="cs-body"><div class="wrap">
         ${caseStudySectionsHtml(lang, cs, project.title)}
       </div></section>
+      ${galleryHtml(lang, project, cs)}
       ${ctaHtml(lang, social, nextProject)}
     </main>`;
   } else {
