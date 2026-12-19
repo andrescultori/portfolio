@@ -1,5 +1,5 @@
 import { getProjectVisualHtml, hasAuthoredVisual } from "./project-visuals.mjs";
-import { stackTagHtml } from "./stack-icons.mjs";
+import { stackPlainTagHtml } from "./stack-icons.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, OTHER_LANG, whatsappUrl } from "./public-urls.mjs";
 import { renderHead, renderHeader, renderFooter, pageShell } from "./public-chrome.mjs";
@@ -50,7 +50,7 @@ function hasCaseStudyContent(caseStudy) {
 function metaRowHtml(lang, project) {
   if (!project.stack || !project.stack.length) return "";
   return `<div class="cs-meta-row">
-      <div class="cs-meta-item"><span class="k">${escapeHtml(t(lang, "cs_meta_tools"))}</span><span class="tag-row">${project.stack.map((s) => stackTagHtml(s)).join("")}</span></div>
+      <div class="cs-meta-item"><span class="k">${escapeHtml(t(lang, "cs_meta_tools"))}</span><span class="tag-row">${project.stack.map((s) => stackPlainTagHtml(s)).join("")}</span></div>
     </div>`;
 }
 
@@ -223,7 +223,7 @@ function fallbackLayoutHtml(lang, project) {
       </div>`
     : "";
 
-  const tags = (project.stack || []).map((s) => stackTagHtml(s)).join("");
+  const tags = (project.stack || []).map((s) => stackPlainTagHtml(s)).join("");
   const liveLink = project.links && project.links.live
     ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(project.links.live)}" target="_blank" rel="noopener">${ICON_EXTERNAL} ${escapeHtml(t(lang, "link_live"))}</a>`
     : "";

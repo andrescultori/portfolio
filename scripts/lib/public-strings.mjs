@@ -148,7 +148,7 @@ export const STRINGS = {
     hero_sub_default:
       "Quinze anos gerindo operações na área de educação. Hoje uso IA para construir dashboards, automações e sistemas web para times e organizações no Brasil e no exterior.",
     hero_cta_primary: "Ver projetos",
-    hero_cta_secondary: "Entrar em contato",
+    hero_cta_secondary: "Fale comigo",
     hero_note: "Aberto a vagas remotas CLT/PJ · freelas selecionados",
 
     worked_with: "Já trabalhei com",
