@@ -34,7 +34,7 @@ export const STRINGS = {
     hero_h1_plain: "Smart solutions to ",
     hero_h1_accent: "run your business.",
     hero_sub_default:
-      "Fifteen years running operations in education, now building data products with Power BI, Power Query and Make.com for small teams and organizations in Brazil and abroad.",
+      "Fifteen years running operations in education. Today I use AI to build web apps, dashboards and automations for teams and organizations in Brazil and abroad.",
     hero_cta_primary: "See case studies",
     hero_cta_secondary: "Get in touch",
     hero_note: "Open to full-time remote roles and selected freelance projects.",
@@ -123,7 +123,7 @@ export const STRINGS = {
     hero_h1_plain: "Soluções inteligentes para ",
     hero_h1_accent: "gerir seu negócio.",
     hero_sub_default:
-      "Quinze anos gerindo operações na área de educação, hoje construindo produtos de dados com Power BI, Power Query e Make.com para times e organizações pequenas no Brasil e no exterior.",
+      "Quinze anos gerindo operações na área de educação. Hoje uso IA para construir sistemas web, dashboards e automações para times e organizações no Brasil e no exterior.",
     hero_cta_primary: "Ver estudos de caso",
     hero_cta_secondary: "Entrar em contato",
     hero_note: "Aberto a vagas remotas CLT/PJ e projetos freelance selecionados.",
