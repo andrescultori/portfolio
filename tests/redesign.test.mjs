@@ -400,10 +400,10 @@ test("nav menu closes on scroll, Escape, link tap and resize", async () => {
 
 // --- the old admin/pm pages are gone; the footer points to the hub ------------
 
-test("the public footer links to /hub (in both languages), never to the retired admin.html", () => {
+test("the public footer no longer links to the private hub, nor to the retired admin.html", () => {
   for (const lang of ["en", "pt"]) {
     const html = renderFooter({ lang, social: { github: "", linkedin: "" } });
-    assert.match(html, /<a class="u" href="\/hub"[^>]*>Hub<\/a>/);
+    assert.doesNotMatch(html, /href="\/hub"/);
     assert.doesNotMatch(html, /admin\.html|pm\.html/);
   }
 });

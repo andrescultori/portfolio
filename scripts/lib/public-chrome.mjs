@@ -98,10 +98,10 @@ export function renderHeader({ lang, homeHref, workHref, altHrefs, bookingUrl, a
   const contactHref = `${homeHref}#contact`;
   const getInTouchBtn = `<a class="btn btn-outline btn-sm nav-get-in-touch" href="${contactHref}">${escapeHtml(s("nav_get_in_touch"))}</a>`;
   const navLinks = (forPanel) => `
-      <a class="nav-link" href="${homeHref}#services">${escapeHtml(s("nav_services"))}</a>
       <a class="nav-link"${activeNav === "work" ? ' aria-current="page"' : ""} href="${workHref}">${escapeHtml(s("nav_work"))}</a>
       ${HOME_SECTIONS.process ? `<a class="nav-link" href="${homeHref}#process">${escapeHtml(s("nav_process"))}</a>` : ""}
-      <a class="nav-link" href="${homeHref}#about">${escapeHtml(s("nav_about"))}</a>${
+      <a class="nav-link" href="${homeHref}#about">${escapeHtml(s("nav_about"))}</a>
+      <a class="nav-link" href="${homeHref}#services">${escapeHtml(s("nav_services"))}</a>${
     forPanel ? `\n      <a class="nav-link" href="${contactHref}">${escapeHtml(s("nav_get_in_touch"))}</a>` : ""
   }`;
 
@@ -132,7 +132,7 @@ export function renderFooter({ lang, social }) {
   const linkedinLink = social.linkedin
     ? `<a class="u" href="${escapeHtml(social.linkedin)}" target="_blank" rel="noopener">${escapeHtml(s("footer_linkedin"))}</a>`
     : "";
-  return `<div class="wrap site-footer-bottom">
+  return `<div class="site-footer-bottom">
       <span>
         ${escapeHtml(s("footer_copyright"))}
         <span class="site-footer-credit">Desenvolvido por
@@ -144,7 +144,6 @@ export function renderFooter({ lang, social }) {
       <span class="footer-links">
         ${githubLink}
         ${linkedinLink}
-        <a class="u" href="/hub" style="opacity:.55;">${escapeHtml(s("footer_hub"))}</a>
       </span>
     </div>`;
 }

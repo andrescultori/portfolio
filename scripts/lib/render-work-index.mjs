@@ -1,4 +1,4 @@
-import { stackIconRowHtml } from "./stack-icons.mjs";
+import { stackTextHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc } from "./public-urls.mjs";
@@ -21,13 +21,17 @@ function filterChipsHtml(lang) {
 function rowHtml(lang, project) {
   const href = projectPath(lang, project.slug);
   const cover = project.cardImage || (project.screenshots && project.screenshots[0]) || "";
-  const coverHtml = cover ? `<img src="${escapeHtml(assetSrc(cover))}" alt="" loading="lazy">` : "";
+  const coverHtml = cover
+    ? `<div class="work-index-cover"><img src="${escapeHtml(assetSrc(cover))}" alt="" loading="lazy"></div>`
+    : "";
+  const desc = (project.description && (project.description[lang] || project.description.en)) || "";
   return `<a class="work-index-row" href="${href}" data-category="${escapeHtml(project.category || "apps")}" data-reveal>
-      <div class="work-index-cover">${coverHtml}</div>
+      ${coverHtml}
       <div class="work-index-meta">
         <span class="eyebrow" style="margin:0">${escapeHtml(categoryLabel(lang, project.category))}</span>
         <h3 class="work-title" style="font-size:20px">${escapeHtml(project.title || "")}</h3>
-        <div class="work-stack">${stackIconRowHtml(project.stack, 7)}</div>
+        ${desc ? `<p class="work-index-desc">${escapeHtml(desc)}</p>` : ""}
+        ${stackTextHtml(project.stack, 5)}
       </div>
     </a>`;
 }

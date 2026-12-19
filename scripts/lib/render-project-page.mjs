@@ -234,7 +234,7 @@ function fallbackLayoutHtml(lang, project) {
     ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(project.links.github)}" target="_blank" rel="noopener">${ICON_GITHUB} ${escapeHtml(t(lang, "link_github"))}</a>`
     : "";
   const commercialBadge = project.commercial
-    ? `<span class="tag" style="border-color:var(--accent);color:var(--accent)">${escapeHtml(t(lang, "badge_commercial"))}</span>`
+    ? `<span class="badge-soft">${escapeHtml(t(lang, "badge_commercial"))}</span>`
     : "";
 
   return `<div class="fallback-body"><div class="wrap" style="display:flex;gap:56px;flex-wrap:wrap;width:100%">
