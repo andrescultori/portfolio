@@ -604,14 +604,19 @@ img { max-width: 100%; display: block; }
   border-top: 1px solid var(--line-soft);
 }
 .quote-card-total-value { font-family: "Space Grotesk", monospace; font-size: 18px; color: var(--ink-2); }
-.quote-card-btn {
+.quote-card-status {
   align-self: flex-start;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 13px;
   font-weight: 500;
-  padding: 10px 18px;
-  border-radius: var(--radius-btn);
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 999px;
+  cursor: default;
+  pointer-events: none;
 }
 
 .wireframe-visual {

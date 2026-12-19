@@ -60,7 +60,8 @@ function flowVisualHtml(lang) {
     </div>`;
 }
 
-const QUOTE_BTN_LABEL = { en: "Send quote", pt: "Enviar orçamento" };
+/* A status chip, not a button: the card is decorative and must not look clickable. */
+const QUOTE_BTN_LABEL = { en: "Sent", pt: "Enviado" };
 
 function quoteCardVisualHtml(lang) {
   const label = QUOTE_BTN_LABEL[lang] || QUOTE_BTN_LABEL.en;
@@ -69,7 +70,7 @@ function quoteCardVisualHtml(lang) {
         <div class="quote-card-row"><span class="quote-card-dot"></span><span class="quote-card-line" style="width:70%"></span></div>
         <div class="quote-card-row"><span class="quote-card-dot"></span><span class="quote-card-line" style="width:45%"></span></div>
         <div class="quote-card-total"><span class="quote-card-line" style="width:30%"></span><span class="quote-card-total-value">R$ •••</span></div>
-        <span class="quote-card-btn">${escapeHtml(label)}</span>
+        <span class="quote-card-status"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${escapeHtml(label)}</span>
       </div>
     </div>`;
 }
