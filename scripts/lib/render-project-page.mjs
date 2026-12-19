@@ -89,47 +89,58 @@ function visualHtml(lang, project) {
     </div></section>`;
 }
 
-function caseStudySectionsHtml(lang, caseStudy) {
-  const sections = [];
+/* The case study as a 3-step timeline: Before (problem + data) → What I did
+   (approach + insights) → Today (impact). Each step is optional; a step with
+   no text is left out. before_image / after_image are optional keys inside
+   case_study (no schema change) shown under steps 1 and 3. */
+function timelineImageHtml(src, alt) {
+  if (!src || typeof src !== "string") return "";
+  return `<figure class="cs-step-figure"><img src="${escapeHtml(assetSrc(src))}" alt="${escapeHtml(alt)}" loading="lazy"></figure>`;
+}
 
-  const problem = pickText(caseStudy.problem, lang);
-  const data = pickText(caseStudy.data, lang);
-  if (problem || data) {
-    const paras = [problem, data]
+function caseStudySectionsHtml(lang, caseStudy, title = "") {
+  const paras = (items) =>
+    items
       .filter(Boolean)
       .map((p) => `<p${langAttr(lang, p.lang)}>${escapeHtml(p.text)}</p>`)
-      .join("\n          ");
-    sections.push(`<div class="cs-section" data-reveal>
-        <h2>${escapeHtml(t(lang, "cs_section_context"))}</h2>
-        <div class="cs-section-body">${paras}</div>
-      </div>`);
-  }
+      .join("\n            ");
 
-  const approach = pickText(caseStudy.approach, lang);
-  if (approach) {
-    sections.push(`<div class="cs-section" data-reveal>
-        <h2>${escapeHtml(t(lang, "cs_section_approach"))}</h2>
-        <div class="cs-section-body"><p${langAttr(lang, approach.lang)}>${escapeHtml(approach.text)}</p></div>
-      </div>`);
-  }
+  const steps = [
+    {
+      key: "before",
+      label: t(lang, "cs_step_before"),
+      texts: [pickText(caseStudy.problem, lang), pickText(caseStudy.data, lang)],
+      image: caseStudy.before_image,
+    },
+    {
+      key: "did",
+      label: t(lang, "cs_step_did"),
+      texts: [pickText(caseStudy.approach, lang), pickText(caseStudy.insights, lang)],
+    },
+    {
+      key: "today",
+      label: t(lang, "cs_step_today"),
+      texts: [pickText(caseStudy.impact, lang)],
+      image: caseStudy.after_image,
+    },
+  ].filter((step) => step.texts.some(Boolean));
 
-  const insights = pickText(caseStudy.insights, lang);
-  if (insights) {
-    sections.push(`<div class="cs-section" data-reveal>
-        <h2>${escapeHtml(t(lang, "cs_section_insights"))}</h2>
-        <div class="cs-section-body"><p${langAttr(lang, insights.lang)}>${escapeHtml(insights.text)}</p></div>
-      </div>`);
-  }
-
-  const impact = pickText(caseStudy.impact, lang);
-  if (impact) {
-    sections.push(`<div class="cs-section" data-reveal>
-        <h2>${escapeHtml(t(lang, "cs_section_results"))}</h2>
-        <div class="cs-section-body"><p${langAttr(lang, impact.lang)}>${escapeHtml(impact.text)}</p></div>
-      </div>`);
-  }
-
-  return sections.join("\n      ");
+  if (!steps.length) return "";
+  const items = steps
+    .map(
+      (step) => `<li class="cs-step cs-step--${step.key}" data-reveal>
+          <span class="cs-step-marker" aria-hidden="true"></span>
+          <div class="cs-step-content">
+            <h2>${escapeHtml(step.label)}</h2>
+            <div class="cs-section-body">${paras(step.texts)}</div>
+            ${timelineImageHtml(step.image, `${step.label}: ${title}`)}
+          </div>
+        </li>`
+    )
+    .join("\n        ");
+  return `<ol class="cs-timeline">
+        ${items}
+      </ol>`;
 }
 
 function ctaHtml(lang, social, nextProject) {
@@ -269,7 +280,7 @@ export function renderProjectPage({ lang, project, siteUrl, social, nextProject 
       ${resultStripHtml(lang, cs.metrics)}
       ${visualHtml(lang, project)}
       <section class="cs-body"><div class="wrap">
-        ${caseStudySectionsHtml(lang, cs)}
+        ${caseStudySectionsHtml(lang, cs, project.title)}
       </div></section>
       ${ctaHtml(lang, social, nextProject)}
     </main>`;
