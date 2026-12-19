@@ -1,3 +1,4 @@
+import { stackIconRowHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc } from "./public-urls.mjs";
@@ -74,8 +75,7 @@ function serviceCardHtml(lang, service, index) {
 function workRowHtml(lang, project, index) {
   const title = project.title || "";
   const desc = (project.description && (project.description[lang] || project.description.en)) || "";
-  const stackPreview = (project.stack || []).slice(0, 4).join(" · ");
-  const href = projectPath(lang, project.slug);
+    const href = projectPath(lang, project.slug);
   const visual = getProjectVisualHtml(lang, project);
   return `<div class="work-row" data-reveal data-reveal-delay="${index * 60}">
       <div class="work-row-visual">${visual}</div>
@@ -83,7 +83,7 @@ function workRowHtml(lang, project, index) {
         <span class="eyebrow" style="margin:0">${escapeHtml(categoryLabel(lang, project.category))}</span>
         <h3 class="work-title">${escapeHtml(title)}</h3>
         <p class="work-row-desc">${escapeHtml(desc)}</p>
-        <p class="work-stack">${escapeHtml(stackPreview)}</p>
+        <div class="work-stack">${stackIconRowHtml(project.stack, 4)}</div>
         <a class="u link-arrow" href="${href}">${escapeHtml(t(lang, "view_project_link"))} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>`;
@@ -103,7 +103,7 @@ function appsRowHtml(lang, project) {
   const href = projectPath(lang, project.slug);
   return `<a class="apps-row" href="${href}">
       <span class="title">${escapeHtml(project.title || "")}</span>
-      <span class="stack">${escapeHtml((project.stack || []).join(" · "))}</span>
+      <span class="stack">${stackIconRowHtml(project.stack, 6)}</span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>`;
 }
