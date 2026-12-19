@@ -884,6 +884,13 @@ img { max-width: 100%; display: block; }
 .cs-section-body { flex: 1 1 520px; min-width: 0; max-width: 700px; display: flex; flex-direction: column; gap: 16px; font-size: 17px; color: var(--ink-2); }
 .cs-section-body p { margin: 0; }
 
+/* Case-study gallery: screenshots beyond the hero and the timeline */
+.cs-gallery { padding: 0 0 96px; }
+.cs-gallery h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 24px; }
+.cs-gallery-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.cs-gallery-item { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.cs-gallery-item img { display: block; width: 100%; height: auto; }
+
 /* Case-study timeline: Before → What I did → Today */
 .cs-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 56px; position: relative; }
 .cs-timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }

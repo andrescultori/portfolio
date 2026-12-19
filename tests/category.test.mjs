@@ -261,3 +261,17 @@ test("timeline steps accept up to 4 images each, and still accept the older sing
   assert.match(legacy, /cs-step-figures--1/);
   assert.match(legacy, /old\.png/);
 });
+
+test("a case-study page lists the other screenshots in a gallery, skipping the hero and timeline images", () => {
+  const html = renderPage({
+    screenshots: ["img/hero.png", "img/tl.png", "img/g1.png", "img/g2.png", "img/g1.png"],
+    caseStudy: { problem: { pt: "a", en: "a" }, after_images: ["img/tl.png"] },
+  });
+  assert.match(html, /<h2>Screenshots<\/h2>/);
+  assert.match(html, /g1\.png" alt="Demo \(1\/2\)"/);
+  assert.match(html, /g2\.png" alt="Demo \(2\/2\)"/);
+  const gallery = html.slice(html.indexOf('class="cs-gallery"'));
+  assert.ok(!gallery.includes("hero.png") && !gallery.includes("tl.png"));
+  const none = renderPage({ screenshots: ["img/hero.png"], caseStudy: { problem: { pt: "a", en: "a" } } });
+  assert.doesNotMatch(none, /class="cs-gallery"/);
+});
