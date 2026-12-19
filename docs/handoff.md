@@ -37,7 +37,7 @@
 
 ## Decisions
 
-- About details are on (André, 2026-12-19): experience, education, tools with SQL, languages, location with UTC−3.
+- About details are on (André, 2026-12-19): experience, education, tools, languages, location with UTC−3. SQL removed (André, 2026-12-19): he uses it only through Claude; add it back once he writes it unaided.
 - CV and site aligned (André, 2026-12-19): title "BI & AI Project Manager" / "Gerente de Projetos de BI & IA"; languages PT, EN, ES (fluent), DE (B2); "15+ years leading teams, programs and operations"; the body shop is named "Blaya Funilaria" on both; Portal do Aluno uses the CV numbers; featured projects stay as they are.
 
 - Positioning: mainly a portfolio, also built for the job search (see `PRODUCT.md`).
@@ -48,7 +48,6 @@
 
 ## Open questions
 
-- **SQL in Tools:** André uses SQL through Claude only. Keep it listed (About tools, hiring card) or drop it until he writes it unaided? André decides.
 - **Live content:** the project texts edited in `data/projects.json` (Blaya Funilaria, Portal do Aluno numbers) are only the fallback; the same text must go into the hub for production.
 
 - **Design hook:** turned on in the 2026-12-19 session (local `.claude/settings.local.json`, not committed). A fresh cloud container needs `impeccable hooks on` again, or sessions run `impeccable detect` by hand.

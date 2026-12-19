@@ -132,7 +132,7 @@ test("renderHomePage omits the side-projects (apps) list while HOME_SECTIONS.sid
   assert.ok(!html.includes("apps-list"));
 });
 
-test("renderHomePage shows the About details: experience, education, tools (with SQL), languages and location, and keeps LinkedIn/GitHub links", () => {
+test("renderHomePage shows the About details: experience, education, tools (no SQL), languages and location, and keeps LinkedIn/GitHub links", () => {
   for (const [lang, labels] of [
     ["en", ["Experience", "Education", "Tools", "Languages", "Based in"]],
     ["pt", ["Experiência", "Formação", "Ferramentas", "Idiomas", "Localização"]],
@@ -142,7 +142,7 @@ test("renderHomePage shows the About details: experience, education, tools (with
     assert.ok(dl, `${lang}: about-dl missing`);
     const dts = [...dl[0].matchAll(/<dt>([^<]*)<\/dt>/g)].map((m) => m[1]);
     assert.deepEqual(dts, labels);
-    assert.match(dl[0], /SQL/);
+    assert.doesNotMatch(dl[0], /SQL/);
     assert.match(dl[0], /UTC−3/);
   }
   const html = renderHomePage({ lang: "en", ...homeArgs() });
