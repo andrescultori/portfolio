@@ -46,7 +46,7 @@ export const STRINGS = {
 
     work_h2: "Selected projects",
     work_all_link: "All projects",
-    view_project_link: "View project",
+    view_project_link: "Project details",
 
     process_eyebrow: "How I work",
     process_h2: "Four steps, with something to look at after each one.",
@@ -158,7 +158,7 @@ export const STRINGS = {
 
     work_h2: "Projetos selecionados",
     work_all_link: "Todos os projetos",
-    view_project_link: "Ver projeto",
+    view_project_link: "Detalhes do projeto",
 
     process_eyebrow: "Como eu trabalho",
     process_h2: "Quatro etapas, com algo concreto para ver depois de cada uma.",

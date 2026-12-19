@@ -609,6 +609,14 @@ img { max-width: 100%; display: block; }
   background: var(--surface-2);
 }
 
+.outcome-visual { display: flex; flex-direction: column; gap: 10px; }
+.outcome-step { padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.outcome-step.is-now { border-color: var(--accent); }
+.outcome-step p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+.outcome-step.is-now p { color: var(--ink); }
+.outcome-k { font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--muted); }
+.outcome-step.is-now .outcome-k { color: var(--accent); }
+.fallback-visual { margin-bottom: 32px; max-width: 620px; }
 .flow-visual { display: flex; flex-direction: column; gap: 20px; }
 .flow-stats { display: flex; gap: 10px; flex-wrap: wrap; }
 .flow-stat {
@@ -621,57 +629,7 @@ img { max-width: 100%; display: block; }
   padding: 8px 14px;
 }
 
-.quote-card-visual .quote-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.quote-card-row { display: flex; align-items: center; gap: 12px; }
-.quote-card-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-soft); flex: 0 0 auto; }
-.quote-card-line { height: 8px; background: var(--line); border-radius: 4px; }
-.quote-card-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 12px;
-  border-top: 1px solid var(--line-soft);
-}
-.quote-card-total-value { font-family: "Space Grotesk", monospace; font-size: 18px; color: var(--ink-2); }
-.quote-card-status {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 500;
-  padding: 4px 10px;
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  border-radius: 999px;
-  cursor: default;
-  pointer-events: none;
-}
 
-.wireframe-visual {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.wireframe-nav { display: flex; gap: 8px; }
-.wireframe-nav span { width: 36px; height: 8px; border-radius: 4px; background: var(--line); }
-.wireframe-hero { display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
-.wireframe-line { height: 10px; border-radius: 4px; background: var(--line); display: block; }
-.wireframe-btn { width: 96px; height: 28px; border-radius: var(--radius-btn); background: var(--accent-soft); }
-.wireframe-grid { display: flex; gap: 10px; }
-.wireframe-grid span { flex: 1; height: 56px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line-soft); }
 
 /* -------------------------------------------------------------------------
    Work rows (home "Selected projects" section)
