@@ -184,20 +184,16 @@ function galleryHtml(lang, project, caseStudy) {
 function ctaHtml(lang, social, nextProject) {
   const cvHref = lang === "pt" ? social.cv_pt : social.cv_en;
   const buttons = [
-    social.booking
-      ? `<a class="btn btn-on-dark" href="${escapeHtml(social.booking)}" target="_blank" rel="noopener">${escapeHtml(t(lang, "contact_book"))}</a>`
-      : "",
-    social.email
-      ? `<a class="btn btn-outline-on-dark" href="mailto:${escapeHtml(social.email)}">${escapeHtml(t(lang, "contact_email"))}</a>`
-      : "",
-    cvHref
-      ? `<a class="btn btn-outline-on-dark" href="${escapeHtml(cvHref)}" target="_blank" rel="noopener">${escapeHtml(t(lang, "contact_cv"))}</a>`
-      : "",
-    nextProject
-      ? `<a class="btn btn-outline-on-dark" href="${projectPath(lang, nextProject.slug)}">${escapeHtml(t(lang, "cs_cta_next"))}</a>`
-      : "",
+    social.booking && { href: social.booking, label: t(lang, "contact_book"), ext: true },
+    social.email && { href: `mailto:${social.email}`, label: t(lang, "contact_email"), ext: false },
+    cvHref && { href: cvHref, label: t(lang, "contact_cv"), ext: true },
+    nextProject && { href: projectPath(lang, nextProject.slug), label: t(lang, "cs_cta_next"), ext: false },
   ]
     .filter(Boolean)
+    .map(
+      (btn, i) =>
+        `<a class="btn ${i === 0 ? "btn-on-dark" : "btn-outline-on-dark"}" href="${escapeHtml(btn.href)}"${btn.ext ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(btn.label)}</a>`
+    )
     .join("\n        ");
   return `<section class="cs-cta">
       <div class="wrap cs-cta-inner">

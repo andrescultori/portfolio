@@ -65,7 +65,7 @@ export function renderWorkIndexPage({ lang, projects, siteUrl, social }) {
       </div>
     </div>
     <section id="contact" class="contact-band" style="margin-top:56px">
-      <div class="wrap" style="padding:56px 0">
+      <div class="wrap" style="padding-block:56px">
         ${renderFooter({ lang, social })}
       </div>
     </section>
