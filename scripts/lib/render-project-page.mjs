@@ -307,8 +307,8 @@ export function renderProjectPage({ lang, project, siteUrl, social, nextProject 
         <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
           <a class="u cs-back" href="${workHref}">${escapeHtml(t(lang, "cs_back"))}</a>
           <div class="cs-title-block">
-            <p class="eyebrow">${escapeHtml(t(lang, "cs_eyebrow"))} · ${escapeHtml(categoryLabel(lang, project.category))}</p>
             <h1>${escapeHtml(project.title)}</h1>
+            <p class="title-meta">${escapeHtml(t(lang, "cs_eyebrow"))} · ${escapeHtml(categoryLabel(lang, project.category))}</p>
             ${lede ? `<p class="cs-lede"${langAttr(lang, lede.lang)}>${escapeHtml(lede.text)}</p>` : ""}
             ${noteHtml(lang, project)}
           </div>
@@ -327,8 +327,8 @@ export function renderProjectPage({ lang, project, siteUrl, social, nextProject 
     body = `<main id="main">
       <section class="fallback-header"><div class="wrap">
         <a class="u cs-back" href="${workHref}">${escapeHtml(t(lang, "cs_back"))}</a>
-        <p class="eyebrow">${escapeHtml(categoryLabel(lang, project.category))}</p>
         <h1>${escapeHtml(project.title)}</h1>
+        <p class="title-meta">${escapeHtml(categoryLabel(lang, project.category))}</p>
       </div></section>
       ${fallbackLayoutHtml(lang, project)}
       ${ctaHtml(lang, social, nextProject)}

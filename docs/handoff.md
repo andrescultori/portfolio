@@ -33,7 +33,7 @@
    - Once both case studies are live, "Projects" can go back to "Case studies".
 6. **Content (André)**: case studies and screenshots for processo-seletivo and portal-aluno (F4–F6); in the hub, feature data projects first (F17); LinkedIn and CV links (F21).
 7. **Migration PR**: bilingual project titles (`title.en` / `title.pt`) in the `portfolio_*` table, the hub and the build (F7).
-8. **`/impeccable polish`**: lone last words, lopsided headings, small labels above headings, 01/02/03 numbering (F30, F31).
+8. **`/impeccable polish`**: done (PR from 2026-12-19). `text-wrap: balance` on headings and `pretty` on text (F30); section labels above Projects/About/Services removed, project categories moved under the title, service-card numbers removed (F31). Kept on purpose: the hero eyebrow (positioning André approved) and the numbered pipeline steps in the Processo Seletivo visual (they show order). Left for content: em-dashes in titles/descriptions on `/work/` (hub text).
 
 ## Decisions
 

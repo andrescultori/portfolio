@@ -60,7 +60,6 @@ function serviceCardHtml(lang, service, index) {
     ? `<p class="timeline">${escapeHtml(t(lang, "timeline_prefix"))}${escapeHtml(timeline)}</p>`
     : "";
   return `<div class="service-card" data-reveal data-reveal-delay="${index * 80}">
-      <span class="num mono">${escapeHtml(service.number || "")}</span>
       <h3>${escapeHtml(title)}</h3>
       <p class="pain">${escapeHtml(pain)}</p>
       <ul>${bullets}</ul>
@@ -80,8 +79,8 @@ function workRowHtml(lang, project, index) {
   return `<div class="work-row" data-reveal data-reveal-delay="${index * 60}">
       <div class="work-row-visual">${visual}</div>
       <div class="work-row-body">
-        <span class="eyebrow" style="margin:0">${escapeHtml(categoryLabel(lang, project.category))}</span>
         <h3 class="work-title">${escapeHtml(title)}</h3>
+        <p class="title-meta">${escapeHtml(categoryLabel(lang, project.category))}</p>
         <p class="work-row-desc">${escapeHtml(desc)}</p>
         ${stackTextHtml(project.stack, 4)}
         <a class="u link-arrow" href="${href}">${escapeHtml(t(lang, "view_project_link"))} <span class="arrow" aria-hidden="true">→</span></a>
@@ -238,7 +237,6 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
       <div class="wrap">
         <div class="section-head-row">
           <div class="section-head" data-reveal>
-            <p class="eyebrow">${escapeHtml(s("work_eyebrow"))}</p>
             <h2>${escapeHtml(s("work_h2"))}</h2>
           </div>
           <a class="u link-arrow" href="${workHref}">${escapeHtml(s("work_all_link"))} <span class="arrow" aria-hidden="true">→</span></a>
@@ -255,7 +253,6 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
       <div class="wrap about-row">
         ${aboutPhoto}
         <div class="about-copy" data-reveal>
-          <p class="eyebrow">${escapeHtml(s("about_eyebrow"))}</p>
           <h2>${highlightHtml(s("about_h2"), s("about_h2_highlight"))}</h2>
           <p>${escapeHtml(s("about_p"))}</p>
           ${aboutDetailsHtml}
@@ -267,7 +264,6 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
     <section id="services" class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">${escapeHtml(s("services_eyebrow"))}</p>
           <h2>${escapeHtml(s("services_h2"))}</h2>
         </div>
         <div class="cards-row">
