@@ -40,3 +40,25 @@ export function buildPersonJsonLd({ siteUrl, social, image, jobTitle, knowsAbout
   if (Array.isArray(knowsAbout) && knowsAbout.length) json.knowsAbout = knowsAbout;
   return json;
 }
+
+/* What André offers, as a schema.org ProfessionalService. Built only from data/services.json
+   (title + pain line per service, in the page language): nothing is invented here. */
+export function buildServiceJsonLd({ siteUrl, lang, services, areaServed }) {
+  const pick = (v) => (v && (v[lang] || v.en)) || "";
+  const offers = services
+    .map((svc) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: pick(svc.title), description: pick(svc.pain) },
+    }))
+    .filter((o) => o.itemOffered.name);
+  const json = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "André Scultori",
+    url: `${siteUrl}/`,
+    founder: { "@type": "Person", name: "André Scultori" },
+  };
+  if (areaServed) json.areaServed = areaServed;
+  if (offers.length) json.hasOfferCatalog = { "@type": "OfferCatalog", name: lang === "pt" ? "Serviços" : "Services", itemListElement: offers };
+  return json;
+}

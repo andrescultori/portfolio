@@ -15,7 +15,7 @@ import { renderUnderConstructionPage } from "./lib/render-under-construction.mjs
 import { renderWorkIndexPage } from "./lib/render-work-index.mjs";
 import { renderNotFoundPage } from "./lib/render-not-found.mjs";
 import { renderProjectPage } from "./lib/render-project-page.mjs";
-import { buildSitemapWithAlternates, buildRobotsTxt, buildPersonJsonLd } from "./lib/seo.mjs";
+import { buildSitemapWithAlternates, buildRobotsTxt, buildPersonJsonLd, buildServiceJsonLd } from "./lib/seo.mjs";
 import { buildRedirects } from "./lib/redirects.mjs";
 import { resolveSiteUrl } from "./lib/site-url.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl } from "./lib/public-urls.mjs";
@@ -250,13 +250,13 @@ async function main() {
           social: effectiveLinks,
           photoUrl,
           heroOverrides: heroOverrides[lang],
-          jsonLd: buildPersonJsonLd({
+          jsonLd: [buildPersonJsonLd({
             siteUrl: SITE_URL,
             social: effectiveLinks,
             image: photoUrl || undefined,
             jobTitle: JOB_TITLE[lang],
             knowsAbout: services.map((svc) => (svc.title && (svc.title[lang] || svc.title.en)) || "").filter(Boolean),
-          }),
+          }), buildServiceJsonLd({ siteUrl: SITE_URL, lang, services })],
         });
     writePage(homePath(lang), html);
   }

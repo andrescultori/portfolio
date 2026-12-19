@@ -12,14 +12,19 @@ const CSS_VERSION = createHash("sha256")
   .slice(0, 10);
 
 const FONTS_LINK =
-  '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">';
+  '<link rel="preload" href="/css/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/css/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>';
 
 /* <head>: title/description, canonical + hreflang alternates (en, pt-BR,
    x-default -> en), OG/Twitter, optional JSON-LD. assetBase lets project
    pages (one directory deep) and the home/work pages (root) share this. */
 export function renderHead({ lang, title, description, canonicalUrl, altUrls, ogImage, jsonLd, robots }) {
+  // Every page gets a share card: its own image when it has one, else the site-wide default
+  // (so LinkedIn/WhatsApp/Slack previews are never a bare link).
+  ogImage = ogImage || new URL("/img/og-default.png", canonicalUrl).href;
   const ogImageTag = ogImage ? `\n  <meta property="og:image" content="${escapeHtml(ogImage)}">` : "";
-  const jsonLdTag = jsonLd ? `\n  <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : "";
+  const jsonLdTag = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
+    .map((j) => `\n  <script type="application/ld+json">${safeJsonLd(j)}</script>`)
+    .join("");
   const robotsTag = robots ? `\n  <meta name="robots" content="${escapeHtml(robots)}">` : "";
   return `<meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,7 +39,7 @@ export function renderHead({ lang, title, description, canonicalUrl, altUrls, og
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${canonicalUrl}">${ogImageTag}
-  <meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   ${FONTS_LINK}
   <link rel="stylesheet" href="/css/site.css?v=${CSS_VERSION}">${jsonLdTag}`;
