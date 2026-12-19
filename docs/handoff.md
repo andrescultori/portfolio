@@ -25,7 +25,7 @@
    - Cut the pinned height from 440vh to about 250vh (3 stages need less); add "Skip to projects ↓"; hold the final dashboard in view (F3, F26).
    - Nav shows the current section (F14).
    - Keep the story first and keep its concept and look.
-4. **`/impeccable harden`**: 404 page in EN/PT (F19), "demo offline" note (F20), screen-reader summary of the story result (F24), filter label (F25), heading levels (F29), language-redirect notice (F10).
+4. **`/impeccable harden`**: 404 page done (#REF! concept, PR from 2026-12-19); still to do: "demo offline" note (F20), screen-reader summary of the story result (F24), filter label (F25), heading levels (F29), language-redirect notice (F10).
 5. **UniMissional pair (André, then code if needed)**:
    - Feature Portal do Aluno and Processo Seletivo together as the education case studies, in place of Sistema de Orçamentos and Ágape in the 4 home slots (hub toggle).
    - Screenshots for Portal do Aluno: 2–4 desktop captures at 16:10, fictional or blurred student data only (LGPD). Consider moving it from "Apps" to "Data & BI" if the screens show student data or dashboards.
