@@ -1,6 +1,6 @@
 import { stackTagHtml } from "./stack-icons.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
-import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, OTHER_LANG } from "./public-urls.mjs";
+import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, OTHER_LANG, whatsappUrl } from "./public-urls.mjs";
 import { renderHead, renderHeader, renderFooter, pageShell } from "./public-chrome.mjs";
 import { escapeHtml } from "./html.mjs";
 
@@ -184,8 +184,8 @@ function galleryHtml(lang, project, caseStudy) {
 function ctaHtml(lang, social, nextProject) {
   const cvHref = lang === "pt" ? social.cv_pt : social.cv_en;
   const buttons = [
-    social.booking && { href: social.booking, label: t(lang, "contact_book"), ext: true },
     social.email && { href: `mailto:${social.email}`, label: t(lang, "contact_email"), ext: false },
+    whatsappUrl(social.whatsapp, t(lang, "contact_whatsapp_text")) && { href: whatsappUrl(social.whatsapp, t(lang, "contact_whatsapp_text")), label: t(lang, "contact_whatsapp"), ext: true },
     cvHref && { href: cvHref, label: t(lang, "contact_cv"), ext: true },
     nextProject && { href: projectPath(lang, nextProject.slug), label: t(lang, "cs_cta_next"), ext: false },
   ]

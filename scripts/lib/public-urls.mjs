@@ -31,3 +31,11 @@ export function assetSrc(src) {
   if (/^https?:\/\//i.test(src)) return src;
   return `/${String(src).replace(/^\/+/, "")}`;
 }
+
+/* WhatsApp click-to-chat link with a prefilled first line. `digits` is the
+   number with country code, digits only (js/social.js `whatsapp`). */
+export function whatsappUrl(digits, text) {
+  const clean = String(digits || "").replace(/\D/g, "");
+  if (!clean) return "";
+  return `https://wa.me/${clean}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}

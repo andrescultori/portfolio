@@ -172,6 +172,7 @@ async function main() {
       email: "",
       resume: "",
       booking: "",
+      whatsapp: "",
       cv_en: "",
       cv_pt: "",
     };
@@ -196,6 +197,7 @@ async function main() {
     cv_en: (siteSettings && siteSettings.links.cv_en) || social.cv_en,
     cv_pt: (siteSettings && siteSettings.links.cv_pt) || social.cv_pt,
     email: social.email,
+    whatsapp: social.whatsapp,
   };
 
   const photoUrl = siteSettings

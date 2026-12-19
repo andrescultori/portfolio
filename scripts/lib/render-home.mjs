@@ -1,7 +1,7 @@
 import { stackIconRowHtml, stackTextHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
-import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc } from "./public-urls.mjs";
+import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, whatsappUrl } from "./public-urls.mjs";
 import { renderHead, renderHeader, renderFooter, pageShell, homeLangRedirectScript } from "./public-chrome.mjs";
 import { getProjectVisualHtml } from "./project-visuals.mjs";
 import { heroStoryStageHtml } from "./hero-story.mjs";
@@ -145,18 +145,30 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
     : "";
 
   const cvHref = lang === "pt" ? social.cv_pt : social.cv_en;
-  const contactButtons = [
-    social.booking && { href: social.booking, label: s("contact_book"), ext: true },
-    social.email && { href: `mailto:${social.email}`, label: s("contact_email"), ext: false },
+  /* Two paths: hiring teams get the CV and LinkedIn, organizations get
+     WhatsApp and email. Each button renders only when its link is set; the
+     first one in each card is the primary. A card with no links at all falls
+     back to email so neither path dead-ends. */
+  const btnsHtml = (items) =>
+    items
+      .filter(Boolean)
+      .map(
+        (b, i) =>
+          `<a class="btn ${i === 0 ? "btn-on-dark" : "btn-outline-on-dark"}" href="${escapeHtml(b.href)}"${b.ext ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(b.label)}</a>`
+      )
+      .join("\n            ");
+  const emailBtn = social.email && { href: `mailto:${social.email}`, label: s("contact_email"), ext: false };
+  const waHref = whatsappUrl(social.whatsapp, s("contact_whatsapp_text"));
+  const hireItems = [
     cvHref && { href: cvHref, label: s("contact_cv"), ext: true },
     social.linkedin && { href: social.linkedin, label: s("contact_linkedin"), ext: true },
-  ]
-    .filter(Boolean)
-    .map(
-      (b, i) =>
-        `<a class="btn ${i === 0 ? "btn-on-dark" : "btn-outline-on-dark"}" href="${escapeHtml(b.href)}"${b.ext ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(b.label)}</a>`
-    )
-    .join("\n        ");
+  ].filter(Boolean);
+  const orgItems = [
+    waHref && { href: waHref, label: s("contact_whatsapp"), ext: true },
+    emailBtn,
+  ].filter(Boolean);
+  const hireButtons = btnsHtml(hireItems.length ? hireItems : [emailBtn]);
+  const orgButtons = btnsHtml(orgItems);
 
   const aboutLinks = [
     social.linkedin ? `<a class="u" href="${escapeHtml(social.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : "",
@@ -270,10 +282,24 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
       <div class="wrap contact-inner">
         <div class="contact-copy" data-reveal>
           <h2>${escapeHtml(s("contact_h2"))}</h2>
-          <p>${escapeHtml(s("contact_p"))}</p>
         </div>
-        <div class="contact-actions">
-          ${contactButtons}
+        <div class="contact-paths">
+          <div class="contact-path" data-reveal>
+            <p class="contact-path-who">${escapeHtml(s("contact_hire_who"))}</p>
+            <h3>${escapeHtml(s("contact_hire_h3"))}</h3>
+            <p>${escapeHtml(s("contact_hire_p"))}</p>
+            <div class="contact-actions">
+            ${hireButtons}
+            </div>
+          </div>
+          <div class="contact-path" data-reveal data-reveal-delay="80">
+            <p class="contact-path-who">${escapeHtml(s("contact_org_who"))}</p>
+            <h3>${escapeHtml(s("contact_org_h3"))}</h3>
+            <p>${escapeHtml(s("contact_p"))}</p>
+            <div class="contact-actions">
+            ${orgButtons}
+            </div>
+          </div>
         </div>
         ${renderFooter({ lang, social })}
       </div>

@@ -204,7 +204,7 @@ test("a service card's timeline line only renders when a timeline is actually se
   assert.ok(!withoutTimeline.includes("Typical timeline"));
 });
 
-test("contact section buttons (booking/email/CV/LinkedIn) each render only when their link is set", () => {
+test("contact section: two paths, CV/LinkedIn for hiring and WhatsApp/email for organizations, each button only when its link is set", () => {
   const args = {
     lang: "en",
     projects: [],
@@ -216,16 +216,20 @@ test("contact section buttons (booking/email/CV/LinkedIn) each render only when 
     heroOverrides: {},
     jsonLd: null,
   };
-  const allSet = renderHomePage({ ...args, social: SOCIAL_FULL });
-  assert.match(allSet, /Book a 30-minute call/);
-  assert.match(allSet, /Email me/);
-  assert.match(allSet, /Download CV/);
-  assert.match(allSet, /LinkedIn/);
+  const allSet = renderHomePage({ ...args, social: { ...SOCIAL_FULL, whatsapp: "5500000000000" } });
+  const contact = allSet.slice(allSet.indexOf('id="contact"'));
+  assert.equal((contact.match(/class="contact-path"/g) || []).length, 2);
+  assert.match(contact, /<a class="btn btn-on-dark" href="\/cv\/en\.pdf"[^>]*>Download CV</);
+  assert.match(contact, /LinkedIn/);
+  assert.match(contact, /<a class="btn btn-on-dark" href="https:\/\/wa\.me\/5500000000000\?text=Hi%20Andr%C3%A9%2C%20I%20saw%20your%20portfolio\."[^>]*>Message me</);
+  assert.match(contact, /Email me/);
+  assert.ok(!contact.includes("Book a 30-minute call"));
 
   const noneSet = renderHomePage({ ...args, social: { github: "https://github.com/andrescultori" } });
-  assert.ok(!noneSet.includes("Book a 30-minute call"));
-  assert.ok(!noneSet.includes("Email me"));
-  assert.ok(!noneSet.includes("Download CV"));
+  const none = noneSet.slice(noneSet.indexOf('id="contact"'));
+  assert.ok(!none.includes("Message me"));
+  assert.ok(!none.includes("Email me"));
+  assert.ok(!none.includes("Download CV"));
 });
 
 test("the header's 'Book a call' button is hidden with no booking URL, shown with one", () => {

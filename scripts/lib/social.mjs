@@ -17,6 +17,7 @@ export function loadSocialLinks(filePath) {
     email: get("email"),
     resume: get("resume"),
     booking: get("booking"),
+    whatsapp: get("whatsapp").replace(/\D/g, ""),
     cv_en: get("cv_en"),
     cv_pt: get("cv_pt"),
   };
