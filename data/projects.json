@@ -261,16 +261,16 @@
     "sortOrder": 11
   },
   {
-    "slug": "orcamentos-felipe-blaya",
+    "slug": "sistema-de-orcamentos",
     "category": "apps",
-    "title": "Orçamentos — Felipe Blaya",
+    "title": "Sistema de Orçamentos — Funilaria e Pintura",
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Antes, os orçamentos eram enviados manualmente pelo WhatsApp, sem nenhum rastreamento. Agora são criados, enviados e rastreados dentro de uma aplicação web própria, com envio de e-mail e armazenamento de arquivos integrados.",
-      "en": "Before, quotes were sent by hand over WhatsApp, with no tracking at all. Now they're created, sent and tracked inside a dedicated web app, with built-in email delivery and file storage."
+      "pt": "Aplicativo web para uma funilaria e pintura criar, enviar e acompanhar orçamentos. Antes dele, os orçamentos eram feitos à mão e enviados pelo WhatsApp, sem nenhum registro para acompanhar. Clientes, veículos e itens de serviço ficam em um banco de dados, então cada orçamento pode ser consultado e tem seu status acompanhado. Feito com Supabase (autenticação, banco de dados, edge functions); os orçamentos saem em PDF por e-mail via Google Apps Script, com uma cópia salva no Google Drive.",
+      "en": "Web app for an auto-body and paint shop to create, send and track price quotes. Before it, quotes were written by hand and sent over WhatsApp, with no record to follow up on. Clients, vehicles and service items are stored in a database, so every quote is searchable and its status is tracked. Built with Supabase (auth, database, edge functions); quotes are emailed as PDFs through Google Apps Script, with a copy saved to Google Drive."
     },
-    "stack": ["Supabase", "Resend", "Google Drive API", "GitHub Pages"],
+    "stack": ["React", "TypeScript", "Tailwind CSS", "Supabase", "Google Apps Script", "Vercel"],
     "links": {},
     "note": {
       "pt": "Sistema real para um cliente — sem link de demonstração pública.",
