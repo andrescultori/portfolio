@@ -31,6 +31,7 @@ const COPY = {
     label: "What happens to loose data",
     demo: "Demo data",
     skip: "Skip to projects ↓",
+    staticCap: ["From loose data to a decision", "Entries typed four different ways (“1250”, “R$3480,00”, “duas mil e duzentas”) cleaned into one table and turned into this dashboard."],
     stages: [
       ["Collect", "Spreadsheets, notes and messages: everyone writes things down differently. Dates, amounts and names don't match."],
       ["Organize", "Every field follows one standard and each record lands in its place, with the right type, ready to sum and filter. Errors and duplicate files go."],
@@ -48,6 +49,7 @@ const COPY = {
     label: "O que acontece com dados soltos",
     demo: "Dados fictícios",
     skip: "Ir para os projetos ↓",
+    staticCap: ["De dados soltos a uma decisão", "Registros digitados de quatro jeitos (“1250”, “R$3480,00”, “duas mil e duzentas”) organizados em uma tabela e transformados neste painel."],
     stages: [
       ["Coletar", "Planilhas, notas e mensagens: cada pessoa anota de um jeito. Datas, valores e nomes não combinam."],
       ["Organizar", "Cada campo passa por um padrão único e cada registro vai para o seu lugar, com tipo certo, pronto para somar e filtrar. Erros e arquivos duplicados saem."],
@@ -107,7 +109,6 @@ export function heroStoryStageHtml(lang) {
               <div class="story-bar-lbl">${escapeHtml(r.client.split(" ")[0])}</div>
             </div>`;
   }).join("\n            ");
-  const last = c.stages[c.stages.length - 1];
   return `<div class="wrap story-stage-inner">
       <div class="story-viz">
         <div class="story-label"><span>${escapeHtml(c.label)}</span><span>${escapeHtml(c.demo)}</span></div>
@@ -136,7 +137,7 @@ export function heroStoryStageHtml(lang) {
           </div>
         </div>
         <div class="story-rail" data-story-rail></div>
-        <p class="story-cap" data-story-cap role="status"><strong>${escapeHtml(last[0])}.</strong> ${escapeHtml(last[1])}</p>
+        <p class="story-cap" data-story-cap role="status"><strong>${escapeHtml(c.staticCap[0])}.</strong> ${escapeHtml(c.staticCap[1])}</p>
         <a class="story-skip" href="#work">${escapeHtml(c.skip)}</a>
       </div>
       <script type="application/json" data-story-json>${safeJsonLd(storyPayload(lang))}</script>

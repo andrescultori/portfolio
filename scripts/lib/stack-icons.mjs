@@ -62,6 +62,12 @@ export function stackIconHtml(label) {
 }
 
 /* Icon + name, used where there is room (project page, card tags). */
+/* Plain text chip, used on project pages: mixing brand logos with
+   two-letter monograms for tools without a logo read as unfinished. */
+export function stackPlainTagHtml(label) {
+  return `<span class="tag">${escapeHtml(label)}</span>`;
+}
+
 export function stackTagHtml(label) {
   return `<span class="tag tag--icon">${stackIconHtml(label)}${escapeHtml(label)}</span>`;
 }
