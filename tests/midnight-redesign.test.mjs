@@ -214,11 +214,13 @@ test("every project visual is wrapped aria-hidden", () => {
   }
 });
 
-test("the BI mock visual (dashboard-financeiro/hero) carries data-grow on its bars and no digits in its text", () => {
+test("the BI mock visual (dashboard-financeiro/hero) carries data-grow on its bars and shows fictional figures, never masked ones", () => {
   const html = biMockVisualHtml("en");
   assert.ok((html.match(/data-grow(?=[="\s>])/g) || []).length >= 1);
   const textOnly = html.replace(/<[a-zA-Z][^>]*>/g, "<>").replace(/<>/g, "");
-  assert.doesNotMatch(textOnly, /\d/);
+  assert.doesNotMatch(textOnly, /•/);
+  assert.match(textOnly, /184k/);
+  assert.match(html, /Demo data/);
 });
 
 // --- Accessibility: contrast ratios of the Midnight/Electric tokens ---------

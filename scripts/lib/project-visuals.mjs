@@ -13,6 +13,8 @@ const BI_MOCK_CAPTION = { en: "Demo data", pt: "Dados fictícios" };
 /* KPI names instead of masked "R$ •••" values: masked numbers read as a
    loading skeleton, and real figures would be invented. */
 const BI_MOCK_KPIS = { en: ["Revenue", "Expenses", "Balance"], pt: ["Receitas", "Despesas", "Saldo"] };
+/* Fictional round figures (the visual is captioned as demo data). */
+const BI_MOCK_VALUES = ["184k", "126k", "58k"];
 
 export function biMockVisualHtml(lang) {
   const s = BI_MOCK_CAPTION[lang] || BI_MOCK_CAPTION.en;
@@ -27,9 +29,9 @@ export function biMockVisualHtml(lang) {
   return `<div class="project-visual bi-mock" aria-hidden="true">
       <div class="dash">
         <div class="dash-tiles">
-          <div class="dash-tile"><span class="dash-tile-value">${escapeHtml(kpis[0])}</span></div>
-          <div class="dash-tile"><span class="dash-tile-value">${escapeHtml(kpis[1])}</span></div>
-          <div class="dash-tile"><span class="dash-tile-value accent">${escapeHtml(kpis[2])}</span></div>
+          <div class="dash-tile"><span class="dash-tile-label">${escapeHtml(kpis[0])}</span><span class="dash-tile-value">${BI_MOCK_VALUES[0]}</span></div>
+          <div class="dash-tile"><span class="dash-tile-label">${escapeHtml(kpis[1])}</span><span class="dash-tile-value">${BI_MOCK_VALUES[1]}</span></div>
+          <div class="dash-tile"><span class="dash-tile-label">${escapeHtml(kpis[2])}</span><span class="dash-tile-value accent">${BI_MOCK_VALUES[2]}</span></div>
         </div>
         <div class="dash-chart">
           <div class="dash-bars" data-grow-stagger="60">${bars}</div>
