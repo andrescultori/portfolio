@@ -117,6 +117,8 @@ export function renderHeader({ lang, homeHref, workHref, altHrefs, bookingUrl, a
     : "";
   const contactHref = `${homeHref}#contact`;
   const getInTouchBtn = `<a class="btn btn-outline btn-sm nav-get-in-touch" href="${contactHref}">${escapeHtml(s("nav_get_in_touch"))}</a>`;
+  /* Phones hide the long button; this short one keeps contact one tap away. */
+  const contactShortBtn = `<a class="btn btn-outline btn-sm nav-contact-short" href="${contactHref}">${escapeHtml(s("nav_contact_short"))}</a>`;
   const navLinks = (forPanel) => `
       <a class="nav-link"${activeNav === "work" ? ' aria-current="page"' : ""} href="${workHref}">${escapeHtml(s("nav_work"))}</a>
       ${HOME_SECTIONS.process ? `<a class="nav-link" href="${homeHref}#process">${escapeHtml(s("nav_process"))}</a>` : ""}
@@ -134,6 +136,7 @@ export function renderHeader({ lang, homeHref, workHref, altHrefs, bookingUrl, a
           <a href="${altHrefs.pt}" lang="pt-BR" onclick="${langPrefOnclick("pt")}"${lang === "pt" ? ' aria-current="page"' : ""}>PT</a>
         </span>
         ${getInTouchBtn}
+        ${contactShortBtn}
         ${bookBtn}
         <button type="button" class="nav-toggle" aria-label="${escapeHtml(s("nav_menu"))}" aria-expanded="false" aria-controls="nav-panel">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
