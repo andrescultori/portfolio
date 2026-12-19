@@ -1058,6 +1058,83 @@ img { max-width: 100%; display: block; }
 }
 
 /* -------------------------------------------------------------------------
+   404: a spreadsheet #REF! error
+   ------------------------------------------------------------------------- */
+
+.nf-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 72px;
+  align-items: center;
+  padding-block: 96px 120px;
+}
+.nf-sheet {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+  font-family: "Space Grotesk", ui-monospace, monospace;
+}
+.nf-formula {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-2);
+  min-width: 0;
+}
+.nf-formula code { font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-fx { flex: none; font-style: italic; color: var(--muted); padding-right: 14px; border-right: 1px solid var(--line); }
+.nf-grid { display: grid; grid-template-columns: 40px repeat(3, minmax(0, 1fr)); }
+.nf-grid > span {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 12px;
+  color: var(--muted);
+}
+.nf-grid > span:nth-child(4n) { border-right: 0; }
+.nf-grid > span:nth-last-child(-n + 4) { border-bottom: 0; }
+.nf-col, .nf-row, .nf-corner { background: var(--surface-2); height: 32px !important; }
+.nf-row { height: 56px !important; }
+.nf-col.is-active, .nf-row.is-active { color: var(--ink); }
+.nf-cell.is-error {
+  position: relative;
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 600;
+  color: var(--accent-2);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.nf-cell.is-error::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-top: 10px solid var(--accent-2);
+  border-right: 10px solid transparent;
+}
+.nf-copy { display: flex; flex-direction: column; gap: 20px; max-width: 560px; }
+.nf-copy h1 { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+.nf-lede { font-size: 18px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.nf-fix-label { margin-top: 12px; font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--muted); }
+.nf-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.nf-report { align-self: flex-start; padding: 10px 0; font-size: 15px; color: var(--ink-2); }
+
+@media (max-width: 899.98px) {
+  .nf-inner { grid-template-columns: 1fr; gap: 40px; padding-block: 48px 80px; }
+}
+@media (max-width: 640px) {
+  .nf-actions { flex-direction: column; }
+  .nf-actions .btn { width: 100%; }
+}
+
+/* -------------------------------------------------------------------------
    Motion: reveal / grow / count
    Progressive enhancement — hidden state only applies once JS has added
    the "js" class to <html> (see the inline bootstrap script on every

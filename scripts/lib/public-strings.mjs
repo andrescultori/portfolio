@@ -112,6 +112,16 @@ export const STRINGS = {
     link_live: "View live",
     link_github: "View on GitHub",
     badge_commercial: "Commercial product",
+
+    nf_title: "Page not found",
+    nf_formula_fn: "PAGE",
+    nf_h1: "This link points to a page that isn't here.",
+    nf_lede: "In a spreadsheet, #REF! means a formula points to a cell that no longer exists. Same here: the page was moved, deleted, or never existed.",
+    nf_fix_label: "Suggested fixes",
+    nf_cta_work: "See projects",
+    nf_cta_home: "Back to home",
+    nf_report: "Tell me which link broke",
+    nf_report_subject: "Broken link:",
   },
   pt: {
     html_lang: "pt-BR",
@@ -206,6 +216,16 @@ export const STRINGS = {
     link_live: "Ver ao vivo",
     link_github: "Ver no GitHub",
     badge_commercial: "Produto comercial",
+
+    nf_title: "Página não encontrada",
+    nf_formula_fn: "PÁGINA",
+    nf_h1: "Este link aponta para uma página que não está aqui.",
+    nf_lede: "Numa planilha, #REF! quer dizer que a fórmula aponta para uma célula que não existe mais. Aqui é igual: a página foi movida, apagada ou nunca existiu.",
+    nf_fix_label: "Correções sugeridas",
+    nf_cta_work: "Ver projetos",
+    nf_cta_home: "Voltar ao início",
+    nf_report: "Me avise qual link quebrou",
+    nf_report_subject: "Link quebrado:",
   },
 };
 

@@ -12,6 +12,7 @@ import { resetDist, copySiteFiles } from "./lib/copy.mjs";
 import { renderHomePage } from "./lib/render-home.mjs";
 import { renderUnderConstructionPage } from "./lib/render-under-construction.mjs";
 import { renderWorkIndexPage } from "./lib/render-work-index.mjs";
+import { renderNotFoundPage } from "./lib/render-not-found.mjs";
 import { renderProjectPage } from "./lib/render-project-page.mjs";
 import { buildSitemapWithAlternates, buildRobotsTxt, buildPersonJsonLd } from "./lib/seo.mjs";
 import { buildRedirects } from "./lib/redirects.mjs";
@@ -284,6 +285,15 @@ async function main() {
   });
   if (imagesMissing.length) {
     warnings.push(`Sem imagem para og:image (cardImage/screenshots vazios): ${imagesMissing.join(", ")}`);
+  }
+
+  // 404 pages: Cloudflare Pages serves the nearest 404.html up the path, so
+  // /pt/... gets the Portuguese one. Not in the sitemap (noindex).
+  for (const lang of LANGS) {
+    const html = renderNotFoundPage({ lang, siteUrl: SITE_URL, social: effectiveLinks });
+    const outPath = path.join(DIST, trimSlashes(homePath(lang)), "404.html");
+    mkdirSync(path.dirname(outPath), { recursive: true });
+    writeFileSync(outPath, html, "utf8");
   }
 
   // sitemap.xml + robots.txt + _redirects
