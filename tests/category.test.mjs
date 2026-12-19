@@ -215,11 +215,12 @@ test("renderProjectPage renders a lazy-loaded, referrer-stripped Power BI iframe
   assert.match(html, /title="Demo — Power BI"/);
 });
 
-test("renderProjectPage shows the category eyebrow near the title on both layouts", () => {
+test("renderProjectPage shows the category right under the title on both layouts (no kicker above it)", () => {
   const csHtml = renderPage({ category: "automation", caseStudy: { problem: { pt: "x", en: "x" } } });
-  assert.match(csHtml, /Project · Automation/);
+  assert.match(csHtml, /<\/h1>\s*<p class="title-meta">Project · Automation<\/p>/);
   const fallbackHtml = renderPage({ category: "automation", caseStudy: null });
-  assert.match(fallbackHtml, /<p class="eyebrow">Automation<\/p>/);
+  assert.match(fallbackHtml, /<\/h1>\s*<p class="title-meta">Automation<\/p>/);
+  assert.doesNotMatch(fallbackHtml, /<p class="eyebrow">Automation<\/p>/);
 });
 
 

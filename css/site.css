@@ -53,6 +53,9 @@ h1, h2, h3, h4 {
   font-family: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
 }
 h1, h2, h3, h4, p, dl, dd { margin: 0; }
+/* No lone last words or lopsided headings (critique F30). */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
 ul { margin: 0; padding: 0; list-style: none; }
 
 a { color: inherit; text-decoration: none; }
@@ -726,7 +729,6 @@ img { max-width: 100%; display: block; }
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 .service-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-.service-card .num { font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--accent); }
 .service-card h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
 .service-card .pain { color: var(--muted); font-size: 16px; }
 .service-card ul { display: flex; flex-direction: column; gap: 8px; font-size: 15px; padding-left: 18px; list-style: disc; }
@@ -756,6 +758,9 @@ img { max-width: 100%; display: block; }
 .work-title { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; transition: color 0.15s ease; }
 .work-result { font-family: "Space Grotesk", monospace; font-size: 14px; }
 .work-stack { font-size: 14px; color: var(--muted); }
+/* Category under a project title (replaces the uppercase kicker above it). */
+.title-meta { margin: 0; font-size: 14px; line-height: 1.4; color: var(--accent-2); }
+.fallback-header .title-meta, .cs-title-block .title-meta { margin-top: -10px; }
 .stack-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .stack-text-more { color: var(--muted); opacity: 0.8; }
 

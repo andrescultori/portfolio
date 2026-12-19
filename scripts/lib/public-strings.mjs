@@ -41,11 +41,9 @@ export const STRINGS = {
 
     worked_with: "Worked with",
 
-    services_eyebrow: "Services",
     services_h2: "Three ways I can help your team work with better data.",
     timeline_prefix: "Typical timeline: ",
 
-    work_eyebrow: "Projects",
     work_h2: "Selected projects",
     work_all_link: "All projects",
     view_project_link: "View project",
@@ -53,7 +51,6 @@ export const STRINGS = {
     process_eyebrow: "How I work",
     process_h2: "Four steps, with something to look at after each one.",
 
-    about_eyebrow: "About",
     about_h2: "I start from the decision the data has to support, not from the tool.",
     about_h2_highlight: "data|tool",
     about_p:
@@ -156,11 +153,9 @@ export const STRINGS = {
 
     worked_with: "Já trabalhei com",
 
-    services_eyebrow: "Serviços",
     services_h2: "Três formas de ajudar seu time a trabalhar melhor com dados.",
     timeline_prefix: "Prazo típico: ",
 
-    work_eyebrow: "Projetos",
     work_h2: "Projetos selecionados",
     work_all_link: "Todos os projetos",
     view_project_link: "Ver projeto",
@@ -168,7 +163,6 @@ export const STRINGS = {
     process_eyebrow: "Como eu trabalho",
     process_h2: "Quatro etapas, com algo concreto para ver depois de cada uma.",
 
-    about_eyebrow: "Sobre",
     about_h2: "Eu parto da decisão que os dados precisam sustentar, não da ferramenta.",
     about_h2_highlight: "dados|ferramenta",
     about_p:
