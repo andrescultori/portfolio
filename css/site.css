@@ -537,6 +537,16 @@ img { max-width: 100%; display: block; }
   }
 }
 
+/* Below 900px the headline breaks after its plain part. The PT plain part
+   ("Soluções inteligentes para") is ~12.2em wide, so it wrapped to three
+   lines on phones; size it to the content width so it stays two lines. */
+@media (max-width: 899px) {
+  .story .hero-copy h1:lang(pt) { font-size: min(52px, calc((100vw - 2 * var(--gutter)) * 0.078)); }
+}
+@media (max-width: 640px) {
+  .story .hero-copy h1:lang(pt) { font-size: min(32px, calc((100vw - 2 * var(--gutter)) * 0.078)); }
+}
+
 @media (min-width: 900px) {
   .story-copy-wrap { padding-block: 28px 14px; }
   .story .hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; row-gap: 0; align-items: end; }
