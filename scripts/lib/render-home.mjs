@@ -2,7 +2,7 @@ import { stackIconRowHtml, stackTextHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, whatsappUrl } from "./public-urls.mjs";
-import { renderHead, renderHeader, renderFooter, pageShell, homeLangRedirectScript, langNoticeHtml } from "./public-chrome.mjs";
+import { renderHead, renderHeader, renderFooter, emailLineHtml, pageShell, homeLangRedirectScript, langNoticeHtml } from "./public-chrome.mjs";
 import { getProjectVisualHtml } from "./project-visuals.mjs";
 import { heroStoryStageHtml } from "./hero-story.mjs";
 import { HOME_SECTIONS } from "./home-sections.mjs";
@@ -215,6 +215,25 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
     </section>`
     : "";
 
+  /* PT visitors are mostly small organizations looking for WhatsApp, so
+     that card comes first on /pt/; hiring teams read the EN page first. */
+  const hireCard = `<div class="contact-path" data-reveal>
+            <p class="contact-path-who">${escapeHtml(s("contact_hire_who"))}</p>
+            <h3>${escapeHtml(s("contact_hire_h3"))}</h3>
+            <p>${escapeHtml(s("contact_hire_p"))}</p>
+            <div class="contact-actions">
+            ${hireButtons}
+            </div>
+          </div>`;
+  const orgCard = `<div class="contact-path" data-reveal data-reveal-delay="80">
+            <p class="contact-path-who">${escapeHtml(s("contact_org_who"))}</p>
+            <h3>${escapeHtml(s("contact_org_h3"))}</h3>
+            <p>${escapeHtml(s("contact_p"))}</p>
+            <div class="contact-actions">
+            ${orgButtons}
+            </div>
+          </div>`;
+
   const body = `<main id="main">
     <section class="story" data-story>
       <div class="wrap story-copy-wrap">
@@ -224,8 +243,10 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
           <p class="hero-note">${escapeHtml(s("hero_note"))}</p>
           <p class="hero-sub">${escapeHtml(heroSub)}</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="${workHref}">${escapeHtml(s("hero_cta_primary"))}</a>
-            <a class="btn btn-outline" href="#contact">${escapeHtml(s("hero_cta_secondary"))}</a>
+            <a class="btn btn-primary" href="#work">${escapeHtml(s("hero_cta_primary"))}</a>
+            ${cvHref
+              ? `<a class="btn btn-outline" href="${escapeHtml(cvHref)}" target="_blank" rel="noopener">${escapeHtml(s("contact_cv"))}</a>`
+              : `<a class="btn btn-outline" href="#contact">${escapeHtml(s("hero_cta_secondary"))}</a>`}
           </div>
         </div>
       </div>
@@ -281,23 +302,9 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
           <h2>${escapeHtml(s("contact_h2"))}</h2>
         </div>
         <div class="contact-paths">
-          <div class="contact-path" data-reveal>
-            <p class="contact-path-who">${escapeHtml(s("contact_hire_who"))}</p>
-            <h3>${escapeHtml(s("contact_hire_h3"))}</h3>
-            <p>${escapeHtml(s("contact_hire_p"))}</p>
-            <div class="contact-actions">
-            ${hireButtons}
-            </div>
-          </div>
-          <div class="contact-path" data-reveal data-reveal-delay="80">
-            <p class="contact-path-who">${escapeHtml(s("contact_org_who"))}</p>
-            <h3>${escapeHtml(s("contact_org_h3"))}</h3>
-            <p>${escapeHtml(s("contact_p"))}</p>
-            <div class="contact-actions">
-            ${orgButtons}
-            </div>
-          </div>
+          ${lang === "pt" ? [orgCard, hireCard].join("\n          ") : [hireCard, orgCard].join("\n          ")}
         </div>
+        ${emailLineHtml(lang, social)}
         ${renderFooter({ lang, social })}
       </div>
     </section>

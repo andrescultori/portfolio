@@ -221,13 +221,13 @@ test("contact section: two paths, CV/LinkedIn for hiring and WhatsApp/email for 
   assert.equal((contact.match(/class="contact-path"/g) || []).length, 2);
   assert.match(contact, /<a class="btn btn-on-dark" href="\/cv\/en\.pdf"[^>]*>Download CV</);
   assert.match(contact, /LinkedIn/);
-  assert.match(contact, /<a class="btn btn-on-dark" href="https:\/\/wa\.me\/5500000000000\?text=Hi%20Andr%C3%A9%2C%20I%20saw%20your%20portfolio\."[^>]*>Message me</);
+  assert.match(contact, /<a class="btn btn-on-dark" href="https:\/\/wa\.me\/5500000000000\?text=Hi%20Andr%C3%A9%2C%20I%20saw%20your%20portfolio\."[^>]*>WhatsApp</);
   assert.match(contact, /Email me/);
   assert.ok(!contact.includes("Book a 30-minute call"));
 
   const noneSet = renderHomePage({ ...args, social: { github: "https://github.com/andrescultori" } });
   const none = noneSet.slice(noneSet.indexOf('id="contact"'));
-  assert.ok(!none.includes("Message me"));
+  assert.doesNotMatch(none, />WhatsApp</);
   assert.ok(!none.includes("Email me"));
   assert.ok(!none.includes("Download CV"));
 });

@@ -2,15 +2,17 @@ import { stackTextHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc } from "./public-urls.mjs";
-import { renderHead, renderHeader, renderFooter, pageShell } from "./public-chrome.mjs";
+import { renderHead, renderHeader, pageShell } from "./public-chrome.mjs";
+import { ctaHtml } from "./render-project-page.mjs";
 
 const CATEGORIES = ["data-bi", "automation", "apps"];
 
-function filterChipsHtml(lang) {
-  const all = `<button type="button" class="filter-chip" data-filter="all" aria-pressed="true">${escapeHtml(t(lang, "filter_all"))}</button>`;
+function filterChipsHtml(lang, projects) {
+  const count = (cat) => (projects || []).filter((p) => (p.category || "apps") === cat).length;
+  const all = `<button type="button" class="filter-chip" data-filter="all" aria-pressed="true">${escapeHtml(t(lang, "filter_all"))} (${(projects || []).length})</button>`;
   const rest = CATEGORIES.map(
     (cat) =>
-      `<button type="button" class="filter-chip" data-filter="${cat}" aria-pressed="false">${escapeHtml(categoryLabel(lang, cat))}</button>`
+      `<button type="button" class="filter-chip" data-filter="${cat}" aria-pressed="false">${escapeHtml(categoryLabel(lang, cat))} (${count(cat)})</button>`
   ).join("\n      ");
   return `<div class="filter-row" role="group" aria-label="${escapeHtml(t(lang, "filter_label"))}">
       ${all}
@@ -20,13 +22,8 @@ function filterChipsHtml(lang) {
 
 function rowHtml(lang, project) {
   const href = projectPath(lang, project.slug);
-  const cover = project.cardImage || (project.screenshots && project.screenshots[0]) || "";
-  const coverHtml = cover
-    ? `<div class="work-index-cover"><img src="${escapeHtml(assetSrc(cover))}" alt="" loading="lazy"></div>`
-    : "";
   const desc = (project.description && (project.description[lang] || project.description.en)) || "";
   return `<a class="work-index-row" href="${href}" data-category="${escapeHtml(project.category || "apps")}" data-reveal>
-      ${coverHtml}
       <div class="work-index-meta">
         <span class="eyebrow" style="margin:0">${escapeHtml(categoryLabel(lang, project.category))}</span>
         <h2 class="work-title" style="font-size:20px">${escapeHtml(project.title || "")}</h2>
@@ -59,16 +56,12 @@ export function renderWorkIndexPage({ lang, projects, siteUrl, social }) {
         <h1>${escapeHtml(t(lang, "work_index_h1"))}</h1>
         <p style="color:var(--muted);font-size:17px">${escapeHtml(t(lang, "work_index_sub"))}</p>
       </div>
-      ${filterChipsHtml(lang)}
+      ${filterChipsHtml(lang, sorted)}
       <div class="work-index-grid">
         ${sorted.map((p) => rowHtml(lang, p)).join("\n        ")}
       </div>
     </div>
-    <section id="contact" class="contact-band" style="margin-top:56px">
-      <div class="wrap" style="padding-block:56px">
-        ${renderFooter({ lang, social })}
-      </div>
-    </section>
+    <div style="margin-top:56px">${ctaHtml(lang, social)}</div>
   </main>`;
 
   return pageShell({ lang, head, bodyHtml: `${header}\n${body}` });

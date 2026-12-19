@@ -2,7 +2,7 @@ import { getProjectVisualHtml, hasAuthoredVisual } from "./project-visuals.mjs";
 import { stackPlainTagHtml } from "./stack-icons.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, OTHER_LANG, whatsappUrl } from "./public-urls.mjs";
-import { renderHead, renderHeader, renderFooter, pageShell } from "./public-chrome.mjs";
+import { renderHead, renderHeader, renderFooter, emailLineHtml, pageShell } from "./public-chrome.mjs";
 import { escapeHtml } from "./html.mjs";
 
 const ICON_GITHUB =
@@ -182,14 +182,13 @@ function galleryHtml(lang, project, caseStudy) {
     </div></section>`;
 }
 
-function ctaHtml(lang, social, nextProject) {
+export function ctaHtml(lang, social) {
   const cvHref = lang === "pt" ? social.cv_pt : social.cv_en;
   const buttons = [
     social.email && { href: `mailto:${social.email}`, label: t(lang, "contact_email"), ext: false },
     social.linkedin && { href: social.linkedin, label: t(lang, "contact_linkedin"), ext: true },
     whatsappUrl(social.whatsapp, t(lang, "contact_whatsapp_text")) && { href: whatsappUrl(social.whatsapp, t(lang, "contact_whatsapp_text")), label: t(lang, "contact_whatsapp"), ext: true },
     cvHref && { href: cvHref, label: t(lang, "contact_cv"), ext: true },
-    nextProject && { href: projectPath(lang, nextProject.slug), label: t(lang, "cs_cta_next"), ext: false },
   ]
     .filter(Boolean)
     .map(
@@ -201,6 +200,7 @@ function ctaHtml(lang, social, nextProject) {
       <div class="wrap cs-cta-inner">
         <h2>${escapeHtml(t(lang, "cs_cta_h2"))}</h2>
         <div class="contact-actions">${buttons}</div>
+        ${emailLineHtml(lang, social)}
         ${renderFooter({ lang, social })}
       </div>
     </section>`;
@@ -260,6 +260,13 @@ function fallbackLayoutHtml(lang, project) {
    (text fields and/or metrics), otherwise a clean fallback layout with
    just description/screenshots/stack/links. Both are fully prerendered,
    one language per build (lang: "en" | "pt") — no runtime toggle. */
+function topNavHtml(lang, workHref, nextProject) {
+  const next = nextProject
+    ? `<a class="u cs-next" href="${projectPath(lang, nextProject.slug)}">${escapeHtml(t(lang, "cs_cta_next"))}</a>`
+    : "";
+  return `<div class="cs-topnav"><a class="u cs-back" href="${workHref}">${escapeHtml(t(lang, "cs_back"))}</a>${next}</div>`;
+}
+
 export function renderProjectPage({ lang, project, siteUrl, social, nextProject }) {
   const homeHref = homePath(lang);
   const workHref = workIndexPath(lang);
@@ -308,7 +315,7 @@ export function renderProjectPage({ lang, project, siteUrl, social, nextProject 
     body = `<main id="main">
       <section class="cs-header">
         <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
-          <a class="u cs-back" href="${workHref}">${escapeHtml(t(lang, "cs_back"))}</a>
+          ${topNavHtml(lang, workHref, nextProject)}
           <div class="cs-title-block">
             <h1>${escapeHtml(project.title)}</h1>
             <p class="title-meta">${escapeHtml(t(lang, "cs_eyebrow"))} · ${escapeHtml(categoryLabel(lang, project.category))}</p>
@@ -324,17 +331,17 @@ export function renderProjectPage({ lang, project, siteUrl, social, nextProject 
         ${caseStudySectionsHtml(lang, cs, project.title)}
       </div></section>
       ${galleryHtml(lang, project, cs)}
-      ${ctaHtml(lang, social, nextProject)}
+      ${ctaHtml(lang, social)}
     </main>`;
   } else {
     body = `<main id="main">
       <section class="fallback-header"><div class="wrap">
-        <a class="u cs-back" href="${workHref}">${escapeHtml(t(lang, "cs_back"))}</a>
+        ${topNavHtml(lang, workHref, nextProject)}
         <h1>${escapeHtml(project.title)}</h1>
         <p class="title-meta">${escapeHtml(categoryLabel(lang, project.category))}</p>
       </div></section>
       ${fallbackLayoutHtml(lang, project)}
-      ${ctaHtml(lang, social, nextProject)}
+      ${ctaHtml(lang, social)}
     </main>`;
   }
 

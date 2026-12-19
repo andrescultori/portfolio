@@ -147,6 +147,17 @@ export function renderHeader({ lang, homeHref, workHref, altHrefs, bookingUrl, a
   </header>`;
 }
 
+/* The address as text, with a copy button: webmail users and ATS forms
+   can't use a mailto: button. Renders nothing without an email. */
+export function emailLineHtml(lang, social) {
+  if (!social || !social.email) return "";
+  const s = (key) => t(lang, key);
+  const addr = escapeHtml(social.email);
+  return `<p class="email-line">${escapeHtml(s("email_or"))} <a class="u" href="mailto:${addr}">${addr}</a>
+        <button type="button" class="email-copy" data-copy="${addr}" data-copied="${escapeHtml(s("email_copied"))}">${escapeHtml(s("email_copy"))}</button>
+        <span class="sr-only" role="status" aria-live="polite" data-copy-status></span></p>`;
+}
+
 export function renderFooter({ lang, social }) {
   const s = (key) => t(lang, key);
   const githubLink = social.github
