@@ -1,3 +1,4 @@
+import { stackTagHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 
 /* Mirrors projectCard() in js/main.js, in PT (the prerendered HTML's fixed
@@ -55,7 +56,7 @@ export function renderCardHtml(project) {
     project.category || "apps"
   )}">${escapeHtml(categoryLabelPt(project.category))}</span>`;
 
-  const tags = (project.stack || []).map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("");
+  const tags = (project.stack || []).map((s) => stackTagHtml(s)).join("");
 
   const liveLink = project.links && project.links.live
     ? `<a href="${escapeHtml(project.links.live)}" target="_blank" rel="noopener">${ICON_EXTERNAL} ${PT.link_live}</a>`

@@ -1,3 +1,4 @@
+import { stackIconRowHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
 import { t, categoryLabel } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc } from "./public-urls.mjs";
@@ -26,7 +27,7 @@ function rowHtml(lang, project) {
       <div class="work-index-meta">
         <span class="eyebrow" style="margin:0">${escapeHtml(categoryLabel(lang, project.category))}</span>
         <h3 class="work-title" style="font-size:20px">${escapeHtml(project.title || "")}</h3>
-        <p class="work-stack">${escapeHtml((project.stack || []).join(" · "))}</p>
+        <div class="work-stack">${stackIconRowHtml(project.stack, 7)}</div>
       </div>
     </a>`;
 }

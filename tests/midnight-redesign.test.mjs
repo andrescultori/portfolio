@@ -1,3 +1,4 @@
+import { stackIconRowHtml, stackTagHtml } from "../scripts/lib/stack-icons.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -167,11 +168,22 @@ test("renderHomePage shows at most 4 featured projects, from any category, as wo
   assert.ok(!html.includes("/projects/e/"));
 });
 
-test("a featured project's work-row shows only its first 4 stack items", () => {
+test("a featured project's work-row shows icons for its first 4 stack items and folds the rest into +N", () => {
   const projects = [project({ slug: "a", stack: ["one", "two", "three", "four", "five"] })];
   const html = renderHomePage({ lang: "en", ...homeArgs({ projects }) });
-  assert.match(html, /one · two · three · four/);
-  assert.ok(!html.includes("five"));
+  const row = html.match(/<div class="work-stack">[\s\S]*?<\/ul>/)[0];
+  for (const name of ["one", "two", "three", "four"]) assert.ok(row.includes(`<li title="${name}">`), name);
+  assert.ok(!row.includes(`<li title="five">`));
+  assert.match(row, /<li class="stack-more" title="five">\+1/);
+});
+
+test("stack icons: known tools get an svg, unknown ones a badge, names stay readable", () => {
+  const row = stackIconRowHtml(["React", "Kommo CRM", "<b>"], 5);
+  assert.match(row, /<svg class="stack-icon"/);
+  assert.match(row, /stack-icon--badge" aria-hidden="true">KC</);
+  assert.ok(row.includes('<span class="sr-only">React</span>'));
+  assert.ok(!row.includes("<b>"));
+  assert.match(stackTagHtml("Tailwind CSS"), /<svg class="stack-icon"[\s\S]*Tailwind CSS<\/span>$/);
 });
 
 // --- project-visuals.mjs: decorative, aria-hidden ---------------------------
