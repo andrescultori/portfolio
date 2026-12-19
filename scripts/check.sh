@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # Build offline from data/projects.json so the check is fast and deterministic.
-# The default build (no PREVIEW_HOME) is what the tests assert against.
+# The default build (real home live) is what the tests assert against.
 PRERENDER_SOURCE=json npm run build
 npm test
 

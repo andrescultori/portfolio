@@ -110,11 +110,11 @@ test("contact text keeps only the 'tell me what you're trying to decide' sentenc
   assert.equal(STRINGS.en.contact_p, "Tell me what you are trying to decide or stop doing by hand.");
 });
 
-// --- the placeholder stays live -------------------------------------------------
+// --- the real home is live -------------------------------------------------
 
-test("HOME_UNDER_CONSTRUCTION still defaults to true: production keeps the placeholder", () => {
+test("HOME_UNDER_CONSTRUCTION defaults to false: production shows the real home", () => {
   const build = readFileSync(path.join(REPO_ROOT, "scripts", "build.mjs"), "utf8");
-  assert.match(build, /const HOME_UNDER_CONSTRUCTION = process\.env\.PREVIEW_HOME === "1" \? false : true;/);
+  assert.match(build, /const HOME_UNDER_CONSTRUCTION = process\.env\.HOME_UNDER_CONSTRUCTION === "1";/);
 });
 
 // --- js/story.js pure helpers -------------------------------------------------

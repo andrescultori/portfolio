@@ -5,7 +5,7 @@ Personal bilingual (EN default, PT under `/pt/`) portfolio, rendered by `scripts
 ## Commands
 ```bash
 npm run build   # writes dist/; add PRERENDER_SOURCE=json to skip Supabase
-PREVIEW_HOME=1 npm run build && npx serve dist   # preview the real home locally
+npm run build && npx serve dist   # the real home is the default
 npm test
 bash scripts/check.sh   # all checks; must pass before a PR
 ```
@@ -14,7 +14,7 @@ No install step: the repo has no dependencies.
 ## Things the code doesn't show
 - Supabase project ref: rbtcgurgjoounqwokygj (André's org), shared with his other apps. This site owns the `portfolio_*` objects; the `pm_*` tables belong to the hub (`andrescultori/hub`).
 - The build reads projects and site settings from Supabase and falls back to `data/projects.json`. Content is edited in the hub, whose Publish buttons trigger deploys.
-- Cloudflare Pages builds `main` for production and the `preview` branch with `PREVIEW_HOME=1`; `.github/workflows/sync-preview.yml` fast-forwards `preview` from `main`.
+- Cloudflare Pages builds `main` for production and the `preview` branch; `.github/workflows/sync-preview.yml` fast-forwards `preview` from `main`.
 - Production still shows the "Em construção" placeholder: `HOME_UNDER_CONSTRUCTION` in `scripts/build.mjs`, asserted by `tests/under-construction.test.mjs`. Going live is André's call.
 - Only `css`, `js`, `img` and `data` are copied into `dist/` (`INCLUDE` in `build.mjs`); a new top-level file is not public unless added there.
 
