@@ -242,3 +242,22 @@ test("renderProjectPage renders the case study as a Before / What I did / Today 
   assert.match(pt, /<h2>Hoje<\/h2>/);
   assert.doesNotMatch(pt, /<h2>Antes<\/h2>/);
 });
+
+test("timeline steps accept up to 4 images each, and still accept the older single image", () => {
+  const html = renderPage({
+    caseStudy: {
+      problem: { pt: "a", en: "a" },
+      impact: { pt: "b", en: "b" },
+      before_images: ["img/b1.png", "img/b2.png"],
+      after_images: ["img/a1.png", "img/a2.png", "img/a3.png", "img/a4.png", "img/a5.png"],
+    },
+  });
+  assert.match(html, /cs-step-figures--2/);
+  assert.match(html, /b2\.png" alt="Before: Demo \(2\/2\)"/);
+  assert.match(html, /cs-step-figures--4/);
+  assert.match(html, /a4\.png/);
+  assert.doesNotMatch(html, /a5\.png/);
+  const legacy = renderPage({ caseStudy: { problem: { pt: "a", en: "a" }, before_image: "img/old.png" } });
+  assert.match(legacy, /cs-step-figures--1/);
+  assert.match(legacy, /old\.png/);
+});

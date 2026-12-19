@@ -91,11 +91,27 @@ function visualHtml(lang, project) {
 
 /* The case study as a 3-step timeline: Before (problem + data) → What I did
    (approach + insights) → Today (impact). Each step is optional; a step with
-   no text is left out. before_image / after_image are optional keys inside
+   no text is left out. before_images / after_images are optional keys inside
    case_study (no schema change) shown under steps 1 and 3. */
-function timelineImageHtml(src, alt) {
-  if (!src || typeof src !== "string") return "";
-  return `<figure class="cs-step-figure"><img src="${escapeHtml(assetSrc(src))}" alt="${escapeHtml(alt)}" loading="lazy"></figure>`;
+export const TIMELINE_IMAGES_MAX = 4;
+
+/* before_images / after_images: up to 4 images per step (arrays inside
+   case_study). The older single before_image / after_image strings still work. */
+export function timelineImageList(list, single) {
+  const items = Array.isArray(list) ? list : [];
+  const all = [...items, ...(items.length ? [] : [single])];
+  return all.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()).slice(0, TIMELINE_IMAGES_MAX);
+}
+
+function timelineImageHtml(images, alt) {
+  if (!images || !images.length) return "";
+  const figures = images
+    .map((src, i) => {
+      const label = images.length > 1 ? `${alt} (${i + 1}/${images.length})` : alt;
+      return `<figure class="cs-step-figure"><img src="${escapeHtml(assetSrc(src))}" alt="${escapeHtml(label)}" loading="lazy"></figure>`;
+    })
+    .join("");
+  return `<div class="cs-step-figures cs-step-figures--${images.length}">${figures}</div>`;
 }
 
 function caseStudySectionsHtml(lang, caseStudy, title = "") {
@@ -110,7 +126,7 @@ function caseStudySectionsHtml(lang, caseStudy, title = "") {
       key: "before",
       label: t(lang, "cs_step_before"),
       texts: [pickText(caseStudy.problem, lang), pickText(caseStudy.data, lang)],
-      image: caseStudy.before_image,
+      image: timelineImageList(caseStudy.before_images, caseStudy.before_image),
     },
     {
       key: "did",
@@ -121,7 +137,7 @@ function caseStudySectionsHtml(lang, caseStudy, title = "") {
       key: "today",
       label: t(lang, "cs_step_today"),
       texts: [pickText(caseStudy.impact, lang)],
-      image: caseStudy.after_image,
+      image: timelineImageList(caseStudy.after_images, caseStudy.after_image),
     },
   ].filter((step) => step.texts.some(Boolean));
 
