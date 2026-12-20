@@ -13,10 +13,16 @@
       "img/projects/lgnd-checklist/05-editar-item.jpg"
     ],
     "description": {
-      "pt": "App web para o grupo de trekking Legendários organizarem o checklist de equipamentos das duas mochilas da trilha (ataque e cargueira), com progresso salvo por usuário e sincronizado em tempo real na nuvem.",
-      "en": "Web app for the Legendários trekking group to manage their gear checklist across two trail bags (daypack and cargo), with per-user progress synced to the cloud in real time."
+      "pt": "Um checklist de equipamentos compartilhado pelo grupo de trekking Legendários: cada pessoa marca os itens das duas mochilas da trilha (ataque e cargueira) e o progresso sincroniza na nuvem em tempo real.",
+      "en": "A shared gear checklist for the Legendários trekking group: each person ticks off items for the two trail bags (daypack and cargo), and progress syncs to the cloud in real time."
     },
-    "stack": ["HTML", "CSS", "JavaScript", "Supabase", "Google OAuth"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Supabase",
+      "Google OAuth"
+    ],
     "links": {
       "github": "https://github.com/andrescultori/lgnd-checklist"
     },
@@ -36,10 +42,18 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Dashboard financeiro interativo (HTML/JS puro, sem framework) com pipeline de automação ponta a ponta via n8n — do ERP até a publicação, sem intervenção manual. Em produção, o acesso é autenticado com login Microsoft; esta versão pública usa dados fictícios para demonstração.",
-      "en": "Interactive financial dashboard (vanilla HTML/JS, zero build step) with an end-to-end automation pipeline via n8n — from source ERP to auto-deploy, no manual steps. In production, access is authenticated with Microsoft sign-in; this public version uses fictional demo data."
+      "pt": "Um painel financeiro que se atualiza sozinho: os números saem do ERP da empresa e chegam ao painel publicado sem passo manual, e a gestão vê receitas, despesas e saldo sem pedir relatório. Esta versão pública usa dados fictícios; em produção, o acesso é por login Microsoft.",
+      "en": "A financial dashboard that updates itself: figures flow from the company's ERP to a published dashboard with no manual steps, so managers see revenue, expenses and balance without asking for a report. This public version uses fictional demo data; in production it sits behind Microsoft sign-in."
     },
-    "stack": ["Excel", "n8n", "SharePoint", "Netlify", "JavaScript", "HTML", "Microsoft Auth"],
+    "stack": [
+      "Excel",
+      "n8n",
+      "SharePoint",
+      "Netlify",
+      "JavaScript",
+      "HTML",
+      "Microsoft Auth"
+    ],
     "links": {
       "live": "https://andrescultori.github.io/dashboard-financeiro/",
       "github": "https://github.com/andrescultori/dashboard-financeiro"
@@ -63,7 +77,17 @@
       "pt": "Sistema com 16 cenários no Make.com automatizando 100% do processo seletivo institucional, do primeiro contato à matrícula. Redução de ~80% nas operações do Make.com após otimização.",
       "en": "A system of 16 Make.com scenarios automating 100% of the institution's admissions process, from first contact to enrollment. About 80% fewer Make.com operations after optimization."
     },
-    "stack": ["Make.com", "Kommo CRM", "Tally", "ClickUp", "Excel", "Google Sheets", "OneDrive", "Outlook", "JavaScript"],
+    "stack": [
+      "Make.com",
+      "Kommo CRM",
+      "Tally",
+      "ClickUp",
+      "Excel",
+      "Google Sheets",
+      "OneDrive",
+      "Outlook",
+      "JavaScript"
+    ],
     "links": {
       "github": "https://github.com/andrescultori/automacao-processoseletivo"
     },
@@ -79,10 +103,17 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Dashboard esportivo com KPIs e gráficos personalizados a partir da API do Strava, via Google Sheets.",
-      "en": "Sports dashboard with custom KPIs and charts built from the Strava API, powered by Google Sheets."
+      "pt": "Um dashboard esportivo com KPIs e gráficos personalizados a partir dos dados do Strava, rodando no Google Sheets.",
+      "en": "A sports dashboard with custom KPIs and charts built from Strava data, running on Google Sheets."
     },
-    "stack": ["Google Sheets", "Apps Script", "HTML", "Google Query", "API", "GitHub Pages"],
+    "stack": [
+      "Google Sheets",
+      "Apps Script",
+      "HTML",
+      "Google Query",
+      "API",
+      "GitHub Pages"
+    ],
     "links": {
       "live": "https://andrescultori.github.io/stravadashboard/",
       "github": "https://github.com/andrescultori/stravadashboard"
@@ -99,10 +130,15 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Script Google Apps Script que transforma uma planilha Google Sheets num painel automático do Campeonato Brasileiro Série A — calendário, resultados diários, classificação, projeção de pontos e probabilidades de título/Libertadores/rebaixamento via Monte Carlo.",
-      "en": "Google Apps Script that turns a Google Sheet into an automated dashboard for the Brazilian Série A championship — fixtures, daily results, standings, points projection, and title/Libertadores/relegation probabilities via Monte Carlo simulation."
+      "pt": "Um painel automático do Campeonato Brasileiro Série A: calendário, resultados diários, classificação, projeção de pontos e probabilidades de título, Libertadores e rebaixamento por simulação de Monte Carlo. Feito com Google Apps Script sobre uma planilha do Google Sheets.",
+      "en": "An automated dashboard for the Brazilian Série A: fixtures, daily results, standings, points projection, and title, Libertadores and relegation odds from a Monte Carlo simulation. Built with Google Apps Script on a Google Sheet."
     },
-    "stack": ["Google Sheets", "Apps Script", "JavaScript", "API"],
+    "stack": [
+      "Google Sheets",
+      "Apps Script",
+      "JavaScript",
+      "API"
+    ],
     "links": {
       "live": "https://docs.google.com/spreadsheets/d/1ZZVtyysMpz62xIB6whuDV7FEAt12zvLaVvxH41BKzh8/edit?gid=1262484430#gid=1262484430",
       "github": "https://github.com/andrescultori/tabela-brasileirao"
@@ -122,7 +158,10 @@
       "pt": "Ferramenta de autoavaliação vocacional com resultado personalizado em tempo real.",
       "en": "Vocational self-assessment tool with real-time, personalized results."
     },
-    "stack": ["Lovable", "Supabase"],
+    "stack": [
+      "Lovable",
+      "Supabase"
+    ],
     "links": {
       "live": "https://testevocacionalum.lovable.app"
     },
@@ -138,10 +177,13 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Dashboard interativo com o ranking histórico (2013–2026) da Lista Mundial da Perseguição, da Portas Abertas — mapa-múndi navegável, evolução por país e atualização ao vivo via Google Sheets.",
-      "en": "Interactive dashboard for the World Watch List (2013–2026) by Open Doors — navigable world map, per-country ranking history, and live updates from Google Sheets."
+      "pt": "Um mapa-múndi interativo da Lista Mundial da Perseguição, da Portas Abertas (2013–2026), com o histórico de ranking de cada país e atualização ao vivo pelo Google Sheets.",
+      "en": "An interactive world map of Open Doors' World Watch List (2013–2026), with each country's ranking history and live updates from Google Sheets."
     },
-    "stack": ["GitHub Pages", "HTML"],
+    "stack": [
+      "GitHub Pages",
+      "HTML"
+    ],
     "links": {
       "live": "https://andrescultori.github.io/mapa-mundial-perseguicao/",
       "github": "https://github.com/andrescultori/mapa-mundial-perseguicao"
@@ -164,10 +206,15 @@
       "img/projects/timoteo-app/05-mapa-celular.png"
     ],
     "description": {
-      "pt": "Tabela interativa dos 66 livros da Bíblia, com ficha de estudo, mapa, linha do tempo e páginas de personagens para cada livro, e o texto em quatro versões de licença aberta — tudo estático (React + Vite), publicado no GitHub Pages.",
-      "en": "Interactive table of the 66 books of the Bible, with a study sheet, a map, a timeline, and people pages for each book, plus the text in four openly licensed versions — fully static (React + Vite), published on GitHub Pages."
+      "pt": "Uma ferramenta interativa de estudo bíblico: uma tabela dos 66 livros com ficha de estudo, mapa, linha do tempo e páginas de personagens para cada um, e o texto em quatro versões de licença aberta. Totalmente estática, publicada no GitHub Pages.",
+      "en": "An interactive Bible study tool: a table of the 66 books with a study sheet, a map, a timeline and people pages for each, plus the text in four openly licensed versions. Fully static, published on GitHub Pages."
     },
-    "stack": ["React", "Vite", "D3.js", "GitHub Pages"],
+    "stack": [
+      "React",
+      "Vite",
+      "D3.js",
+      "GitHub Pages"
+    ],
     "links": {
       "live": "https://andrescultori.github.io/timoteo-app/",
       "github": "https://github.com/andrescultori/timoteo-app"
@@ -189,7 +236,12 @@
       "pt": "Dashboard de acompanhamento eleitoral em tempo real para os 5 cargos do pleito, com busca de candidatos favoritos entre estados e uma integração real (não simulada) com o catálogo oficial de resultados do TSE.",
       "en": "Real-time election-results dashboard covering all 5 races at once, with cross-state favorite-candidate search and a real (not simulated) integration with Brazil's official TSE results catalog."
     },
-    "stack": ["TypeScript", "Vite", "Vitest", "GitHub Pages"],
+    "stack": [
+      "TypeScript",
+      "Vite",
+      "Vitest",
+      "GitHub Pages"
+    ],
     "links": {
       "live": "https://andrescultori.github.io/apuracao-eleicoes/",
       "github": "https://github.com/andrescultori/apuracao-eleicoes"
@@ -210,10 +262,16 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Portal institucional da UniMissional, em uso por cerca de 30 contas ativas com 8 perfis de acesso. A presença é feita por QR Code e calculada no servidor; o conteúdo (manual, Classroom, calendário) é gerenciado por um painel admin; o login Google é restrito a uma whitelist. React + Supabase, deploy automático na Vercel: 167 PRs revisados e mesclados em 10 semanas.",
-      "en": "UniMissional's institutional portal, used by about 30 active accounts across 8 access roles. Attendance is checked in by QR code and computed on the server; content (handbook, Classroom, calendar) is managed by staff through an admin panel; Google login is restricted to a whitelist. React + Supabase, auto-deployed on Vercel: 167 PRs reviewed and merged in 10 weeks."
+      "pt": "Portal institucional da UniMissional, em uso por cerca de 30 contas ativas com 8 perfis de acesso. A presença é feita por QR Code e calculada no servidor; a equipe gerencia o conteúdo (manual, Classroom, calendário) por um painel admin; o login Google é limitado a contas aprovadas. 167 PRs revisados e mesclados em 10 semanas.",
+      "en": "UniMissional's institutional portal, used by about 30 active accounts across 8 access roles. Attendance is checked in by QR code and computed on the server; staff manage content (handbook, Classroom, calendar) through an admin panel; Google sign-in is limited to approved accounts. 167 PRs reviewed and merged in 10 weeks."
     },
-    "stack": ["React", "TypeScript", "Supabase", "Tailwind CSS", "Vercel"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS",
+      "Vercel"
+    ],
     "links": {
       "live": "https://portal.unimissional.org.br",
       "github": "https://github.com/andrescultori/portal-aluno"
@@ -233,10 +291,13 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Biblioteca de funções JavaScript utilitárias, sem dependências, extraídas e generalizadas de uma automação real em produção no Make.com (processo institucional de 16 cenários, 10+ ferramentas integradas), cada uma com teste próprio.",
-      "en": "Dependency-free JavaScript utility library, extracted and generalized from a real production Make.com automation (a 16-scenario institutional process integrating 10+ tools), each function with its own test."
+      "pt": "Uma biblioteca de funções JavaScript sem dependências, extraída de uma automação real em produção no Make.com (processo institucional de 16 cenários, com 10+ ferramentas integradas). Cada função tem seu próprio teste.",
+      "en": "A dependency-free JavaScript utility library extracted from a real production Make.com automation (a 16-scenario institutional process integrating 10+ tools). Each function has its own test."
     },
-    "stack": ["JavaScript", "Node.js"],
+    "stack": [
+      "JavaScript",
+      "Node.js"
+    ],
     "links": {
       "github": "https://github.com/andrescultori/js-utils-automation"
     },
@@ -256,10 +317,16 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Formulário público em 6 etapas para clientes da Ônica Perfumaria descreverem sua identidade olfativa (dados, questionário, revisão e consentimento LGPD), com painel admin para a equipe buscar, filtrar, exportar em CSV e analisar cada resposta. O envio público passa por uma Edge Function com validação, honeypot anti-robô e gravação via service role — o navegador nunca grava direto no banco.",
-      "en": "Public 6-step form for Ônica Perfumaria's clients to describe their scent identity (personal data, questionnaire, review and LGPD consent), plus an admin panel for staff to search, filter, export to CSV, and review each response. Public submissions go through an Edge Function with validation and an anti-bot honeypot, writing via service role — the browser never writes to the database directly."
+      "pt": "Um formulário público em 6 etapas em que os clientes da Ônica Perfumaria descrevem sua identidade olfativa (dados, questionário, revisão e consentimento LGPD), com painel admin para a equipe buscar, filtrar, exportar em CSV e analisar cada resposta. Os envios são validados e protegidos contra robôs, e o navegador nunca grava direto no banco.",
+      "en": "A public 6-step form where Ônica Perfumaria's clients describe their scent identity (personal data, questionnaire, review and LGPD consent), with an admin panel for staff to search, filter, export to CSV and review each response. Submissions are validated and protected against bots, and the browser never writes to the database directly."
     },
-    "stack": ["React", "TypeScript", "Vite", "Supabase", "Resend"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase",
+      "Resend"
+    ],
     "links": {
       "github": "https://github.com/andrescultori/onica-perfumaria"
     },
@@ -279,10 +346,17 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Aplicativo web para a Blaya Funilaria, uma funilaria e pintura, criar, enviar e acompanhar orçamentos. Antes dele, os orçamentos eram feitos à mão e enviados pelo WhatsApp, sem nenhum registro para acompanhar. Clientes, veículos e itens de serviço ficam em um banco de dados, então cada orçamento pode ser consultado e tem seu status acompanhado. Feito com Supabase (autenticação, banco de dados, edge functions); os orçamentos saem em PDF por e-mail via Google Apps Script, com uma cópia salva no Google Drive.",
-      "en": "Web app for Blaya Funilaria, an auto-body and paint shop, to create, send and track price quotes. Before it, quotes were written by hand and sent over WhatsApp, with no record to follow up on. Clients, vehicles and service items are stored in a database, so every quote is searchable and its status is tracked. Built with Supabase (auth, database, edge functions); quotes are emailed as PDFs through Google Apps Script, with a copy saved to Google Drive."
+      "pt": "Um aplicativo web para a Blaya Funilaria, uma funilaria e pintura, criar, enviar e acompanhar orçamentos. Antes dele, os orçamentos eram feitos à mão e enviados pelo WhatsApp, sem nenhum registro para acompanhar. Clientes, veículos e itens de serviço agora ficam em um banco de dados, então cada orçamento pode ser consultado e tem seu status acompanhado. Os orçamentos saem em PDF por e-mail, com uma cópia salva no Google Drive.",
+      "en": "A web app for Blaya Funilaria, an auto-body and paint shop, to create, send and track price quotes. Before it, quotes were written by hand and sent over WhatsApp, with no record to follow up on. Clients, vehicles and service items now live in a database, so every quote is searchable and its status is tracked. Quotes go out as PDFs by email, with a copy saved to Google Drive."
     },
-    "stack": ["React", "TypeScript", "Tailwind CSS", "Supabase", "Google Apps Script", "Vercel"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Google Apps Script",
+      "Vercel"
+    ],
     "links": {},
     "note": {
       "pt": "Sistema real em uso na Blaya Funilaria — sem link de demonstração pública.",
@@ -299,10 +373,19 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "O site antigo da Ágape Multimídia, em WordPress, estava desatualizado e difícil de editar. Os serviços agora têm landing pages novas e identidade visual redesenhada, com custos reduzidos ao sair do WordPress.",
-      "en": "Ágape Multimídia's old WordPress site was outdated and slow to edit. Its services now have new landing pages and a redesigned visual identity, with lower running costs after moving off WordPress."
+      "pt": "Landing pages novas e identidade visual redesenhada para cada serviço da Ágape Multimídia, no lugar de um site WordPress desatualizado e difícil de editar. Os custos caíram ao sair do WordPress.",
+      "en": "New landing pages and a redesigned visual identity for each of Ágape Multimídia's services, replacing an outdated WordPress site that was slow to edit. Running costs dropped after moving off WordPress."
     },
-    "stack": ["HTML", "CSS", "JavaScript", "Node.js", "Vercel", "Supabase", "Cloudflare Workers", "Resend"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js",
+      "Vercel",
+      "Supabase",
+      "Cloudflare Workers",
+      "Resend"
+    ],
     "links": {
       "github": "https://github.com/andrescultori/agapemultimidia"
     },
