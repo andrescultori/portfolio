@@ -349,6 +349,30 @@ function initLangNotice() {
   }
 }
 
+/* "Copy" next to the email address. Needs the Clipboard API; without it the
+   button stays hidden and the address is still a normal link. */
+function initEmailCopy() {
+  var buttons = document.querySelectorAll("[data-copy]");
+  Array.prototype.forEach.call(buttons, function (btn) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      btn.hidden = true;
+      return;
+    }
+    var label = btn.textContent;
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function () {
+        btn.textContent = btn.getAttribute("data-copied");
+        var status = btn.parentNode.querySelector("[data-copy-status]");
+        if (status) status.textContent = btn.getAttribute("data-copied");
+        window.setTimeout(function () {
+          btn.textContent = label;
+          if (status) status.textContent = "";
+        }, 2000);
+      }, function () {});
+    });
+  });
+}
+
 function initMotion() {
   initReveal();
   initGrow();
@@ -358,6 +382,7 @@ function initMotion() {
   initCategoryFilter();
   initSectionSpy();
   initLangNotice();
+  initEmailCopy();
   document.documentElement.classList.add("motion-ready");
 }
 

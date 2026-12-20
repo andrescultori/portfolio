@@ -34,6 +34,9 @@ export function buildRedirects(slugs) {
     .concat(renamedSlugRules(slugs))
     .join("\n");
   return `/contato.html /#contact 301
+/pt/projects/* /pt/projetos/:splat 301
+/pt/work/ /pt/trabalhos/ 301
+/pt/work /pt/trabalhos/ 301
 /projeto.html /work/ 301
 /hub ${HUB_URL}/ 302
 /hub/* ${HUB_URL}/:splat 302

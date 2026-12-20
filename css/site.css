@@ -876,6 +876,13 @@ img { max-width: 100%; display: block; }
 .contact-copy h2 { font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; }
 .contact-copy p { font-size: 18px; color: var(--muted); }
 .contact-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.email-line { margin-top: 20px; font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.email-line a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.email-copy { font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: var(--radius-btn); padding: 4px 12px; min-height: 36px; cursor: pointer; }
+.email-copy:hover { border-color: var(--muted); background: var(--surface-2); }
+.email-copy[hidden] { display: none; }
+.cs-topnav { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.cs-next { font-size: 14px; color: var(--muted); }
 
 .contact-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .contact-path {
