@@ -263,7 +263,7 @@ function initStory() {
         "translate3d(" + x + "px," + y + "px,0) rotate(" + storyLerp(k.rot0, 0, e) + "deg) scale(" + storyLerp(k.scale0, 1, e) + ")";
       k.el.style.setProperty("--chip", storyLerp(k.chip, 1, e));
       k.el.style.setProperty("--chipo", 1 - storyClamp((e - 0.72) / 0.28));
-      k.el.style.opacity = 1 - storyClamp(t2 * 1.7);
+      k.el.style.opacity = 1 - storyClamp(t2 * 3);
       var clean = l >= 0.9;
       if (clean !== k.isClean) {
         k.isClean = clean;
@@ -273,13 +273,13 @@ function initStory() {
       }
     });
 
-    var headOpacity = storyClamp((t1 - 0.75) / 0.25) * (1 - storyClamp(t2 * 1.7));
+    var headOpacity = storyClamp((t1 - 0.75) / 0.25) * (1 - storyClamp(t2 * 3));
     heads.forEach(function (h) {
       h.el.style.transform = "translate3d(" + h.x + "px,0,0)";
       h.el.style.opacity = headOpacity;
     });
 
-    var junkOpacity = (1 - storyClamp(t1 * 2.2)) * (1 - t2);
+    var junkOpacity = (1 - storyClamp(t1 * 2.2)) * (1 - storyClamp(t2 * 3));
     junk.forEach(function (j) {
       var x = j.x + Math.sin(time * 0.5 + j.phase) * 14;
       var y = j.y + Math.cos(time * 0.45 + j.phase) * 12;
@@ -287,13 +287,13 @@ function initStory() {
       j.el.style.opacity = junkOpacity;
     });
 
-    dash.style.opacity = storyEase(storyClamp((t2 - 0.1) / 0.5));
-    var kv = storyEaseOut(storyClamp((t2 - 0.2) / 0.6));
+    dash.style.opacity = storyEase(storyClamp((t2 - 0.3) / 0.4));
+    var kv = storyEaseOut(storyClamp((t2 - 0.35) / 0.55));
     kpiEls.paid.textContent = fmt.format(data.totals.paid * kv);
     kpiEls.open.textContent = fmt.format(data.totals.open * kv);
     kpiEls.average.textContent = fmt.format(data.totals.average * kv);
     barFills.forEach(function (fill, i) {
-      var g = storyEaseOut(storyClamp((t2 - 0.15 - i * 0.045) / 0.5));
+      var g = storyEaseOut(storyClamp((t2 - 0.3 - i * 0.04) / 0.4));
       fill.style.transform = "scaleY(" + g * barVals[i] + ")";
     });
 

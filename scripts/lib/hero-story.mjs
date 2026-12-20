@@ -106,7 +106,7 @@ export function heroStoryStageHtml(lang) {
     const pct = (r.amount / totals.max).toFixed(4);
     return `<div class="story-bar${r.open ? " is-open" : ""}">
               <div class="story-bar-track"><div class="story-bar-fill" style="--p:${pct}" data-pct="${pct}"></div></div>
-              <div class="story-bar-lbl">${escapeHtml(r.client.split(" ")[0])}</div>
+              <div class="story-bar-lbl"><span class="lbl-full">${escapeHtml(r.client.split(" ")[0])}</span><span class="lbl-short" aria-hidden="true">${escapeHtml(r.client.split(" ")[0].slice(0, 3))}</span></div>
             </div>`;
   }).join("\n            ");
   return `<div class="wrap story-stage-inner">

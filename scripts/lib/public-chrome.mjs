@@ -110,8 +110,15 @@ export function langNoticeHtml(lang) {
   </div>`;
 }
 
+/* The switcher keeps visitors on the current host (previews, localhost);
+   absolute URLs stay in hreflang only. */
+const hostRelative = (href) => {
+  try { const u = new URL(href); return u.pathname + u.search + u.hash; } catch { return href; }
+};
+
 export function renderHeader({ lang, homeHref, workHref, altHrefs, bookingUrl, activeNav }) {
   const s = (key) => t(lang, key);
+  altHrefs = { en: hostRelative(altHrefs.en), pt: hostRelative(altHrefs.pt) };
   const bookBtn = bookingUrl
     ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(bookingUrl)}" target="_blank" rel="noopener">${escapeHtml(s("nav_book_call"))}</a>`
     : "";
