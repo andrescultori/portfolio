@@ -14,15 +14,18 @@
       "Bash(git restore *)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
-      "Bash(gh pr merge *)",
-      "Bash(gh api *merge*)",
       "Bash(supabase db reset*)",
       "Bash(supabase db push*)",
       "Edit(/.claude/hooks/**)",
       "Edit(/.claude/settings*.json)",
       "Edit(/scripts/check.sh)",
       "Edit(/tests/acceptance/**)",
-      "Edit(/.github/workflows/**)"
+      "Edit(/.github/workflows/**)",
+      "Edit(/.github/merge-gate/**)"
+    ],
+    "ask": [
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)"
     ]
   },
   "hooks": {
