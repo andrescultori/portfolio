@@ -25,7 +25,17 @@
     ],
     "ask": [
       "Bash(gh pr merge *)",
-      "Bash(gh api *merge*)"
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh api *repos/*/merges*)",
+      "Bash(gh api *mergePullRequest*)",
+      "Bash(gh api *AutoMerge*)",
+      "Bash(gh api *auto_merge*)",
+      "Bash(gh api *mergeBranch*)"
+    ],
+    "allow": [
+      "Bash(bash scripts/check.sh)",
+      "Bash(npm test)",
+      "Bash(npm run build)"
     ]
   },
   "hooks": {
