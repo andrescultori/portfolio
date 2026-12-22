@@ -26,7 +26,7 @@ export function isValidCvValue(value) {
    editor (andrescultori/hub, src/lib/portfolio-form.ts), and in the
    portfolio_projects.category CHECK constraint — keep all in sync if a
    category is ever added. */
-export const CATEGORY_VALUES = ["data-bi", "automation", "apps"];
+export const CATEGORY_VALUES = ["data-bi", "automation", "websites", "business-systems", "apps"];
 
 export function isValidCategory(value) {
   return typeof value === "string" && CATEGORY_VALUES.includes(value);
@@ -94,7 +94,7 @@ export function validateProject(project, context) {
     errors.push("stack ausente ou não é um array");
   }
   if (project.category != null && !isValidCategory(project.category)) {
-    errors.push(`category inválida: "${project.category}" (esperado data-bi, automation ou apps)`);
+    errors.push(`category inválida: "${project.category}" (esperado data-bi, automation, websites, business-systems ou apps)`);
   }
   if (project.powerbiUrl && !isValidPowerBiUrl(project.powerbiUrl)) {
     errors.push(`powerbiUrl inválida: "${project.powerbiUrl}" (precisa ser https://app.powerbi.com/...)`);

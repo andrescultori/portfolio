@@ -9,8 +9,8 @@
    section eyebrows/headings not sourced from data, buttons, footer. */
 
 export const CATEGORY_LABELS = {
-  en: { "data-bi": "Data & BI", automation: "Automation", apps: "Apps" },
-  pt: { "data-bi": "Dados & BI", automation: "Automação", apps: "Apps" },
+  en: { "data-bi": "Data & BI", automation: "Automation", websites: "Websites & Portals", "business-systems": "Business Systems", apps: "Apps" },
+  pt: { "data-bi": "Dados & BI", automation: "Automação", websites: "Sites e Portais", "business-systems": "Sistemas de Gestão", apps: "Apps" },
 };
 
 export function categoryLabel(lang, category) {

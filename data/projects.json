@@ -124,7 +124,7 @@
   },
   {
     "slug": "brasileirao-tracker",
-    "category": "apps",
+    "category": "data-bi",
     "title": "Tracker Estatístico — Brasileirão Série A",
     "titleEn": "Brasileirão Série A Stats Tracker",
     "cardImage": "",
@@ -225,7 +225,7 @@
   },
   {
     "slug": "apuracao-eleicoes",
-    "category": "apps",
+    "category": "data-bi",
     "title": "Apuração 2026 — Resultados Eleitorais em Tempo Real",
     "titleEn": "Election 2026 — Live Results",
     "cardImage": "",
@@ -256,7 +256,7 @@
   },
   {
     "slug": "portal-aluno",
-    "category": "apps",
+    "category": "websites",
     "title": "Portal do Aluno — UniMissional",
     "titleEn": "Student Portal — UniMissional",
     "cardImage": "",
@@ -311,7 +311,7 @@
   },
   {
     "slug": "onica-perfumaria",
-    "category": "apps",
+    "category": "websites",
     "title": "Ônica Perfumaria — Formulário de Identidade Olfativa",
     "titleEn": "Ônica Perfumaria — Scent Profile Form",
     "cardImage": "",
@@ -340,7 +340,7 @@
   },
   {
     "slug": "sistema-de-orcamentos",
-    "category": "apps",
+    "category": "business-systems",
     "title": "Sistema de Orçamentos — Blaya Funilaria",
     "titleEn": "Quote System — Blaya Funilaria",
     "cardImage": "",
@@ -368,7 +368,7 @@
   },
   {
     "slug": "agape-multimidia",
-    "category": "apps",
+    "category": "websites",
     "title": "Ágape Multimídia — Landing Pages",
     "cardImage": "",
     "screenshots": [],
