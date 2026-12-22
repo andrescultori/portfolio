@@ -10,6 +10,7 @@ import {
 import { mapJsonProject } from "../scripts/lib/json-source.mjs";
 import { mapSupabaseRow } from "../scripts/lib/supabase-source.mjs";
 import { renderCardHtml, categoryLabelPt } from "../scripts/lib/render-card.mjs";
+import { renderWorkIndexPage } from "../scripts/lib/render-work-index.mjs";
 import { renderProjectPage } from "../scripts/lib/render-project-page.mjs";
 
 
@@ -36,9 +37,11 @@ function baseProject(overrides = {}) {
 
 // --- validate.mjs: category ------------------------------------------------
 
-test("isValidCategory accepts the three known categories, rejects anything else", () => {
+test("isValidCategory accepts the five known categories, rejects anything else", () => {
   assert.equal(isValidCategory("data-bi"), true);
   assert.equal(isValidCategory("automation"), true);
+  assert.equal(isValidCategory("websites"), true);
+  assert.equal(isValidCategory("business-systems"), true);
   assert.equal(isValidCategory("apps"), true);
   assert.equal(isValidCategory("other"), false);
   assert.equal(isValidCategory(""), false);
@@ -126,9 +129,11 @@ test("mapSupabaseRow reads category, case_study and powerbi_url from their snake
 
 // --- render-card.mjs ---------------------------------------------------------
 
-test("categoryLabelPt maps the three categories to their PT labels, falling back to 'apps'", () => {
+test("categoryLabelPt maps the five categories to their PT labels, falling back to 'apps'", () => {
   assert.equal(categoryLabelPt("data-bi"), "Dados & BI");
   assert.equal(categoryLabelPt("automation"), "Automação");
+  assert.equal(categoryLabelPt("websites"), "Sites e Portais");
+  assert.equal(categoryLabelPt("business-systems"), "Sistemas de Gestão");
   assert.equal(categoryLabelPt("apps"), "Apps");
   assert.equal(categoryLabelPt("unknown"), "Apps");
   assert.equal(categoryLabelPt(undefined), "Apps");
@@ -275,4 +280,19 @@ test("a case-study page lists the other screenshots in a gallery, skipping the h
   assert.ok(!gallery.includes("hero.png") && !gallery.includes("tl.png"));
   const none = renderPage({ screenshots: ["img/hero.png"], caseStudy: { problem: { pt: "a", en: "a" } } });
   assert.doesNotMatch(none, /class="cs-gallery"/);
+});
+
+test("/work/ shows the five filter chips in the approved order, with counts, in both languages", () => {
+  const projects = ["data-bi", "websites", "websites", "business-systems", "apps"].map((category, i) =>
+    baseProject({ slug: `p${i}`, category })
+  );
+  const labels = {
+    en: ["All (5)", "Data &amp; BI (1)", "Automation (0)", "Websites &amp; Portals (2)", "Business Systems (1)", "Apps (1)"],
+    pt: ["Todas (5)", "Dados &amp; BI (1)", "Automação (0)", "Sites e Portais (2)", "Sistemas de Gestão (1)", "Apps (1)"],
+  };
+  for (const [lang, expected] of Object.entries(labels)) {
+    const html = renderWorkIndexPage({ lang, projects, siteUrl: "https://example.com", social: SOCIAL });
+    const chips = [...html.matchAll(/data-filter="[^"]+" aria-pressed="[^"]+">([^<]+)</g)].map((m) => m[1]);
+    assert.deepEqual(chips, expected);
+  }
 });

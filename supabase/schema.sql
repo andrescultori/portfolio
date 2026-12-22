@@ -37,7 +37,7 @@ create table public.portfolio_projects (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   category text not null default 'apps'
-    check (category in ('data-bi', 'automation', 'apps')),
+    check (category in ('data-bi', 'automation', 'websites', 'business-systems', 'apps')),
   case_study jsonb
     check (case_study is null or jsonb_typeof(case_study) = 'object'),
   powerbi_url text
@@ -48,7 +48,7 @@ comment on table public.portfolio_projects is
   'Project entries shown on andrescultori.github.io/portfolio, editable via the admin panel.';
 
 comment on column public.portfolio_projects.category is
-  'Project category for the home page filter and the card/page badge: data-bi, automation, or apps. Defaults to apps. Added by supabase/migrations/20261103132315_portfolio_category_case_study.sql.';
+  'Project category for the home page filter and the card/page badge: data-bi, automation, websites, business-systems, or apps. Defaults to apps. Added by supabase/migrations/20261103132315_portfolio_category_case_study.sql, widened by 20261222000000_portfolio_categories_websites_business.sql.';
 
 comment on column public.portfolio_projects.case_study is
   'Optional case-study content: {problem, data, approach, insights, impact}, each shaped {pt, en}. Null/absent means no case study — the project page section is skipped entirely.';

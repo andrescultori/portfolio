@@ -26,6 +26,8 @@ const PT = {
 const CATEGORY_LABELS_PT = {
   "data-bi": "Dados & BI",
   automation: "Automação",
+  websites: "Sites e Portais",
+  "business-systems": "Sistemas de Gestão",
   apps: "Apps",
 };
 

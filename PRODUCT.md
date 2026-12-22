@@ -47,7 +47,7 @@ Fifteen years running operations, people and student data in education (Pedagogi
 
 ## Evidence on Hand
 
-- 14 projects in Supabase / `data/projects.json` (Data & BI, Automation, Apps). Screenshots exist for 3; none has a written case study yet.
+- 14 projects in Supabase / `data/projects.json` (Data & BI, Automation, Websites & Portals, Business Systems, Apps). Screenshots exist for 3; none has a written case study yet.
 - André has material for case studies of **processo-seletivo** (admissions automation) and **portal-aluno**; screenshots are on his computer and will be added later.
 - Confirmed facts: Postgraduate degree in Data Science (completed); Portuguese native, English fluent; tools: Power BI, Power Query, Excel, Google Sheets, Make.com, n8n, Apps Script, Supabase, JavaScript, React.
 - Automation evidence already published: 16 scenarios, 10+ tools, ~80% fewer operations (processo-seletivo).
