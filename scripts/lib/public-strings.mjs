@@ -181,7 +181,7 @@ export const STRINGS = {
     about_education_label: "Formação",
     about_education_value: "Pós-graduação em Data Science",
     about_languages_label: "Idiomas",
-    about_languages_value: "Português (nativo), Inglês (fluente), Espanhol (fluente), Alemão (B2)",
+    about_languages_value: "Português (nativo), inglês (fluente), espanhol (fluente), alemão (B2)",
 
     apps_eyebrow: "Projetos pessoais",
     apps_h2: "Projetos pessoais construídos para praticar com cenários reais.",
