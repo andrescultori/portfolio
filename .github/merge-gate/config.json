@@ -1,0 +1,14 @@
+{
+  "mode": "dry-run",
+  "base": ["main"],
+  "mergeMethod": "merge",
+  "maxFiles": 20,
+  "maxLines": 300,
+  "waitMinutes": 3,
+  "requiredChecks": ["check", "Cloudflare Pages"],
+  "auto": ["css/**", "docs/**", "img/**", "README*.md", "PRODUCT.md", "scripts/lib/public-strings.mjs"],
+  "ask": ["img/projects/**", "data/**", "design/tokens.json"],
+  "testsAddOnly": ["tests/*.test.mjs"],
+  "needsEvidence": ["css/**", "img/**", "scripts/lib/public-strings.mjs"],
+  "afterMerge": []
+}

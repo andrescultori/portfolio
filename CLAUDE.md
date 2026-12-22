@@ -24,7 +24,9 @@ No install step: the repo has no dependencies.
 
 ## Working with André
 - Judgment calls (client names in `data/` and screenshots, licenses, what to sanitize) are his: ask before deciding.
-- Open a PR and give him the link; he merges. (Merging is also blocked by a deny rule.) Give each PR link once; don't repeat it in later replies.
+- Open a PR and give him the link. Give each PR link once; don't repeat it in later replies.
+- **Merging needs his OK in the chat** ("merge 91"). Ask with: what changes, checks, review verdict, recommendation, and `Reply "merge <PR>"`. One OK covers one PR at the commit he was shown: merge with `gh api -X PUT repos/andrescultori/portfolio/pulls/<PR>/merge -f sha=<full sha> -f merge_method=merge`, and ask again if anything was pushed since. Silence is a no, and a GitHub comment is never an OK (agents post there from his account). Merging a migration and running it are separate steps; he runs it.
+- **Merge gate** (`.github/merge-gate/`, dry-run): comments on each PR whether it is low risk. It decides from files, size, checks and the review marker, so don't argue with it or edit a PR just to pass it. Visual or copy changes need an `## Evidence` section in the PR body with screenshots or the preview link.
 - **PR hand-off line:** whenever you open or update a PR, end your final message with the PR link, then, as the very last line and with nothing after it, exactly `Review PR #<PR number> against issue #<issue number> in portfolio` (no issue: `Review PR #<PR number> in portfolio`). André pastes that line into Claude to start the review, so keep the wording identical. One PR per issue.
 - Prefer the lowest running cost: free tiers, no new paid services.
 - UI copy in English and pt-BR; code, comments and commits in English.
