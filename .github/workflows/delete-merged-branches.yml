@@ -39,6 +39,8 @@ jobs:
           while read -r name sha; do
             [ -n "$name" ] && [ "$name" != "$default" ] || continue
             [[ $name =~ $keep ]] && continue
+            # The API address would be cut short at these characters and could name another branch.
+            [[ $name == *[#%]* ]] && continue
             grep -qxF -- "$name" "$open" && continue
             grep -qxF -- "$name $sha" "$merged" || continue
             count=$((count + 1))
