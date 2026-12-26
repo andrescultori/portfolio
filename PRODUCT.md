@@ -43,7 +43,7 @@ Fifteen years running operations, people and student data in education (Pedagogi
 
 - Name: André Scultori. Based in Maringá-PR, Brazil; works remotely.
 - Voice: direct, concrete, no hype; plain verbs; numbers over adjectives.
-- Footer credit "Desenvolvido por André Scultori" (project rule `rodape-assinatura`).
+- Footer credit "Developed by André Scultori" on English pages, "Desenvolvido por" on Portuguese ones (project rule `rodape-assinatura`).
 
 ## Evidence on Hand
 

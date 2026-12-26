@@ -91,6 +91,7 @@ export const STRINGS = {
     footer_github: "GitHub",
     footer_linkedin: "LinkedIn",
     footer_hub: "Hub",
+    footer_credit: "Developed by",
     footer_source: "Source code",
 
     work_index_h1: "Projects",
@@ -207,6 +208,7 @@ export const STRINGS = {
     footer_github: "GitHub",
     footer_linkedin: "LinkedIn",
     footer_hub: "Hub",
+    footer_credit: "Desenvolvido por",
     footer_source: "Código-fonte",
 
     work_index_h1: "Projetos",
