@@ -1,0 +1,50 @@
+name: Delete merged branches
+# Run by hand from the Actions tab. It only lists unless "delete" is ticked.
+# A branch goes only if a merged pull request ended at its current commit, so a new branch, or one with work
+# added after the merge, is never touched.
+on:
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: Delete the listed branches (leave unticked to only list them)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: List or delete
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DELETE: ${{ inputs.delete }}
+        run: |
+          set -euo pipefail
+          # Long-lived branches. Add yours here.
+          keep='^(main|master|beta|preview|develop|staging|production|gh-pages|release/.*)$'
+
+          merged=$(mktemp)
+          open=$(mktemp)
+          gh api --paginate "repos/$REPO/pulls?state=closed&per_page=100" \
+            --jq ".[] | select(.merged_at != null and .head.repo.full_name == \"$REPO\") | \"\(.head.ref) \(.head.sha)\"" >"$merged"
+          gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" --jq '.[] | .head.ref, .base.ref' >"$open"
+          default=$(gh api "repos/$REPO" --jq .default_branch)
+          branches=$(gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[] | select(.protected | not) | "\(.name) \(.commit.sha)"')
+
+          count=0
+          while read -r name sha; do
+            [ -n "$name" ] && [ "$name" != "$default" ] || continue
+            [[ $name =~ $keep ]] && continue
+            grep -qxF -- "$name" "$open" && continue
+            grep -qxF -- "$name $sha" "$merged" || continue
+            count=$((count + 1))
+            # The commit is printed so a branch can be brought back.
+            echo "$name $sha"
+            if [ "$DELETE" = true ]; then gh api -X DELETE "repos/$REPO/git/refs/heads/$name"; fi
+          done <<<"$branches"
+
+          if [ "$DELETE" = true ]; then echo "Deleted $count branches."; else echo "$count branches would be deleted. Nothing was changed."; fi
