@@ -710,6 +710,17 @@ img { max-width: 100%; display: block; }
   .work-row { padding: 32px 0; gap: 24px; }
 }
 
+/* Wide screens: two columns, visual over copy. Subgrid keeps the visuals and
+   copy of neighbouring projects on the same lines, whatever each visual is. */
+@media (min-width: 900px) {
+  .work-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .work-row { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 24px; align-items: start; padding: 40px 0; }
+  .work-row:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); }
+  .work-row-visual { align-self: center; }
+  .work-row .project-visual-image { aspect-ratio: 16 / 9; }
+  .work-row .project-visual-image img { object-position: top; }
+}
+
 /* -------------------------------------------------------------------------
    Worked-with strip
    ------------------------------------------------------------------------- */
