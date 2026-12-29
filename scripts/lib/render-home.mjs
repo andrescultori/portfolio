@@ -67,10 +67,11 @@ function serviceCardHtml(lang, service, index) {
     </div>`;
 }
 
-/* Up to 4 featured projects (featured: true in data/projects.json or the
-   portfolio_projects table — any category), rendered as a horizontal row:
-   a decorative visual (scripts/lib/project-visuals.mjs) on one side, copy
-   and a "View project" link on the other. */
+/* Up to 6 featured projects (featured: true in data/projects.json or the
+   portfolio_projects table — any category): a decorative visual
+   (scripts/lib/project-visuals.mjs) with copy and a "View project" link,
+   stacked in two columns on wide screens (css/site.css, .work-rows). The hub
+   mirrors the limit in src/lib/portfolio-slots.ts: change both together. */
 /* The home card keeps the first sentence; the project page has the full text,
    so the click adds information instead of repeating the card. */
 export function firstSentence(text) {
@@ -84,7 +85,7 @@ function workRowHtml(lang, project, index) {
   const desc = (project.description && (project.description[lang] || project.description.en)) || "";
     const href = projectPath(lang, project.slug);
   const visual = getProjectVisualHtml(lang, project);
-  return `<div class="work-row" data-reveal data-reveal-delay="${index * 60}">
+  return `<div class="work-row" data-reveal data-reveal-delay="${(index % 2) * 60}">
       <div class="work-row-visual">${visual}</div>
       <div class="work-row-body">
         <h3 class="work-title">${escapeHtml(title)}</h3>
@@ -141,7 +142,7 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
   const featuredWork = (projects || [])
     .filter((p) => p.featured)
     .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
-    .slice(0, 4);
+    .slice(0, 6);
 
   const appsProjects = (projects || [])
     .filter((p) => p.category === "apps")

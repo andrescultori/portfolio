@@ -150,7 +150,7 @@ test("renderHomePage shows the About details: experience, education, tools (no S
   assert.match(html, /about-copy[\s\S]*?GitHub/);
 });
 
-// --- Featured work: up to 4, any category -----------------------------------
+// --- Featured work: up to 6, any category -----------------------------------
 
 function project(overrides) {
   return {
@@ -165,18 +165,20 @@ function project(overrides) {
   };
 }
 
-test("renderHomePage shows at most 4 featured projects, from any category, as work-row rows", () => {
+test("renderHomePage shows at most 6 featured projects, from any category, as work-row rows", () => {
   const projects = [
     project({ slug: "a", sortOrder: 0 }),
     project({ slug: "b", sortOrder: 1 }),
     project({ slug: "c", sortOrder: 2, category: "data-bi" }),
     project({ slug: "d", sortOrder: 3, category: "automation" }),
-    project({ slug: "e", sortOrder: 4 }), // 5th featured — must be excluded
+    project({ slug: "e", sortOrder: 4 }),
+    project({ slug: "f", sortOrder: 5 }),
+    project({ slug: "g", sortOrder: 6 }), // 7th featured — must be excluded
   ];
   const html = renderHomePage({ lang: "en", ...homeArgs({ projects }) });
   const rowCount = (html.match(/class="work-row"/g) || []).length;
-  assert.equal(rowCount, 4);
-  assert.ok(!html.includes("/projects/e/"));
+  assert.equal(rowCount, 6);
+  assert.ok(!html.includes("/projects/g/"));
 });
 
 test("a featured project's work-row names its first 4 stack items as text and folds the rest into +N", () => {
