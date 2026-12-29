@@ -453,7 +453,8 @@
     "cardImage": "img/projects/dashboard-financeiro-powerbi/01-fluxo-anual.png",
     "screenshots": [
       "img/projects/dashboard-financeiro-powerbi/01-fluxo-anual.png",
-      "img/projects/dashboard-financeiro-powerbi/02-fluxo-mensal.png"
+      "img/projects/dashboard-financeiro-powerbi/02-fluxo-mensal.png",
+      "img/projects/dashboard-financeiro-powerbi/03-detalhe.png"
     ],
     "description": {
       "pt": "A UniMissional tinha extratos bancários e um relatório de contas a pagar, mas nenhuma visão financeira completa. Reuni os dados e criei um relatório em Power BI que se atualiza toda semana e é enviado automaticamente à diretoria e ao presidente.",

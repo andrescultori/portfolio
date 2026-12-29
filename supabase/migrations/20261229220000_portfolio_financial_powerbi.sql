@@ -14,7 +14,7 @@ insert into public.portfolio_projects
 select
   'dashboard-financeiro-powerbi', 'Dashboard Financeiro em Power BI', 'Financial Dashboard in Power BI', 'data-bi',
   'img/projects/dashboard-financeiro-powerbi/01-fluxo-anual.png',
-  '["img/projects/dashboard-financeiro-powerbi/01-fluxo-anual.png", "img/projects/dashboard-financeiro-powerbi/02-fluxo-mensal.png"]'::jsonb,
+  '["img/projects/dashboard-financeiro-powerbi/01-fluxo-anual.png", "img/projects/dashboard-financeiro-powerbi/02-fluxo-mensal.png", "img/projects/dashboard-financeiro-powerbi/03-detalhe.png"]'::jsonb,
   '{"pt": "A UniMissional tinha extratos bancários e um relatório de contas a pagar, mas nenhuma visão financeira completa. Reuni os dados e criei um relatório em Power BI que se atualiza toda semana e é enviado automaticamente à diretoria e ao presidente.", "en": "UniMissional had bank statements and an accounts payable report, but no full financial picture. I brought the data together and built a Power BI report that updates every week and is sent automatically to the directors and the president."}'::jsonb,
   '["Power BI", "Power Query", "DAX", "Nibo", "SharePoint", "Power BI Service"]'::jsonb,
   '{}'::jsonb,
