@@ -13,6 +13,9 @@ export const CATEGORY_LABELS = {
   pt: { "data-bi": "Dados & BI", automation: "Automação", websites: "Sites e Portais", "business-systems": "Sistemas de Gestão", apps: "Apps" },
 };
 
+/* Display order of the categories, for the /work/ filter and the home links. */
+export const CATEGORIES = Object.keys(CATEGORY_LABELS.en);
+
 export function categoryLabel(lang, category) {
   const table = CATEGORY_LABELS[lang] || CATEGORY_LABELS.en;
   return table[category] || table.apps;
@@ -47,6 +50,7 @@ export const STRINGS = {
 
     work_h2: "Selected projects",
     work_all_link: "All projects",
+    work_more_by_type: "More projects by type",
     view_project_link: "Project details",
 
     process_eyebrow: "How I work",
@@ -166,6 +170,7 @@ export const STRINGS = {
 
     work_h2: "Projetos selecionados",
     work_all_link: "Todos os projetos",
+    work_more_by_type: "Mais projetos por tipo",
     view_project_link: "Detalhes do projeto",
 
     process_eyebrow: "Como eu trabalho",

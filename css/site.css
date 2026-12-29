@@ -732,6 +732,12 @@ img { max-width: 100%; display: block; }
   .work-row .project-visual-image img { object-position: top; }
 }
 
+.work-more { display: flex; flex-direction: column; gap: 16px; padding-top: 40px; }
+.work-more h3 { font-size: 18px; font-weight: 600; }
+.work-more ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.work-more .filter-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+.work-more .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+
 /* -------------------------------------------------------------------------
    Worked-with strip
    ------------------------------------------------------------------------- */
@@ -1133,6 +1139,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
 }
 .work-index-row:last-child { border-bottom: 1px solid var(--line); }
+.work-index-row[hidden] { display: none; }
 .work-index-cover {
   order: 2;
   flex: 0 0 200px;

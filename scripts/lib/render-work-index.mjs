@@ -1,11 +1,9 @@
 import { stackTextHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
-import { t, categoryLabel } from "./public-strings.mjs";
+import { t, categoryLabel, CATEGORIES } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc } from "./public-urls.mjs";
 import { renderHead, renderHeader, pageShell } from "./public-chrome.mjs";
 import { ctaHtml } from "./render-project-page.mjs";
-
-const CATEGORIES = ["data-bi", "automation", "websites", "business-systems", "apps"];
 
 function filterChipsHtml(lang, projects) {
   const count = (cat) => (projects || []).filter((p) => (p.category || "apps") === cat).length;

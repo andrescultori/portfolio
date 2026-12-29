@@ -181,6 +181,18 @@ test("renderHomePage shows at most 6 featured projects, from any category, as wo
   assert.ok(!html.includes("/projects/g/"));
 });
 
+test("the home links to each category that has more projects than the ones shown", () => {
+  const projects = [
+    project({ slug: "a", category: "data-bi" }),
+    project({ slug: "b", category: "data-bi", featured: false }),
+    project({ slug: "c", category: "automation" }),
+  ];
+  const html = renderHomePage({ lang: "pt", ...homeArgs({ projects }) });
+  assert.match(html, /href="\/pt\/trabalhos\/\?category=data-bi">Dados &amp; BI \(2\)/);
+  assert.ok(!html.includes("category=automation"));
+  assert.ok(!html.includes("category=apps"));
+});
+
 test("a featured project's work-row names its first 4 stack items as text and folds the rest into +N", () => {
   const projects = [project({ slug: "a", stack: ["one", "two", "three", "four", "five"] })];
   const html = renderHomePage({ lang: "en", ...homeArgs({ projects }) });
