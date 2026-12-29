@@ -96,8 +96,8 @@
     "sortOrder": 2,
     "caseStudy": {
       "problem": {
-        "pt": "Não havia um processo seletivo estabelecido. A equipe conversava com os candidatos por telefone ou WhatsApp e anotava algumas informações no Excel. Não havia proposta formal, contrato nem acompanhamento.",
-        "en": "There was no established admissions process. The team talked to candidates by phone or WhatsApp and noted some information in Excel. There was no formal proposal, no contract and no follow-up."
+        "pt": "O processo seletivo funcionava por telefonemas, WhatsApp e anotações no Excel, e o próximo passo era transformá-lo em um processo estruturado, com propostas, contratos e acompanhamento.",
+        "en": "Admissions ran on phone calls, WhatsApp and notes in Excel, and the next step was to turn that into a structured process with proposals, contracts and follow-up."
       },
       "approach": {
         "pt": "Desenvolvi o processo inteiro. Primeiro o automatizei no Kommo; depois acrescentei o Make.com e várias integrações, para propostas, formulários, contratos e acompanhamento.",
@@ -552,8 +552,8 @@
     },
     "caseStudy": {
       "problem": {
-        "pt": "No começo não havia processo formal: o contato era por telefone ou WhatsApp, com algumas anotações no Excel. Automatizei o processo no Kommo (fase 1) e depois com o Make.com e várias integrações (fase 2), com os dados ainda espalhados entre as ferramentas.",
-        "en": "At first there was no formal process: contact was by phone or WhatsApp, with a few notes in Excel. I automated the process in Kommo (phase 1) and then with Make.com and several integrations (phase 2), with the data still spread across those tools."
+        "pt": "No começo, o processo seletivo funcionava por telefonemas, WhatsApp e anotações no Excel. Estruturei e automatizei o processo no Kommo (fase 1) e depois com o Make.com e várias integrações (fase 2), com os dados ainda espalhados entre as ferramentas.",
+        "en": "At first, admissions ran on phone calls, WhatsApp and notes in Excel. I structured and automated the process in Kommo (phase 1) and then with Make.com and several integrations (phase 2), with the data still spread across those tools."
       },
       "approach": {
         "pt": "Desenvolvi um sistema próprio em React e Supabase: portal do candidato com formulários e envio de documentos, painéis da equipe, propostas com aprovação e contratos e declarações assinados pela ZapSign.",
