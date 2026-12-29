@@ -269,16 +269,23 @@ function initCategoryFilter() {
   var rows = document.querySelectorAll("[data-category]");
   if (!chips.length || !rows.length) return;
 
+  function apply(chip) {
+    var filter = chip.getAttribute("data-filter");
+    chips.forEach(function (c) {
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    rows.forEach(function (row) {
+      row.hidden = filter !== "all" && row.getAttribute("data-category") !== filter;
+    });
+  }
+
+  /* The home links here with ?category=…; an unknown value shows everything. */
+  var wanted = new URLSearchParams(window.location.search).get("category");
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
-      var filter = chip.getAttribute("data-filter");
-      chips.forEach(function (c) {
-        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
-      });
-      rows.forEach(function (row) {
-        row.hidden = filter !== "all" && row.getAttribute("data-category") !== filter;
-      });
+      apply(chip);
     });
+    if (chip.getAttribute("data-filter") === wanted) apply(chip);
   });
 }
 

@@ -1,6 +1,6 @@
 import { stackIconRowHtml, stackTextHtml } from "./stack-icons.mjs";
 import { escapeHtml } from "./html.mjs";
-import { t, categoryLabel } from "./public-strings.mjs";
+import { t, categoryLabel, CATEGORIES } from "./public-strings.mjs";
 import { homePath, workIndexPath, projectPath, absoluteUrl, assetSrc, whatsappUrl } from "./public-urls.mjs";
 import { renderHead, renderHeader, renderFooter, emailLineHtml, pageShell, homeLangRedirectScript, langNoticeHtml } from "./public-chrome.mjs";
 import { getProjectVisualHtml } from "./project-visuals.mjs";
@@ -95,6 +95,24 @@ function workRowHtml(lang, project, index) {
         <a class="u link-arrow" href="${href}">${escapeHtml(t(lang, "view_project_link"))} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>`;
+}
+
+/* Links under the grid to the /work/ list filtered by category (js/motion.js
+   reads ?category=). A category shows only when it holds projects that are not
+   already on the home; the count is the category's total, as on /work/. */
+function moreByTypeHtml(lang, projects, shown) {
+  const links = CATEGORIES.map((cat) => {
+    const inCat = projects.filter((p) => (p.category || "apps") === cat);
+    if (!inCat.some((p) => !shown.includes(p))) return "";
+    return `<li><a class="filter-chip" href="${workIndexPath(lang)}?category=${cat}">${escapeHtml(categoryLabel(lang, cat))} (${inCat.length}) <span class="arrow" aria-hidden="true">→</span></a></li>`;
+  }).filter(Boolean);
+  if (!links.length) return "";
+  return `<nav class="work-more" aria-labelledby="work-more-title" data-reveal>
+          <h3 id="work-more-title">${escapeHtml(t(lang, "work_more_by_type"))}</h3>
+          <ul>
+            ${links.join("\n            ")}
+          </ul>
+        </nav>`;
 }
 
 function processStepHtml(lang, step, index) {
@@ -275,6 +293,7 @@ export function renderHomePage({ lang, projects, services, process, clients, sit
         <div class="work-rows">
           ${featuredWork.map((p, i) => workRowHtml(lang, p, i)).join("\n          ")}
         </div>
+        ${moreByTypeHtml(lang, projects || [], featuredWork)}
       </div>
     </section>
 
