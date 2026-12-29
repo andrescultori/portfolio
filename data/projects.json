@@ -74,8 +74,8 @@
     "cardImage": "",
     "screenshots": [],
     "description": {
-      "pt": "Sistema com 16 cenários no Make.com automatizando 100% do processo seletivo institucional, do primeiro contato à matrícula. Redução de ~80% nas operações do Make.com após otimização.",
-      "en": "A system of 16 Make.com scenarios automating 100% of the institution's admissions process, from first contact to enrollment. About 80% fewer Make.com operations after optimization."
+      "pt": "Sistema com 16 cenários no Make.com automatizando 100% do processo seletivo institucional, do primeiro contato à matrícula. Redução de ~80% nas operações do Make.com após otimização. Foi a primeira versão do processo; está sendo substituída por um sistema próprio de admissão.",
+      "en": "A system of 16 Make.com scenarios automating 100% of the institution's admissions process, from first contact to enrollment. About 80% fewer Make.com operations after optimization. This was the first version of the process; it is being replaced by a dedicated admissions system."
     },
     "stack": [
       "Make.com",

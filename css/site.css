@@ -675,6 +675,17 @@ img { max-width: 100%; display: block; }
 .flow-visual .cs-pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .flow-visual .cs-pipeline-arrow { display: none; }
 @media (max-width: 520px) { .flow-visual .cs-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.scenario-chart { margin: 0; }
+.scenario-chart figcaption { font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 20px; }
+.scenario-chart ol { list-style: none; margin: 0; padding: 0; counter-reset: scenario; }
+.scenario-chart li { counter-increment: scenario; position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; padding-bottom: 14px; }
+.scenario-chart li::before { content: counter(scenario, decimal-leading-zero); grid-row: span 2; display: grid; place-items: center; align-self: start; width: 34px; height: 34px; border: 1px solid var(--accent); border-radius: 50%; font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--accent); background: var(--bg); }
+/* The line that joins one step to the next; the last step has none. */
+.scenario-chart li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px; background: var(--line); }
+.scenario-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+.scenario-tools { font-size: 14px; color: var(--muted); }
+.scenario-note { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.fallback-main .scenario-note { font-size: 14px; color: var(--muted); }
 .flow-stats { display: flex; gap: 10px; flex-wrap: wrap; }
 .flow-stat {
   font-family: "Space Grotesk", monospace;
