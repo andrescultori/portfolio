@@ -444,5 +444,55 @@
     "featured": false,
     "sortOrder": 14,
     "draft": true
+  },
+  {
+    "slug": "dashboard-financeiro-powerbi",
+    "category": "data-bi",
+    "title": "Dashboard Financeiro em Power BI",
+    "titleEn": "Financial Dashboard in Power BI",
+    "cardImage": "img/projects/dashboard-financeiro-powerbi/01-fluxo-anual.png",
+    "screenshots": [
+      "img/projects/dashboard-financeiro-powerbi/01-fluxo-anual.png",
+      "img/projects/dashboard-financeiro-powerbi/02-fluxo-mensal.png"
+    ],
+    "description": {
+      "pt": "A UniMissional tinha extratos bancários e um relatório de contas a pagar, mas nenhuma visão financeira completa. Reuni os dados e criei um relatório em Power BI que se atualiza toda semana e é enviado automaticamente à diretoria e ao presidente.",
+      "en": "UniMissional had bank statements and an accounts payable report, but no full financial picture. I brought the data together and built a Power BI report that updates every week and is sent automatically to the directors and the president."
+    },
+    "stack": [
+      "Power BI",
+      "Power Query",
+      "DAX",
+      "Nibo",
+      "SharePoint",
+      "Power BI Service"
+    ],
+    "links": {},
+    "note": {
+      "pt": "As imagens usam dados fictícios. Os nomes, os valores e o nome da escola que aparecem nelas são inventados.",
+      "en": "The screenshots use sample data. All names, amounts and the school name shown in them are made up."
+    },
+    "caseStudy": {
+      "problem": {
+        "pt": "Só existiam relatórios das contas bancárias e um relatório diário de contas a pagar. Não havia uma visão completa de receitas, despesas e saldo.",
+        "en": "The only reports were bank account statements and a daily accounts payable report. There was no complete view of income, expenses and balance."
+      },
+      "approach": {
+        "pt": "Reuni todos os dados financeiros e montei um fluxo: a exportação do Nibo é salva em uma pasta no SharePoint, o Power Query combina os arquivos e relaciona os pagamentos aos alunos, e medidas em DAX calculam fluxo de caixa, saldo, categorias e médias por aluno.",
+        "en": "I gathered all the financial data and set up a pipeline: the Nibo export is saved to a SharePoint folder, Power Query combines the files and matches payments to students, and DAX measures calculate cash flow, balance, categories and per-student averages."
+      },
+      "insights": {
+        "pt": "Mostra o fluxo de caixa mensal e anual, as principais receitas e despesas por categoria e os valores por aluno.",
+        "en": "It shows monthly and annual cash flow, the main sources of income and expense by category, and figures per student."
+      },
+      "impact": {
+        "pt": "O relatório se atualiza toda semana e o Power BI Service o envia à diretoria e ao presidente sem trabalho manual. Depois, o projeto virou um dashboard na web.",
+        "en": "The report refreshes weekly and Power BI Service sends it to the directors and the president with no manual work. The project later became a web dashboard."
+      }
+    },
+    "commercial": false,
+    "featured": false,
+    "sortOrder": 15,
+    "draft": true
   }
 ]
