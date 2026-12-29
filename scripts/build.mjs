@@ -15,6 +15,7 @@ import { renderUnderConstructionPage } from "./lib/render-under-construction.mjs
 import { renderWorkIndexPage } from "./lib/render-work-index.mjs";
 import { renderNotFoundPage } from "./lib/render-not-found.mjs";
 import { renderProjectPage } from "./lib/render-project-page.mjs";
+import { seriesNeighbours } from "./lib/project-series.mjs";
 import { buildSitemapWithAlternates, buildRobotsTxt, buildPersonJsonLd, buildServiceJsonLd } from "./lib/seo.mjs";
 import { buildRedirects } from "./lib/redirects.mjs";
 import { resolveSiteUrl } from "./lib/site-url.mjs";
@@ -273,6 +274,7 @@ async function main() {
   const imagesMissing = [];
   projects.forEach((project, i) => {
     const next = projects.length > 1 ? projects[(i + 1) % projects.length] : null;
+    const series = seriesNeighbours(projects, project.slug);
     LANGS.forEach((lang) => {
       const { html, hasImage } = renderProjectPage({
         lang,
@@ -280,6 +282,10 @@ async function main() {
         siteUrl: SITE_URL,
         social: effectiveLinks,
         nextProject: next && localizeProject(next, lang),
+        series: {
+          previous: series.previous && localizeProject(series.previous, lang),
+          next: series.next && localizeProject(series.next, lang),
+        },
       });
       if (!hasImage && lang === "en") imagesMissing.push(project.slug);
       writePage(projectPath(lang, project.slug), html);

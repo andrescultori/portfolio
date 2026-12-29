@@ -212,7 +212,16 @@ function noteHtml(lang, project) {
   return `<p class="note-box"${langAttr(lang, note.lang)}>${escapeHtml(note.text)}</p>`;
 }
 
-function fallbackLayoutHtml(lang, project) {
+/* "Next step" / "Earlier step" links between projects that continue one
+   another (see project-series.mjs). */
+function seriesHtml(lang, series) {
+  return [["series_previous", series.previous], ["series_next", series.next]]
+    .filter(([, other]) => other)
+    .map(([key, other]) => `<p class="series-link">${escapeHtml(t(lang, key))} <a href="${projectPath(lang, other.slug)}">${escapeHtml(other.title)}</a></p>`)
+    .join("");
+}
+
+function fallbackLayoutHtml(lang, project, series) {
   const desc = pickText(project.description, lang);
   const descHtml = desc ? `<p${langAttr(lang, desc.lang)}>${escapeHtml(desc.text)}</p>` : "";
   const noteHtmlStr = noteHtml(lang, project);
@@ -239,6 +248,7 @@ function fallbackLayoutHtml(lang, project) {
       <div class="fallback-main">
         ${!shots.length && hasAuthoredVisual(project) ? `<div class="fallback-visual">${getProjectVisualHtml(lang, project)}</div>` : ""}
         ${descHtml}
+        ${seriesHtml(lang, series)}
         ${noteHtmlStr}
         ${shotsHtml}
       </div>
@@ -267,7 +277,7 @@ function topNavHtml(lang, workHref, nextProject) {
   return `<div class="cs-topnav"><a class="u cs-back" href="${workHref}">${escapeHtml(t(lang, "cs_back"))}</a>${next}</div>`;
 }
 
-export function renderProjectPage({ lang, project, siteUrl, social, nextProject }) {
+export function renderProjectPage({ lang, project, siteUrl, social, nextProject, series = {} }) {
   const homeHref = homePath(lang);
   const workHref = workIndexPath(lang);
   const pagePath = projectPath(lang, project.slug);
@@ -320,6 +330,7 @@ export function renderProjectPage({ lang, project, siteUrl, social, nextProject 
             <h1>${escapeHtml(project.title)}</h1>
             <p class="title-meta">${escapeHtml(t(lang, "cs_eyebrow"))} · ${escapeHtml(categoryLabel(lang, project.category))}</p>
             ${lede ? `<p class="cs-lede"${langAttr(lang, lede.lang)}>${escapeHtml(lede.text)}</p>` : ""}
+            ${seriesHtml(lang, series)}
             ${noteHtml(lang, project)}
           </div>
           ${metaRowHtml(lang, project)}
@@ -340,7 +351,7 @@ export function renderProjectPage({ lang, project, siteUrl, social, nextProject 
         <h1>${escapeHtml(project.title)}</h1>
         <p class="title-meta">${escapeHtml(categoryLabel(lang, project.category))}</p>
       </div></section>
-      ${fallbackLayoutHtml(lang, project)}
+      ${fallbackLayoutHtml(lang, project, series)}
       ${ctaHtml(lang, social)}
     </main>`;
   }

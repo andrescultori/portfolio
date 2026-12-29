@@ -123,6 +123,8 @@ export const STRINGS = {
     fallback_stack: "Stack",
     fallback_links: "Links",
     link_live: "View live",
+    series_previous: "Earlier step:",
+    series_next: "Next step:",
     link_github: "View on GitHub",
     badge_commercial: "Commercial product",
 
@@ -240,6 +242,8 @@ export const STRINGS = {
     fallback_stack: "Stack",
     fallback_links: "Links",
     link_live: "Ver ao vivo",
+    series_previous: "Etapa anterior:",
+    series_next: "Próxima etapa:",
     link_github: "Ver no GitHub",
     badge_commercial: "Produto comercial",
 
