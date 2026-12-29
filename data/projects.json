@@ -343,8 +343,14 @@
     "category": "business-systems",
     "title": "Sistema de Orçamentos — Blaya Funilaria",
     "titleEn": "Quote System — Blaya Funilaria",
-    "cardImage": "",
-    "screenshots": [],
+    "cardImage": "img/projects/sistema-de-orcamentos/01-lista.png",
+    "screenshots": [
+      "img/projects/sistema-de-orcamentos/01-lista.png",
+      "img/projects/sistema-de-orcamentos/02-orcamento.png",
+      "img/projects/sistema-de-orcamentos/03-novo-orcamento.png",
+      "img/projects/sistema-de-orcamentos/04-celular.png",
+      "img/projects/sistema-de-orcamentos/05-pdf.png"
+    ],
     "description": {
       "pt": "Um aplicativo web para a Blaya Funilaria, uma funilaria e pintura, criar, enviar e acompanhar orçamentos. Antes dele, os orçamentos eram feitos à mão e enviados pelo WhatsApp, sem nenhum registro para acompanhar. Clientes, veículos e itens de serviço agora ficam em um banco de dados, então cada orçamento pode ser consultado e tem seu status acompanhado. Os orçamentos saem em PDF por e-mail, com uma cópia salva no Google Drive.",
       "en": "A web app for Blaya Funilaria, an auto-body and paint shop, to create, send and track price quotes. Before it, quotes were written by hand and sent over WhatsApp, with no record to follow up on. Clients, vehicles and service items now live in a database, so every quote is searchable and its status is tracked. Quotes go out as PDFs by email, with a copy saved to Google Drive."
@@ -359,8 +365,8 @@
     ],
     "links": {},
     "note": {
-      "pt": "Sistema real em uso na Blaya Funilaria — sem link de demonstração pública.",
-      "en": "Real system in use at Blaya Funilaria — no public demo link."
+      "pt": "Sistema real em uso na Blaya Funilaria — sem link de demonstração pública. As imagens usam dados fictícios: clientes, veículos, orçamentos e contatos da oficina são inventados.",
+      "en": "Real system in use at Blaya Funilaria — no public demo link. The screenshots use sample data: clients, vehicles, quotes and the shop's contact details are made up."
     },
     "commercial": true,
     "featured": true,
